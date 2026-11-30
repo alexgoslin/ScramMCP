@@ -4,3 +4,6 @@
 src/guides/** text eol=lf
 *.md text eol=lf
 *.ts text eol=lf
+# The skills and their install script: \n line endings everywhere (the skill check enforces it).
+skills/** text eol=lf
+*.sh text eol=lf

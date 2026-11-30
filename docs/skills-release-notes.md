@@ -1,0 +1,39 @@
+**Scram skills: teach your own AI to build apps in Scram.** Ten skills that give Claude, ChatGPT and other AI tools everything the RoboBuild extension knew: how to use Scram's editor, scout the sites you like in depth to recreate their features, ask you the right questions, design the app, plan the build in small steps, supervise Scram's AI step by step, and test the finished app.
+
+Your AI works with its own tools: a browser it controls (for example Claude in Chrome, or ChatGPT's agent mode) or computer use, plus web search. Nothing else to install.
+
+## Install
+
+**Claude (the app or claude.ai):**
+1. Download the ZIPs below (one per skill).
+2. In Claude, go to **Customize → Skills**, click **+**, then **Create skill**, then **Upload a skill**, and choose a ZIP. Repeat for each skill.
+3. Skills need code execution switched on: **Settings → Capabilities**.
+4. To build in Scram, Claude needs a browser it can use, such as Claude in Chrome.
+
+**Claude Code:** `/plugin install scram --marketplace alexgoslin/ScramMCP` installs every skill at once.
+
+**The ChatGPT desktop app or OpenAI's Codex:** download `scram-skills-all.zip`, unzip it, and put the skill folders in the `.agents/skills` folder in your home folder (create it if it isn't there), then restart the app. Or upload the ZIPs in ChatGPT's skills settings.
+
+## Then
+
+Ask your AI, for example:
+- *"Build me something like Trello for my team in Scram."*
+- *"Research the best booking apps, then build one in Scram."*
+- *"Use the Scram autopilot to build my idea: a recipe planner for families."*
+
+It asks a few questions first (what to focus on, how it should work, the look you want), shows you a short briefing of what it found and what it will build, then builds it in Scram one step at a time while you watch. You can message it at any time to change direction, skip something, or stop. It never publishes, deletes, or touches billing: those stay with you.
+
+## The skills
+
+| Skill | What it teaches |
+|---|---|
+| `scram-autopilot` | A whole build, start to finish |
+| `scram-scout-site` | Scouting a website in depth to recreate its features |
+| `scram-scout-category` | Researching the leading apps of one kind and deciding one better app |
+| `scram-ask-questions` | The right questions, with recommended answers, and a plain briefing |
+| `scram-design` | Giving the app its own art-directed look |
+| `scram-plan-build` | Planning the build in small, testable steps |
+| `scram-operate` | Using Scram's editor |
+| `scram-supervise-build` | Driving Scram's AI through the build |
+| `scram-build-well` | What Scram can build, and how to ask for it |
+| `scram-review-app` | Testing the finished app like a picky user |
