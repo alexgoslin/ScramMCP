@@ -72,6 +72,9 @@ references/stages.md has each stage's inputs, outputs and "done when".
 ## Throughout
 
 - **The user's instructions and decisions win** over your defaults, the research and the plan.
+- **Know what Scram can build, and word things in its terms** (`scram-build-well`): its building
+  blocks and official limits (no live push, scheduled jobs, charts or maps yet), the testing
+  standard (nothing hardcoded), the gotchas that save rounds, and the UI quality rules.
 - **The user can steer at any time** (references/steering.md): standing instructions ("use blue
   buttons everywhere"), skip, redo, add or edit a step, change the spec, send something to
   Scram's AI now, pause, resume, stop. Act on it straight away and say what you did.
