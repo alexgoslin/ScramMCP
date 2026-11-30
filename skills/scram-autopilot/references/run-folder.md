@@ -8,11 +8,14 @@ re-state the essentials (instructions, decisions, where the build is) whenever y
 ```
 scram-run/<app-slug>/
   run.md                 the run's state (below): read it first when resuming
-  specs/<nn>-<kind>.md   one screen spec per kind of screen (or one digest per product)
+  specs/<nn>-<kind>.md   one screen spec per kind of screen
+                         (category runs: specs/<product>-<nn>-<kind>.md)
   open-questions.md      uncertainties noted while scouting
   questions.md           the questions asked, options, and answers
   briefing.md            the research briefing for the user
   design-concept.md      VIBE, CONCEPT, theme tokens and the rest
+  digests/<product>.md   one digest per product studied (category runs)
+  tribunal.md            the tribunal's working notes (category runs)
   blueprint.md           the tribunal's final blueprint (category runs)
   steps/manifest.md      every step, one line each
   steps/step-<nn>-<slug>.md

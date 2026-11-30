@@ -36,11 +36,13 @@ this skill gives the order, the hand-overs and the essentials, so the run works 
      the exploration loop by kinds of screen, the button audit, safe clicking and typing, a
      screen spec per kind of screen, and open questions noted as you go;
    - a category: `scram-scout-category`: find the leaders (the user confirms each), scout each
-     lightly, a digest each, the design tribunal, the blueprint;
+     lightly, a digest each, **then the three design questions** (so the blueprint's look
+     follows the user's choice), then the design tribunal and the blueprint;
    - their own idea: skip research; go to the questions with what they described.
-3. **The questions** (`scram-ask-questions`, moment 2): the three design questions, then the open
-   build decisions (scouting uncertainties first), each with a recommendation. **Wait for the
-   answers.** Record them as **Decisions**.
+3. **The questions** (`scram-ask-questions`, moment 2): the three design questions (already asked
+   in a category run), then the open build decisions (scouting uncertainties first; in a category
+   run, only what the blueprint left open), each with a recommendation. **Wait for the answers.**
+   Record them as **Decisions**.
 4. **The briefing and the design**: write the research briefing for the user
    (`scram-ask-questions`), and the design concept from their design answers (`scram-design`:
    VIBE and CONCEPT lines, theme tokens, shape, signature element, motion, voice). Show the

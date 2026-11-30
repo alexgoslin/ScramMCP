@@ -1,0 +1,48 @@
+# Checks the Scram skills (skills/) and packs them as the ZIPs people upload to Claude or ChatGPT:
+#   - on every push that changes the skills: checks them, and keeps the ZIPs as a build artifact;
+#   - run by hand from the Actions tab with "publish" ticked: also puts the ZIPs on a release,
+#     skills-v + the version in .claude-plugin/plugin.json (e.g. skills-v1.0.0).
+# The rules the check enforces are in docs/skills-conventions.md.
+
+name: Skills
+
+on:
+  push:
+    branches: [main]
+    paths: ["skills/**", "tools/skill-pack.mjs", "test/skills-pack.test.js", ".claude-plugin/**", "install-skills.*", ".github/workflows/skills.yml"]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish a release (skills-v + the version in .claude-plugin/plugin.json) with the skill ZIPs"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # to create the release
+
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the skills
+        run: node --test test/skills-pack.test.js
+      - name: Pack the ZIPs
+        run: node tools/skill-pack.mjs build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scram-skills
+          path: dist/skills/*.zip
+      - name: Publish the release
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="skills-v$(node -p "require('./.claude-plugin/plugin.json').version")"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "Scram skills ${TAG#skills-}" --notes-file docs/skills-release-notes.md
+          fi
+          gh release upload "$TAG" dist/skills/*.zip --clobber

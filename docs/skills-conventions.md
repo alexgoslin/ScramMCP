@@ -65,7 +65,8 @@ reading, and file creation. There is no MCP server, no desktop app and no extens
 - **The run folder** (when the agent can write files): `scram-run/<app-slug>/` with
   `run.md` (the user's instructions, scope, decisions, progress), `specs/<nn>-<screen-type>.md`,
   `open-questions.md`, `questions.md` (asked and answered), `briefing.md`, `design-concept.md`,
-  `blueprint.md` (category runs), `steps/manifest.md`, `steps/step-<nn>-<slug>.md`,
+  `digests/<product>.md`, `tribunal.md` and `blueprint.md` (category runs; their specs are
+  `specs/<product>-<nn>-<screen-type>.md`), `steps/manifest.md`, `steps/step-<nn>-<slug>.md`,
   `build-log.md`, `known-limits.md`, `review.md`. Without files, keep the same things in the chat.
 - **Screen spec**: `# Screen Spec: <screen>` with the 13 numbered sections plus the Button manifest
   (defined in `scram-scout-site`).

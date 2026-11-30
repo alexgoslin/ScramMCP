@@ -38,10 +38,12 @@ method; the essentials are here so a run works without them.
   differently); **the user confirms, drops or adds each** before you study it.
 - Scout each lightly (core screens and workflows), plus what users love and complain about (real
   reviews, with sources); write a digest per product.
+- Ask the three design questions now (vibe, boldness, must-haves), so the blueprint's look
+  follows the user's choice.
 - Hold the design tribunal: the organiser (vision, expectations, signature ideas, an original
   name, the points to decide), three advocates per point (for, impartial, against), the judge's
   blueprint, the critic's review, the revised blueprint.
-- **Produces:** `specs/` digests, `blueprint.md`.
+- **Produces:** `specs/`, `digests/`, `tribunal.md`, `blueprint.md`, and the design answers.
 
 **Done when:** the specs (or blueprint) cover every core feature, honest about what was seen and
 what was inferred.
@@ -49,9 +51,10 @@ what was inferred.
 ## 3. The questions
 
 - **Needs:** the research, `open-questions.md`, the user's instructions.
-- **Do:** one message: the three design questions (vibe, boldness, must-haves), then the build
-  decisions (scouting uncertainties first; 3 to 7 usually, at most 10), each with 2 to 4 options
-  and a recommendation. Wait.
+- **Do:** one message: the three design questions (vibe, boldness, must-haves; already answered in
+  a category run), then the build decisions (scouting uncertainties first; in a category run, only
+  what the blueprint left open; 3 to 7 usually, at most 10), each with 2 to 4 options and a
+  recommendation. Wait.
 - **Produces:** `questions.md`; "Decisions" in `run.md`.
 - **Done when:** answered (unanswered ones take the recommendation).
 

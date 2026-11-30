@@ -1,4 +1,71 @@
-# Scram Desktop
+# Scram skills
+
+Skills that teach your own AI (Claude, ChatGPT, OpenAI's Codex, and other tools that read the
+[Agent Skills](https://agentskills.io) format) to build apps in **Scram**, the AI app builder:
+everything the RoboBuild extension did, as instructions your AI follows with its own tools.
+
+Your AI uses Scram's editor itself, through a browser it controls (for example Claude in Chrome,
+a built-in browser, or ChatGPT's agent mode) or computer use. It studies the sites you like with
+its own browser or web search. Nothing else to install: no extension, no desktop app, no server.
+
+| Skill | What it teaches your AI |
+|---|---|
+| [`scram-autopilot`](skills/scram-autopilot/SKILL.md) | A whole build, start to finish: the run's questions, scouting, decisions, design, the step plan, setting up the Scram project, supervising Scram's AI, the final review, and steering along the way. |
+| [`scram-scout-site`](skills/scram-scout-site/SKILL.md) | Scouting a website in depth to recreate its features: scope, exploring by kinds of screen, auditing every button, clicking and typing safely and recording what each does and loads, capturing the page, a full screen spec per screen, open questions. |
+| [`scram-scout-category`](skills/scram-scout-category/SKILL.md) | Researching the leading apps of one kind, with your OK on each, then a design tribunal (organiser, three advocates, judge, critic) and a blueprint for one better app. |
+| [`scram-ask-questions`](skills/scram-ask-questions/SKILL.md) | The questions at the start (focus, leave-outs, how to scout), the open build decisions with recommended answers, the design vibe, and a plain-English research briefing. |
+| [`scram-design`](skills/scram-design/SKILL.md) | Art direction: the design questions, a design concept with theme tokens, Scram's theme rules and six example themes, and sending a theme to Scram's AI. |
+| [`scram-plan-build`](skills/scram-plan-build/SKILL.md) | Turning research or a big request into Scram build steps: Setup first, small steps with an objective, reasons, scope and a quick check, each an exact work order. |
+| [`scram-operate`](skills/scram-operate/SKILL.md) | Using Scram's editor: projects, the AI chat, plans and question forms, Edit and Run mode, the preview, panels, recovery, and what never to click. |
+| [`scram-supervise-build`](skills/scram-supervise-build/SKILL.md) | Driving Scram's AI through the steps: approving plans, answering questions, keeping Run mode on, stalls, errors, new chats, its known limits, staying on track. |
+| [`scram-build-well`](skills/scram-build-well/SKILL.md) | What Scram can and can't build, wording requests, the testing standard, TypeScript briefs for big builds, gotchas, UI quality rules. |
+| [`scram-review-app`](skills/scram-review-app/SKILL.md) | Testing the finished app like a picky user, at every screen size, with a layout check script, and one fix list for Scram's AI. |
+
+Then ask your AI, for example: *"Build me something like Trello in Scram"*, *"Research the best
+booking apps, then build one in Scram"*, or *"Use the Scram autopilot to build my idea: …"*.
+
+## Installing the skills
+
+Download the ZIPs from the [Releases page](https://github.com/alexgoslin/ScramMCP/releases)
+(a `skills-v…` release), or build them yourself with `npm run build:skills` (they land in
+`dist/skills/`). There's one ZIP per skill, plus `scram-skills-all.zip` with every skill.
+
+- **Claude (the app or claude.ai):** go to **Customize → Skills**, click **+**, then
+  **Create skill**, then **Upload a skill**, and upload each skill's ZIP (one at a time). Skills
+  need code execution switched on (**Settings → Capabilities**). To drive Scram, Claude also needs
+  a browser it can use, such as Claude in Chrome.
+- **Claude Code** (and other places that install Claude Code plugins): this repo is a plugin
+  marketplace with every skill in one plugin:
+  ```
+  /plugin install scram --marketplace alexgoslin/ScramMCP
+  ```
+  (or `/plugin marketplace add alexgoslin/ScramMCP`, then `/plugin install scram@scram-skills`).
+  Or copy them into your own skills folder with the script below.
+- **The ChatGPT desktop app and OpenAI's Codex:** they read skills from `~/.agents/skills` (on
+  Windows, `%USERPROFILE%\.agents\skills`). From a copy of this repo, run `sh install-skills.sh`
+  (Mac, Linux) or `powershell -ExecutionPolicy Bypass -File install-skills.ps1` (Windows), then
+  restart the app. ChatGPT can also take uploaded skill ZIPs in its skills settings.
+- **Anything else that reads Agent Skills:** copy the folders in `skills/` to where it looks for
+  skills.
+
+## Working on the skills
+
+- The rules every skill follows (format, writing, safety, public material only, shared file
+  formats) are in [`docs/skills-conventions.md`](docs/skills-conventions.md).
+- `npm run check:skills` checks them; `node --test test/skills-pack.test.js` runs the full checks
+  (every skill valid, every file it mentions present, nothing internal, the ZIPs, the plugin, the
+  install script).
+- The [Skills workflow](.github/workflows/skills.yml) runs those checks on every change, and, run
+  by hand with "publish" ticked, puts the ZIPs on a `skills-v…` release (the version is in
+  `.claude-plugin/plugin.json`).
+
+---
+
+# The retired Scram Desktop app
+
+**Retired:** the skills above replace it. Scram Desktop (a desktop window with Scram in it and a
+local MCP server for AI agents) is kept here for reference; its last published version is on the
+Releases page. Everything below describes it.
 
 A desktop app that shows Scram in a window and lets an AI agent on the same computer (Claude Code, Cursor, VS Code…) build apps in it over **MCP**.
 
@@ -18,7 +85,7 @@ The agent doesn't get special access to Scram. It works the way a person does: i
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
-## Installing it
+### Installing it
 
 **The easy way:** download the installer for Windows (`.exe`) or Mac (`.dmg`) from the [Releases page](https://github.com/alexgoslin/ScramMCP/releases), install it, open **Scram Desktop**, log in to Scram, and click **Scram Desktop → Connect the Claude desktop app** (or **Connect Claude Code** for Claude in a terminal, or **Connect the ChatGPT desktop app**). See [`installer/README.md`](installer/README.md) for how the installers are built.
 
@@ -28,7 +95,7 @@ The agent doesn't get special access to Scram. It works the way a person does: i
 
 **Guides:** [`docs/getting-started.md`](docs/getting-started.md) is the step-by-step guide for non-technical users (for the Community post). [`docs/launch-plan.md`](docs/launch-plan.md) covers what's needed before a public launch: code signing, the Claude desktop app, and other assistants.
 
-## Running it from source
+### Running it from source
 
 You need [Node.js](https://nodejs.org/) 22 or newer.
 
@@ -67,7 +134,7 @@ The first time, a window opens on Scram's dashboard, along with a box showing ho
 
 Keep the app open while the agent works. It can be minimised, because Scram's AI keeps running in the background.
 
-## The tools
+### The tools
 
 | Tool | What it does |
 | --- | --- |
@@ -102,7 +169,7 @@ Keep the app open while the agent works. It can be minimised, because Scram's AI
 
 Waiting calls give up after 5 minutes by default (`wait_seconds` changes it). If the bot is still working then, the agent calls `scram_wait_for_reply`.
 
-## Safety
+### Safety
 
 - **Local only.** The server listens on `127.0.0.1`, so nothing on the internet can reach it. It also rejects requests whose `Host` or `Origin` isn't localhost, so a website open in your browser can't talk to it.
 - **Secret token.** Every request needs the app's token. Without it, other programs on your computer can't use your Scram account through the app. **Scram Desktop → Make a new token…** replaces it.
@@ -114,7 +181,7 @@ Waiting calls give up after 5 minutes by default (`wait_seconds` changes it). If
 - **One action at a time.** Scram has one chat, so a second request waits instead of mixing into the first.
 - **Credits.** Every message to Scram's bot uses your Scram credits, the same as typing it yourself.
 
-## Status and known gaps
+### Status and known gaps
 
 This is the first version.
 
@@ -124,7 +191,7 @@ This is the first version.
 - **Claude Desktop** only takes local servers that start as a command, so it needs a bridge such as `mcp-remote`. This hasn't been tested.
 - **Installers aren't code-signed yet**, so Windows and macOS ask you to approve them once. There are no automatic updates yet either. See `installer/README.md`.
 
-## For developers
+### For developers
 
 ```bash
 npm test

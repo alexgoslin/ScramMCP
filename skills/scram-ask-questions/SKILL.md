@@ -37,7 +37,8 @@ and turn "leave out" areas into address fragments to avoid while scouting (for e
 One message with two groups, design first:
 
 1. **The design questions** (always three, exactly as in references/design-questions.md): the
-   vibe, how bold, any must-haves or no-gos for the look.
+   vibe, how bold, any must-haves or no-gos for the look. In a category run, ask these earlier,
+   after the products are studied and before the design tribunal, so its blueprint follows them.
 2. **The build questions**: only the decisions that change **how** it's built and that you can't
    sensibly decide yourself from the research, the user's instructions and what Scram can do
    (references/build-questions.md). Every uncertainty you noted while scouting comes first.
