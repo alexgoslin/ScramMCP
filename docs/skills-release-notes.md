@@ -4,11 +4,12 @@ Your AI works with its own tools: a browser it controls (for example Claude in C
 
 ## Install
 
-**Claude (the app or claude.ai):**
-1. Download the ZIPs below (one per skill).
-2. In Claude, go to **Customize → Skills**, click **+**, then **Create skill**, then **Upload a skill**, and choose a ZIP. Repeat for each skill.
-3. Skills need code execution switched on: **Settings → Capabilities**.
-4. To build in Scram, Claude needs a browser it can use, such as Claude in Chrome.
+**The Claude app:**
+1. Download **scram-plugin.zip** below (all ten skills in one file).
+2. In Claude, go to **Customize**, click **Add**, then **Upload plugin**, and choose `scram-plugin.zip`. (Or **Add → Add marketplace**, enter `alexgoslin/ScramMCP`, and install the **scram** plugin from it.)
+3. To build in Scram, Claude needs a browser it can use, such as Claude in Chrome (Settings → Connectors → Claude in Chrome).
+
+(If your Claude shows **Customize → Skills → Upload a skill** instead, upload the separate skill ZIPs below one at a time, with code execution switched on in **Settings → Capabilities**.)
 
 **Claude Code:** `/plugin install scram --marketplace alexgoslin/ScramMCP` installs every skill at once.
 

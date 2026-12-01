@@ -3,7 +3,8 @@
 //
 //   node tools/skill-pack.mjs check   lists any problems (exit code 1 if there are some)
 //   node tools/skill-pack.mjs build   checks, then writes dist/skills/<name>.zip for each skill
-//                                     and dist/skills/scram-skills-all.zip (every skill folder)
+//                                     dist/skills/scram-skills-all.zip (every skill folder), and
+//                                     dist/skills/scram-plugin.zip (every skill as one plugin)
 //
 // The rules are in docs/skills-conventions.md.
 
@@ -170,19 +171,36 @@ export function zip(entries) {
   return Buffer.concat([...locals, cd, end]);
 }
 
-// The ZIP entries for some skills: each skill's folder at the top, with its subfolders.
-export function skillEntries(names) {
+// The ZIP entries for some skills: each skill's folder at the top (or under `prefix`), with its
+// subfolders.
+export function skillEntries(names, prefix = "") {
   const entries = [];
   for (const name of names) {
     const files = skillFiles(name);
     const folders = [...new Set(files.flatMap((f) => f.path.split("/").slice(0, -1).map((_, i, parts) => parts.slice(0, i + 1).join("/"))))].sort();
-    entries.push({ name: `${name}/` }, ...folders.map((d) => ({ name: `${name}/${d}/` })), ...files.map((f) => ({ name: `${name}/${f.path}`, data: f.data })));
+    const at = `${prefix}${name}`;
+    entries.push({ name: `${at}/` }, ...folders.map((d) => ({ name: `${at}/${d}/` })), ...files.map((f) => ({ name: `${at}/${f.path}`, data: f.data })));
   }
   return entries;
 }
 
 export const skillZip = (name) => zip(skillEntries([name]));
 export const allSkillsZip = () => zip(skillEntries(listSkills()));
+
+// Every skill as one plugin, for the Claude app's Customize → Add → Upload plugin (and Claude
+// Code): scram/.claude-plugin/plugin.json plus scram/skills/<name>/…
+export const PLUGIN_NAME = "scram";
+export function pluginZip() {
+  const manifest = readFileSync(join(ROOT, ".claude-plugin", "plugin.json"));
+  const p = `${PLUGIN_NAME}/`;
+  return zip([
+    { name: p },
+    { name: `${p}.claude-plugin/` },
+    { name: `${p}.claude-plugin/plugin.json`, data: manifest },
+    { name: `${p}skills/` },
+    ...skillEntries(listSkills(), `${p}skills/`),
+  ]);
+}
 
 export function build(out = OUT) {
   mkdirSync(out, { recursive: true });
@@ -195,6 +213,9 @@ export function build(out = OUT) {
   const all = join(out, "scram-skills-all.zip");
   writeFileSync(all, allSkillsZip());
   written.push(all);
+  const plugin = join(out, "scram-plugin.zip");
+  writeFileSync(plugin, pluginZip());
+  written.push(plugin);
   return written;
 }
 

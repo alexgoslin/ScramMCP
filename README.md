@@ -28,12 +28,15 @@ booking apps, then build one in Scram"*, or *"Use the Scram autopilot to build m
 
 Download the ZIPs from the [Releases page](https://github.com/alexgoslin/ScramMCP/releases)
 (a `skills-v…` release), or build them yourself with `npm run build:skills` (they land in
-`dist/skills/`). There's one ZIP per skill, plus `scram-skills-all.zip` with every skill.
+`dist/skills/`): `scram-plugin.zip` (every skill as one plugin), one ZIP per skill, and
+`scram-skills-all.zip` (every skill folder).
 
-- **Claude (the app or claude.ai):** go to **Customize → Skills**, click **+**, then
-  **Create skill**, then **Upload a skill**, and upload each skill's ZIP (one at a time). Skills
-  need code execution switched on (**Settings → Capabilities**). To drive Scram, Claude also needs
-  a browser it can use, such as Claude in Chrome.
+- **The Claude app:** go to **Customize**, click **Add → Upload plugin**, and choose
+  `scram-plugin.zip`: all ten skills at once. Or **Add → Add marketplace** and enter
+  `alexgoslin/ScramMCP`, then install the **scram** plugin from it (it can then update itself).
+  To drive Scram, Claude also needs a browser it can use, such as Claude in Chrome.
+- **claude.ai, where it offers Customize → Skills → Upload a skill instead:** upload each skill's
+  ZIP, one at a time (skills need code execution switched on: **Settings → Capabilities**).
 - **Claude Code** (and other places that install Claude Code plugins): this repo is a plugin
   marketplace with every skill in one plugin:
   ```

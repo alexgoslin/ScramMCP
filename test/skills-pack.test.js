@@ -10,7 +10,7 @@ import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { inflateRawSync } from "node:zlib";
-import { allSkillsZip, build, checkSkill, crc32, frontmatter, listSkills, ROOT, skillFiles, skillZip } from "../tools/skill-pack.mjs";
+import { allSkillsZip, build, checkSkill, crc32, frontmatter, listSkills, pluginZip, ROOT, skillFiles, skillZip } from "../tools/skill-pack.mjs";
 
 const EXPECTED = [
   "scram-ask-questions",
@@ -127,7 +127,16 @@ test("the ZIPs: one per skill with its folder at the top, and one with every ski
   assert.deepEqual(skillZip("scram-operate"), skillZip("scram-operate")); // the same every time
   const out = mkdtempSync(join(tmpdir(), "skill-zips-"));
   const written = build(out).map((f) => f.slice(out.length + 1)).sort();
-  assert.deepEqual(written, [...EXPECTED.map((n) => `${n}.zip`), "scram-skills-all.zip"].sort());
+  assert.deepEqual(written, [...EXPECTED.map((n) => `${n}.zip`), "scram-plugin.zip", "scram-skills-all.zip"].sort());
+});
+
+test("the plugin ZIP (the Claude app's Upload plugin): exactly one plugin.json, and every skill under skills/", () => {
+  const entries = unzip(pluginZip());
+  const manifests = Object.keys(entries).filter((n) => n.endsWith(".claude-plugin/plugin.json"));
+  assert.deepEqual(manifests, ["scram/.claude-plugin/plugin.json"]);
+  assert.deepEqual(entries[manifests[0]], readFileSync(join(ROOT, ".claude-plugin", "plugin.json")));
+  for (const name of EXPECTED) for (const f of skillFiles(name)) assert.deepEqual(entries[`scram/skills/${name}/${f.path}`], f.data, `${name}/${f.path}`);
+  assert.ok(Object.keys(entries).every((n) => n.startsWith("scram/")));
 });
 
 test("the Claude Code plugin: the repo is the plugin, and its marketplace lists it", () => {
