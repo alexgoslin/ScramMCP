@@ -1,6 +1,7 @@
 # Checks the Scram skills (skills/) and packs them as the ZIPs people upload to Claude or ChatGPT:
 #   - on every push that changes the skills: checks them, and keeps the ZIPs as a build artifact;
-#   - run by hand from the Actions tab with "publish" ticked: also puts the ZIPs on a release,
+#   - run by hand from the Actions tab with "publish" ticked: also puts the ZIPs (and the notes in
+#     docs/skills-release-notes.md) on a release,
 #     skills-v + the version in .claude-plugin/plugin.json (e.g. skills-v1.0.0).
 # The rules the check enforces are in docs/skills-conventions.md.
 
@@ -46,3 +47,4 @@ jobs:
             gh release create "$TAG" --target "$GITHUB_SHA" --title "Scram skills ${TAG#skills-}" --notes-file docs/skills-release-notes.md
           fi
           gh release upload "$TAG" dist/skills/*.zip --clobber
+          gh release edit "$TAG" --notes-file docs/skills-release-notes.md
