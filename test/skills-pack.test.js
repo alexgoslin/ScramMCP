@@ -116,6 +116,48 @@ test("the scouting skill keeps the safety rules and the full screen spec", () =>
   for (let s = 1; s <= 13; s++) assert.match(all, new RegExp(`## ${s}\\. `), `screen spec section ${s}`);
 });
 
+test("research: what the agent already knows comes first, and the best-of list goes through every stage", () => {
+  const read = (skill, file = "SKILL.md") => readFileSync(join(ROOT, "skills", skill, file), "utf8");
+  const scout = read("scram-scout-site");
+  assert.match(scout, /## First: what you already know/);
+  assert.match(scout, /\*\*By default, before opening the site,\*\* write down what you already know/);
+  assert.match(scout, /\*\*known\*\* \(from what you already knew/);
+  assert.match(read("scram-scout-site", "references/prior-knowledge.md"), /## What people love about it[\s\S]*## What people complain about/);
+  assert.match(read("scram-scout-site", "references/best-of.md"), /## Keep them in mind, all the way through/);
+  assert.match(read("scram-scout-site", "references/screen-spec.md"), /- \*\*known\*\*: from what you already knew/);
+  assert.match(read("scram-scout-category"), /\*\*First, what you already know about it\*\*/);
+  assert.match(read("scram-scout-category", "references/digest.md"), /## What makes it great \(best-of\)/);
+  assert.match(read("scram-ask-questions", "references/briefing.md"), /## What makes \{product\} great, and how we'll keep it/);
+  assert.match(read("scram-ask-questions", "references/build-questions.md"), /Never propose dropping a best-of item/);
+  assert.match(read("scram-plan-build"), /\*\*Keep the best of it:\*\*/);
+  assert.match(read("scram-supervise-build"), /Never accept a downgraded ★ item/);
+  assert.match(read("scram-review-app", "references/review-criteria.md"), /## The best of the original \(★ items\)/);
+  assert.match(read("scram-autopilot"), /\*\*Keep the best of it\.\*\*/);
+});
+
+test("build steps follow the TypeScript research: typed precise parts, Done when, read-back, As built", () => {
+  const read = (skill, file = "SKILL.md") => readFileSync(join(ROOT, "skills", skill, file), "utf8");
+  const spec = read("scram-plan-build", "references/typescript-spec.md");
+  for (const want of [/`interface` is a table/, /enum OrderStatus/, /\/\*\* Page: \/orders\. Login with the Customer role\. \*\//, /SELF-TESTS/, /One way to do each thing/, /publicBaseUrl/, /AS BUILT wins/])
+    assert.match(spec, want);
+  const step = read("scram-plan-build", "references/step-file.md");
+  for (const want of [/## Before this step/, /\*\*Done when:\*\*/, /```ts/, /## As built/, /How to read this file/, /SELF-TESTS/]) assert.match(step, want);
+  // Every template's outer fence is ~~~, so the ```ts blocks inside them nest properly.
+  assert.equal((step.match(/^~~~markdown$/gm) || []).length, 4);
+  assert.equal((step.match(/^~~~markdown$/gm) || []).length, (step.match(/^~~~$/gm) || []).length);
+  // The Quick check section is word for word the same where it's written and where it's checked.
+  const quick = (text) => {
+    const at = text.indexOf("## Quick check in Run mode (required)\nScram stays in");
+    assert.ok(at >= 0, "has the Quick check section");
+    return text.slice(at, text.indexOf("Keep it brief and move on.", at));
+  };
+  const planned = quick(step);
+  assert.equal(quick(read("scram-supervise-build", "references/supervisor-rules.md")), planned);
+  assert.match(planned, /Run the SELF-TESTS/);
+  assert.match(planned, /as a read-back \(read from the project itself, not from this file\)/);
+  assert.match(read("scram-supervise-build"), /check the step's \*\*Done when\*\*\s+line yourself/);
+});
+
 test("the ZIPs: one per skill with its folder at the top, and one with every skill", () => {
   for (const name of EXPECTED) {
     const entries = unzip(skillZip(name));

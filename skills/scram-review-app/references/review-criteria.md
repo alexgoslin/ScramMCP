@@ -31,6 +31,15 @@ problems.
 Judge each size from its own screenshots: the desktop screenshots for the desktop layout, and only
 the sizes you actually looked at. Don't guess about sizes you didn't check.
 
+## The best of the original (★ items)
+
+If the research made a best-of list (`best-of.md`: what makes the original product great), try each
+★ item yourself, by hand, the way a user of the original would: it must be there, work end to end,
+and feel as good as described (as quick, as direct, as forgiving), not a simpler substitute (Move
+up / Move down buttons where dragging was planned, a reload where it should update at once, a form
+where it should edit in place). Report any that are missing, broken or downgraded, near the top of
+the list.
+
 ## The design concept
 
 If the app has a design concept (its `VIBE:` and `CONCEPT:` lines, theme tokens, shape language,

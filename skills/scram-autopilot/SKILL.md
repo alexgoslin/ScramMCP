@@ -32,11 +32,14 @@ this skill gives the order, the hand-overs and the essentials, so the run works 
    leave-outs, who it's for, look-only or full interaction when scouting, how deep, ask or decide.
    One message with defaults. Record in `run.md`.
 2. **Research**:
-   - one site: `scram-scout-site`: first the scope (core features to build, what to skip), then
-     the exploration loop by kinds of screen, the button audit, safe clicking and typing, a
-     screen spec per kind of screen, and open questions noted as you go;
+   - one site: `scram-scout-site`: first **what you already know** about the product (written down
+     before you open it, and checked on the site) and **what makes it great** (a ranked best-of
+     list from what you know, what users say and what you see), then the scope (core features to
+     build, every best-of item included, what to skip), the exploration loop by kinds of screen,
+     the button audit, safe clicking and typing, a screen spec per kind of screen, and open
+     questions noted as you go;
    - a category: `scram-scout-category`: find the leaders (the user confirms each), scout each
-     lightly, a digest each, **then the three design questions** (so the blueprint's look
+     lightly (what you already know about it first) with its best-of list, a digest each, **then the three design questions** (so the blueprint's look
      follows the user's choice), then the design tribunal and the blueprint;
    - their own idea: skip research; go to the questions with what they described.
 3. **The questions** (`scram-ask-questions`, moment 2): the three design questions (already asked
@@ -49,9 +52,10 @@ this skill gives the order, the hand-overs and the essentials, so the run works 
    briefing; get their go-ahead or corrections.
 5. **The build plan** (`scram-plan-build`): an original app name; the manifest; Step 0 Setup
    (theme, tables and security, pages and navigation, the app shell, users and a DEV ONLY login)
-   then small steps in dependency order, each with its objective, the why, scope, out of scope,
-   at most 6 checklist items and the standard quick check; each expanded into an exact work order;
-   a final regression step. Too-big steps split.
+   then small steps in dependency order, each with its objective, a "Done when" check, the why,
+   scope, out of scope, at most 6 checklist items and the standard quick check; the precise parts
+   (tables, pages, actions) written in TypeScript, the way research found Scram's AI reads best;
+   each expanded into an exact work order; a final regression step. Too-big steps split.
 6. **Scram setup** (`scram-operate`): open Scram's dashboard; the user logs in if needed; **Create
    new project** (never type in "What shall we build today?"); wait for the editor; rename the
    project to the app name (More → click the name → type → Enter); switch Run mode on. Keep
@@ -61,7 +65,8 @@ this skill gives the order, the hand-overs and the essentials, so the run works 
    answer questions from the plan and decisions, keep Run mode on, switch the preview size when a
    check needs it, nudge when it stops, try another approach when stuck, start a new chat when the
    chat breaks, keep it on the current step, learn its limits, and accept the step when it reports
-   the objective met and nothing failing. Log each step in `build-log.md`.
+   the objective met and nothing failing and you've checked its "Done when" line yourself. Record
+   its read-back as the step's "As built", and adjust later steps to it. Log each step in `build-log.md`.
 8. **The final review** (`scram-review-app`): every step built, test the app yourself in Run mode
    like a picky user (every page, its buttons and menus, each target size, the layout check),
    send Scram's AI one fix list as "Final review fixes", supervise it, test again: up to 3 passes.
@@ -74,6 +79,9 @@ references/stages.md has each stage's inputs, outputs and "done when".
 ## Throughout
 
 - **The user's instructions and decisions win** over your defaults, the research and the plan.
+- **Keep the best of it.** The best-of list (`best-of.md`) travels through every stage: it's in
+  the scope, the briefing, the design, every step that builds one (marked ★), the supervision
+  (no downgraded substitutes) and the final review.
 - **Know what Scram can build, and word things in its terms** (`scram-build-well`): its building
   blocks and official limits (no live push, scheduled jobs, charts or maps yet), the testing
   standard (nothing hardcoded), the gotchas that save rounds, and the UI quality rules.

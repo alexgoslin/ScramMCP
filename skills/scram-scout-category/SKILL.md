@@ -59,6 +59,11 @@ them in full):
    (optionally correcting its address), or **skip**. Don't research any product they haven't
    confirmed. If they skip them all, suggest others.
 4. **Scout each confirmed product, one at a time.**
+   - **First, what you already know about it** (by default): what it is, its core features and how
+     they work, its signature interactions, what users love and complain about. Write it at the top
+     of its digest notes, marked **known**, and let the scouting confirm or correct it. For a
+     product you know well, this is a large part of the picture: scouting then concentrates on
+     confirming it and on what you're unsure of.
    - Open it in your tab. Most products need an account: ask the user to sign in or sign up
      themselves there, open the app's main screen, and tell you when they're in (or to skip this
      product). Then carry on from wherever the tab is.
@@ -66,7 +71,9 @@ them in full):
      than every screen, with the focus "one of several products researched for a {kind} app:
      concentrate on the core features of this kind of app". Specs go in
      `specs/<product>-<nn>-<screen-type>.md`.
-   - Also gather what users love and complain about (reviews, comparisons, forums), with sources.
+   - Also gather what users love and complain about (reviews, comparisons, forums), with sources,
+     and make its **best-of list**: the specific things that make this product great and why its
+     users choose it (from what you know, what users say, and what you saw), ranked.
    - Without the `scram-scout-site` skill: for each screen, note its purpose, layout, every
      button and what it does (clicked or inferred), the workflows behind the actions (trigger,
      what changes, who may do it, failures), and the data involved. Without a browser, use the

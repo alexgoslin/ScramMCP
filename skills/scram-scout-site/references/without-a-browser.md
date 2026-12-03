@@ -5,6 +5,13 @@ signed in to their account), build the same picture from what's published, and m
 **documented**. The output is the same: the scope, a screen spec per screen type, the open
 questions.
 
+## Start from what you already know
+
+Write down what you already know first (references/prior-knowledge.md): without a browser it's an
+even bigger share of the picture. Then use the sources below to confirm it (it becomes
+**documented**), correct it, and fill its gaps. Start the best-of list (references/best-of.md)
+from what you know and what users say in reviews.
+
 ## Where to look
 
 In this order of usefulness:

@@ -30,7 +30,8 @@ chats.
 
 ## 3. Every screen says how it uses the concept
 
-In each step's "Screens and controls":
+In each step's "Screens and controls" (its `Page*` functions: the layout and look go in `// UI:`
+comments, next to the controls they describe):
 - **Layout** from the research; **look** from the concept: say which theme roles each region and
   control uses (neutral 50 page, neutral 100 cards, primary 800 buttons…), never raw hexes or px.
 - **Shape language:** how this screen's buttons, inputs, cards, chips and images follow it, with

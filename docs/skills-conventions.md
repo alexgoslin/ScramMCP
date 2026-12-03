@@ -60,19 +60,33 @@ reading, and file creation. There is no MCP server, no desktop app and no extens
 - Don't copy branding: the new app gets its own name and look; record the original's style only as
   input to the design questions.
 
+## Evidence tiers (research)
+
+Every finding says how it's known: **observed** (seen happen), **observed via network**,
+**documented** (the product's own help or docs), **known** (from what the agent already knew
+about the product, not yet seen on the site) or **inferred** (reasoning, "inferred, unverified").
+
 ## Shared names and formats
 
 - **The run folder** (when the agent can write files): `scram-run/<app-slug>/` with
-  `run.md` (the user's instructions, scope, decisions, progress), `specs/<nn>-<screen-type>.md`,
+  `run.md` (the user's instructions, scope, decisions, progress), `knowledge.md` (what the agent
+  already knew about the product, checked against the site), `best-of.md` (what makes the
+  product great, ranked: carried through every stage, its items marked ★ in specs and steps),
+  `specs/<nn>-<screen-type>.md`,
   `open-questions.md`, `questions.md` (asked and answered), `briefing.md`, `design-concept.md`,
   `digests/<product>.md`, `tribunal.md` and `blueprint.md` (category runs; their specs are
   `specs/<product>-<nn>-<screen-type>.md`), `steps/manifest.md`, `steps/step-<nn>-<slug>.md`,
   `build-log.md`, `known-limits.md`, `review.md`. Without files, keep the same things in the chat.
 - **Screen spec**: `# Screen Spec: <screen>` with the 13 numbered sections plus the Button manifest
   (defined in `scram-scout-site`).
-- **Step file**: `# Step <n> of <N>: <Title>`, then `## Context`, `## Relevant details`,
-  `## Objective` (with "Done means:"), `## Screens and controls`, `## Workflows`,
-  `## Why it's built this way`, `## Scope`, `## Out of scope`, `## Needs the user` (only if any),
-  `## Testing checklist` (at most 6 `- [ ]` items), and the standard
-  `## Quick check in Run mode (required)` section (defined in `scram-plan-build`).
+- **Step file**: `# Step <n> of <N>: <Title>`, then `## Before this step` (only if any: answers
+  and fixes from the last step), `## Context` (with the "How to read this file" line),
+  `## Relevant details`, `## Objective` (with "Done means:" and one "Done when:" line),
+  `## Screens and controls`, `## Workflows`, `## Why it's built this way`, `## Scope`,
+  `## Out of scope`, `## Needs the user` (only if any), `## Testing checklist` (at most 6 `- [ ]`
+  items), the standard `## Quick check in Run mode (required)` section (with the read-back), and,
+  once built, `## As built` (defined in `scram-plan-build`). Relevant details, Screens and
+  controls, and Workflows are TypeScript pseudo-code (interfaces, enums, consts, `Page*` and
+  action functions), following research into briefing Scram's AI; the rest is plain words. The
+  Quick check text is word for word the same in `scram-plan-build` and `scram-supervise-build`.
 - **Design concept**: first line `VIBE: …`, second line `CONCEPT: …` (defined in `scram-design`).

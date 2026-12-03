@@ -19,8 +19,9 @@ the `scram-operate` skill, follow it for the mechanics (Run mode, the preview, s
 1. The project's page view is open, **Run mode** is on, and the preview is at **Desktop**.
 2. Nothing covers the running app: close the Plans panel (×), the Activity panel (✕) and any other
    panel.
-3. You know what the app is for (its core features, the step files or spec) and its design concept,
-   if there is one (the `VIBE:` and `CONCEPT:` lines and theme), so you can check the app follows it.
+3. You know what the app is for (its core features, the step files or spec), its design concept,
+   if there is one (the `VIBE:` and `CONCEPT:` lines and theme), so you can check the app follows it,
+   and the research's **best-of list** (`best-of.md`, the ★ items), if there is one.
 4. Know which actions in the app are risky: deleting data, paying, sending something for real
    (emails, invitations), publishing. Don't click those unless the user said you may; ask first.
 

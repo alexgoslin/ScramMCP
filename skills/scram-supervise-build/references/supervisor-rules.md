@@ -60,16 +60,32 @@ verify or double-check again: not when approving a plan, not after it reports, n
 sure". Asking twice wastes a whole round.
 
 **Trust its report.** When it says it has finished and reports what it tested (even briefly), and it
-says the objective is achieved and nothing is failing, mark the step complete straight away. Don't
-ask for more proof, more detail, an item-by-item list, or another pass.
+says the objective is achieved and nothing is failing, don't ask it for more proof, more detail,
+an item-by-item list, or another pass. Instead, do the two things only you can do, then mark the
+step complete:
+1. **Check the step's "Done when" line yourself**, once, in the running app (in Run mode, or the
+   app on its own in a new tab from the Run toolbar's external preview link; logged out where the
+   step says the page is public). The editor's preview can show a stale build, so when it matters,
+   the app's own tab is the real test. If it fails, tell Scram's AI exactly what you did and what
+   happened, and let it fix that.
+2. **Record what was really built**: its read-back (real names, fields, values, pages, anything
+   that differs from the step and why, what's untested) goes under `## As built` at the end of the
+   step's file. If it changes something later steps rely on (a field name, a page address, a
+   value), update their "Relevant details" now: later steps are written against As built.
 
 **Send it back only for a real gap in its own report:**
 - (a) it says something **failed** or is broken and it hasn't fixed it → ask it to fix exactly that
   (it re-checks just that item as part of fixing);
 - (b) it says it **skipped** or couldn't build part of the step → ask it to do that specific part;
 - (c) it finished building but its message has **no testing report at all** → reply once: "Please do
-  the testing section at the end of the step file and report back."
+  the testing section at the end of the step file and report back." (A report without the
+  read-back's real names and values counts as missing only if a later step needs them: then ask
+  once for just those.)
 Never more than that, and never for items it already reported as passing.
+
+**"It isn't possible" often means its own tool can't**, not that Scram can't. If it's something in
+the editor, do it yourself (do it yourself, below); otherwise record it as a limit of Scram's AI,
+not of Scram, until the user or Scram's docs say otherwise.
 
 **Step complete** when it reports the step built and checked (per the step's testing section) with
 nothing failing. You then send the next step yourself: never ask it to start the next step.
@@ -183,14 +199,14 @@ Add this to any step that doesn't already end with it, word for word:
 
 ```markdown
 ## Quick check in Run mode (required)
-Scram stays in **Run mode** (I keep it on for you). When this step is built, do ONE quick pass in the running app, like a user:
-- Try the main thing this step is for (its "Objective") once, end to end.
-- Give each item in this step's testing checklist one quick try. No exhaustive edge-case hunting.
+Scram stays in **Run mode** (I keep it on for you). When this step is built:
+- Run the SELF-TESTS in this file, if there are any, and note each result.
+- Do ONE quick pass in the running app, like a user: try the main thing this step is for (its "Objective") once, end to end, creating ONE test record (no more), and give each item in this step's testing checklist one quick try. No exhaustive edge-case hunting.
 - Fix anything that fails and re-check just that item.
 - Other screen sizes only if the checklist asks for them: say which size you need and I'll switch the preview for you (you can't). Don't re-test earlier steps unless this step clearly broke them.
 - Nothing hardcoded: data from the database, styles from the theme.
 
-Then report back in a few short lines: is the objective achieved, what (if anything) failed and was fixed, and "nothing hardcoded". Keep it brief and move on.
+Then report back in a few short lines, as a read-back (read from the project itself, not from this file): what you built, with the real names and values (tables and fields, pages and their addresses, workflows); any page you added or changed on your own; anything that differs from this file, and why; the self-test results; what you tested and what is still untested; and whether the objective is achieved and nothing is hardcoded. Keep it brief and move on.
 ```
 
 If a step file still carries an older, longer testing section or a gate paragraph ("Do not request

@@ -21,6 +21,8 @@ Any of these (the more, the better):
   overrides any single product);
 - the **user's request** and their answers to the open questions (their **decisions** override
   everything else, and so do their instructions about what to focus on or leave out);
+- the **best-of list** (`best-of.md` from the research): what makes the product great. Every item
+  is built, marked ★ in the steps, in full detail, never as a simpler substitute;
 - the **design concept** (from `scram-design`: `VIBE:` and `CONCEPT:` lines, theme tokens): the
   source of truth for the look. The specs give layout and behaviour; the concept gives the look.
 
@@ -45,16 +47,25 @@ TypeScript brief may suit better: references/briefs-vs-steps.md.
    of tables, pages and shared components, the VIBE and CONCEPT lines), and the detailed
    **reference** (theme tokens with values, every table with its columns and security rules, the
    full navigation map, shared components) that goes into Step 0 in full.
-5. **Write each step file** in the exact format (references/step-file.md): Context, Relevant
-   details, Objective with "Done means:", Screens and controls, Workflows, Why it's built this way,
-   Scope, Out of scope, Needs the user (if any), Testing checklist (at most 6 items), and the
-   standard Quick check section.
-6. **Expand every step after Step 0 into an exact work order** (references/work-order-detail.md):
+5. **Design the data and actions by the method's rules** (references/typescript-spec.md): ONE
+   action for each kind of change, reused everywhere; append-only history; automatic moves forward
+   only; secrets as placeholder settings; full addresses from one `publicBaseUrl`; repeat-safe
+   endpoints; the exact words for empty states, errors and the 404 page, and the date format.
+6. **Write each step file** in the exact format (references/step-file.md): Context, Relevant
+   details, Objective with "Done means:" and one **Done when:** line, Screens and controls,
+   Workflows, Why it's built this way, Scope, Out of scope, Needs the user (if any), Testing
+   checklist (at most 6 items), and the standard Quick check section. **The precise parts are
+   TypeScript** (references/typescript-spec.md), following research into briefing Scram's AI:
+   tables as `interface`s, dropdowns as `enum`s with their default, settings and status orders as
+   `const`s, pages as `Page*` functions with who may open them and `// UI:` layout notes,
+   workflows as action functions with numbered steps, and self-tests for pure functions. Comments
+   are rules; every step carries a one-line "how to read this file".
+7. **Expand every step after Step 0 into an exact work order** (references/work-order-detail.md):
    every screen, control, field, list and workflow spelled out, with where it is, what it looks like
    in each state, what it does, which workflow runs, what it reads and writes, and **why**.
-7. **Check the size of every step** (references/sizing.md): over about 6,000 characters, or more than
+8. **Check the size of every step** (references/sizing.md): over about 6,000 characters, or more than
    6 checklist items, split it into 2 or 3 consecutive steps covering exactly the same scope.
-8. **Number the steps 0, 1, 2… with no gaps**, add the progress ledger to each step's context, and
+9. **Number the steps 0, 1, 2… with no gaps**, add the progress ledger to each step's context, and
    save them (below). Show the user the manifest (not the step files) and get their go-ahead.
 
 ## Rules that make steps work
@@ -76,6 +87,9 @@ TypeScript brief may suit better: references/briefs-vs-steps.md.
 - **Testable sign-in:** with Google or other social sign-in, the sign-in step also builds the DEV ONLY
   email and password login (one test account per role), and its "Needs the user" section says how
   the user sets up the provider.
+- **Keep the best of it:** the context core lists the best-of items in one line each; every step
+  that builds one marks it **★**, spells out every state and detail of how it feels, and says in
+  its "Why" what users love about it. The final regression step checks each ★ item by hand.
 - **Keep the interaction model:** where the research or blueprint says something is dragged, edited
   in place, previewed live or has shortcuts, the steps build exactly that, with every state. Never a
   simpler substitute unless Scram's AI reports it can't.
@@ -84,6 +98,14 @@ TypeScript brief may suit better: references/briefs-vs-steps.md.
 - **No waffle:** keep every requirement, cut repetition and filler. Short bullets, plain headings.
 - **Personal data** from the research becomes realistic placeholders; no copied branding, copy or
   images from the original.
+
+## While the build runs
+
+- **Before each step** (from Step 1 on), its "## Before this step" section gets the answers to the
+  questions Scram's AI asked at the end of the last step, and any fixes to make first.
+- **After each step**, its read-back is recorded under `## As built` at the end of its file. As
+  built wins over the plan: adjust later steps' "Relevant details" to it before sending them.
+  (The `scram-supervise-build` skill does both.)
 
 ## Where the steps go
 

@@ -40,8 +40,11 @@ forms, Run mode, the preview, getting back to the page view, what never to click
    > choose what best serves it. Then do the quick check at the end of the file and report back
    > in a few lines.
 
-   Add the user's standing instructions and spec changes, if any (references/user-messages.md).
-   Start the step's tally afresh: rounds, nudges, items verified, messages sent.
+   Before sending, fill the step's "## Before this step" section (it travels in the file): the
+   answers to any questions Scram's AI asked at the end of the last step, and any fixes the last
+   read-back showed are needed. Add the user's standing instructions and spec changes, if any
+   (references/user-messages.md). Start the step's tally afresh: rounds, nudges, items verified,
+   messages sent.
 2. **Wait** until Scram's AI has finished its turn or is waiting for you (a plan card, a question
    form). While waiting, every 15 to 30 seconds: keep Run mode on, keep the running app in view,
    keep the chat scrolled to the bottom, and check for messages from the user.
@@ -52,7 +55,9 @@ forms, Run mode, the preview, getting back to the page view, what never to click
    - Still working → wait.
    - A plan card with "Approve plan" and no question form → approve it.
    - A question → answer it yourself from the step file, decisively.
-   - It reports the step built and checked, with nothing failing → **the step is complete**.
+   - It reports the step built and checked, with nothing failing → check the step's **Done when**
+     line yourself in the running app, record its read-back under **As built** in the step file,
+     then **the step is complete**.
    - A real gap in its report → ask for exactly that.
    - It stopped, went quiet or looks cut off → "Please continue where you left off."
    - It asks for Run mode, or says the app isn't running → restart Run yourself, then "Run mode is
@@ -71,7 +76,9 @@ send Scram's AI one list of fixes as a final step. Supervise that step like any 
 ## The rules that matter most
 
 - **Testing is asked for once, in the step file.** Never ask it to test, re-test or verify again.
-  Trust its report, even a short one. Send it back only if it says something failed and wasn't
+  Trust its report, even a short one, and check only the step's one **Done when** line yourself.
+- **As built wins.** What was really built (its read-back) is recorded at the end of the step file,
+  and later steps are adjusted to it before they're sent. Send it back only if it says something failed and wasn't
   fixed, it skipped part of the step, or its message has no testing report at all (then once:
   "Please do the testing section at the end of the step file and report back.").
 - **Never ask Scram's AI to open or switch Run mode**, change the preview size, close panels or
@@ -81,6 +88,10 @@ send Scram's AI one list of fixes as a final step. Supervise that step like any 
 - **Never pause because a step is long.** There's no round limit. Nudge, re-explain, try another
   approach, start a new chat; ask the user only for the things in "When to stop and ask the user".
 - **Never accept work it says it couldn't test** (it can't sign in, a key is missing).
+- **Never accept a downgraded ★ item** (one of the things that make the original great, marked ★
+  in the step): if it built a simpler substitute (buttons instead of dragging, a reload instead of
+  an instant update), ask for the real thing once, with the step's detail; accept the nearest
+  version only when it reports a real Scram limit, and note it for the user.
 - **The user's messages override the step files and your defaults.** Act on them at once, and
   answer them.
 

@@ -18,7 +18,8 @@ behaviour** come from the research, but its **look** is designed here, from the 
    Balanced, Bold), and must-haves or no-gos. Ask them with any other open questions, in one message.
    If the user says "your call", use your recommendations.
 2. **Write the design concept** (references/design-concept.md), following the design rules
-   (references/design-direction.md): first line `VIBE: <vibe> — <boldness>`, second line
+   (references/design-direction.md), and keeping the feel of any best-of items from the research
+   (`best-of.md`) that are about how the product feels (calm, dense, fast, playful, forgiving): first line `VIBE: <vibe> — <boldness>`, second line
    `CONCEPT: <one line>`, then why it suits the app, the theme tokens with exact values, shape
    language, texture and depth, the signature element, motion, how each kind of screen uses it,
    the voice, and what never to do. Save it as `scram-run/<app-slug>/design-concept.md` if you can

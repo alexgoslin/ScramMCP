@@ -5,7 +5,8 @@ Scram's AI handles a step well when it can hold all of it in mind and test it in
 ## The limits
 
 A step is too big when either is true:
-- its text is over about **6,000 characters** (before the Context is added);
+- its text is over about **6,000 characters** (before the Context is added; the TypeScript blocks
+  count too);
 - its testing checklist has more than **6 items** (count the `- [ ]` lines; without checkboxes,
   the list items under "## Testing checklist").
 

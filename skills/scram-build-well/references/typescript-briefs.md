@@ -13,6 +13,9 @@ line a person can check, and send them one at a time. A brief is pseudo-code tha
 reads very precisely: `interface` = a table, `enum` = a dropdown, `function` = an action,
 `Page*` = a page, comments = rules. It is never compiled.
 
+Planned builds from research (step files, the `scram-plan-build` skill) use the same conventions
+for their precise parts, with the explaining parts in plain words around them.
+
 ## The routine
 
 1. **Write the brief** from assets/brief-template.ts: the CONVENTIONS block, a BUILD LOG, then

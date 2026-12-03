@@ -16,6 +16,10 @@ what happens when it's used: what the screen does, what it sends to the server, 
 most likely does, and what comes back. You are documenting the **system** behind the screens,
 not just the screens.
 
+Two things come before and alongside the clicking: **what you already know** about the product
+(you've very likely read a lot about it: write it down first, and let the site confirm it), and
+**what makes it great** (the specific things its users love, which the new app must keep).
+
 ## When to use this
 
 - The user wants an app like an existing site ("like Trello for my team", "copy how Notion's
@@ -58,7 +62,8 @@ Tell the user which of these you have, and what that means for depth.
    Note links to other sites; don't follow them. Skip the company around the product (about,
    careers, press, legal, help centre, pricing, blog…): see references/setup-and-scope.md.
 5. **Be honest about evidence.** Every finding is **observed** (you saw it happen), **observed via
-   network** (you saw the request), **documented** (the product's own help or docs say so) or
+   network** (you saw the request), **documented** (the product's own help or docs say so),
+   **known** (from what you already knew about the product, not yet seen on the site) or
    **inferred** (your reasoning, labelled "inferred, unverified"). Never present a guess as fact.
 6. **Protect people's data.** Never copy personal data into your notes: names, handles, emails,
    message text, avatars and real people's follower counts become realistic placeholders of the
@@ -69,6 +74,17 @@ Tell the user which of these you have, and what that means for depth.
 8. **Be polite to the site.** A focused look, not a scrape: about 20 screen types unless the user
    asks for more, a pause of a second or two between actions, no bulk downloading, no getting
    round paywalls or limits.
+
+## First: what you already know
+
+**By default, before opening the site,** write down what you already know about the product
+(references/prior-knowledge.md): what it is and who uses it, its core features and how they work,
+its signature interactions, the data behind it, what people love and complain about, recent
+changes, and what you're unsure of. Everything in it is **known** until the site confirms it. Tell
+the user the headline points in a line or two. Then start the **best-of list**
+(references/best-of.md): the specific things that make the product great, from what you know and
+from what users say (a quick web search of reviews and comparisons), ranked. Both steer
+everything that follows.
 
 ## Before you explore
 
@@ -84,7 +100,8 @@ Follow references/setup-and-scope.md. In short:
    then continue from wherever the tab is now (often an app subdomain: add it as part of the site).
 4. **Decide the scope:** the product in one line, the core features to explore and rebuild (most
    important first, usually 6 to 14, each with why), what to skip and why, and address fragments
-   for the skipped features. Write it in `run.md` and show it to the user in a few lines.
+   for the skipped features. Use what you already know as well as what you see, and put every
+   best-of item in the core. Write it in `run.md` and show it to the user in a few lines.
 
 ## The exploration loop
 
@@ -112,8 +129,8 @@ For each screen taken off the queue:
    likely does; **build** (users really use it and Scram can build it) or **skip** (not
    functional, admin plumbing, or effort far beyond its value), with a short reason; repeated
    identical controls once, with how many ("Like ×20"). Mark the ones the rules block.
-6. **Click the build-worthy ones**, most important first (up to about 25 per screen), one at a
-   time: mark the requests, click, wait and let requests settle, then record exactly what
+6. **Click the build-worthy ones**, most important first (best-of features first; up to about 25 per
+   screen), one at a time: mark the requests, click, wait and let requests settle, then record exactly what
    happened: where it navigated; what opened (a dialog, menu, popover: its text and the controls
    inside, not clicked); how the control itself changed ("Follow" to "Following", pressed,
    selected, expanded); new text and new controls on the screen; the requests it fired. Undo
@@ -127,8 +144,10 @@ For each screen taken off the queue:
    behind navigation buttons in single-page apps (click each navigation control once and see where
    it goes, or what menu it opens).
 9. **Write the screen spec** (references/screen-spec.md): the full format, with the button
-   manifest and the click log as observed evidence. After the first screen, the site-wide sections
-   only say what's new on this screen.
+   manifest and the click log as observed evidence, what you already knew filling the gaps (marked
+   known), and best-of features marked ★ and described in full. After the first screen, the
+   site-wide sections only say what's new on this screen. Update `knowledge.md` (confirmed,
+   changed) and `best-of.md` (new things you noticed that make it good).
 10. **Note open questions** (references/open-questions.md): 0 to 3 things you genuinely can't
     decide about how to build this screen in Scram, for the user.
 11. **Log it:** screen name, type, address, controls clicked, spec file, screens queued. Tell the
@@ -143,11 +162,16 @@ wall that needs credentials (ask the user). Then say what you did and didn't cov
 1. **Merge into one picture** (`specs/00-site.md`): one product summary, one screen inventory,
    one set of design tokens, one component inventory, one data model and backend theory, one
    workflow library (one entry per workflow, even if several screens trigger it), one list of open
-   questions. Prefer observed over inferred where screens disagree.
-2. **Check the quality bar** at the end of references/screen-spec.md.
-3. **Tell the user** in plain words: what you explored, what you didn't (login walls, buttons you
-   didn't press, skipped areas), the core features found, and the open questions.
-4. **Hand on.** Next come the user's questions (`scram-ask-questions`), the look (`scram-design`)
+   questions. Prefer observed over documented over known over inferred where they disagree.
+2. **Finish the best-of list** (references/best-of.md): check each item against what you saw and
+   what users say, rank it, note how each is kept in Scram, and list any Scram can't do exactly.
+   Anything you already knew about that you never saw on the site: mark it "known, not verified"
+   in the spec, or list it in the open questions if it matters.
+3. **Check the quality bar** at the end of references/screen-spec.md.
+4. **Tell the user** in plain words: what you explored, what you didn't (login walls, buttons you
+   didn't press, skipped areas), the core features found, **what makes the product great and
+   how the new app will keep it**, and the open questions.
+5. **Hand on.** Next come the user's questions (`scram-ask-questions`), the look (`scram-design`)
    and the build steps (`scram-plan-build`), if the user has those skills; `scram-autopilot` runs
    the whole job. Without them: ask the open questions yourself, then turn the spec into small
    build steps for Scram's AI, one screen or workflow per step, Setup first.
@@ -157,12 +181,17 @@ wall that needs credentials (ask the user). Then say what you did and didn't cov
 In the run folder `scram-run/<app-slug>/` (or in the chat if you can't write files):
 - `run.md`: the user's instructions, mode, budget, scope (core, skip, avoid fragments), the crawl
   log (screens explored, skipped with reasons, links not followed), progress;
+- `knowledge.md`: what you already knew about the product, updated as the site confirms or
+  changes it;
+- `best-of.md`: what makes the product great, ranked, and how each is kept in Scram;
 - `specs/<nn>-<screen-type>.md`: one screen spec per screen type, numbered in the order explored,
   and `specs/00-site.md`, the merged picture;
 - `open-questions.md`: the open questions, with the screen each came from.
 
 ## Quick reference
 
+- What you already know (first, by default): references/prior-knowledge.md
+- What makes it great, and keeping it: references/best-of.md
 - Scope and setup: references/setup-and-scope.md
 - The loop, screen types, queueing, refills, stopping: references/exploration-loop.md
 - Assessing, clicking, typing, undoing, recording: references/button-audit.md

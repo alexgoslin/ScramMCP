@@ -90,20 +90,31 @@ parts:
   (colours, fonts, type scale, radii, shadows / texture, spacing) for everything; nothing
   hard-coded. Shapes, the signature element, motion and copy voice follow the concept. If a screen
   would look generic (plain white, default blue buttons, plain cards), restyle it to the vibe.";
+- what must stay great: the best-of items (★), one line each;
+- the "How to read this file" conventions line for the TypeScript parts (references/typescript-spec.md);
 - the progress ledger (references/step-file.md) and, from Step 1 on, the "Already in this Scram
   project" line.
 
 No testing standard in the context (each step ends with the standard Quick check section) and no
 long history.
 
-**The reference** (detailed, written once):
-- the theme tokens with their values;
-- the full data model: every table, its columns and types, its relationships and its Table
-  Security rules;
-- the full navigation map;
+**The reference** (detailed, written once, its precise parts in TypeScript: references/typescript-spec.md):
+- the theme, as the exact theme call (the `scram-design` skill);
+- the full data model: every table as an `interface` (fields, types, rules as comments,
+  relationships by id) with its Table Security; every dropdown as an `enum` with its default; every
+  status order as a `const`;
+- the settings: `publicBaseUrl` (if the app hands out links) and every secret as a placeholder;
+- the ONE action that creates or changes each kind of record, by name;
+- the full navigation map: every page with its address and who may open it;
 - the shared components and their states.
 
-Step 0 gets the whole reference, because Setup builds all of it; after that it lives in the Scram
+Decide the data and actions by the method's rules (references/typescript-spec.md): one way to do
+each thing, append-only history, automatic moves forward only, secrets as placeholder settings,
+full addresses from `publicBaseUrl`, repeat-safe endpoints.
+
+Step 0 gets the whole reference, because Setup builds all of it (and also seeds the DEV ONLY test
+accounts with the admin one holding the admin role, since new accounts start with no roles, and
+asks the user to give their own account that role); after that it lives in the Scram
 project itself. Every later step gets a `## Relevant details` section restating **only** the parts of
 the reference that step uses: the tables (with the columns it reads or writes), routes, components
 and tokens it touches. Nothing else.
@@ -112,11 +123,14 @@ and tokens it touches. Nothing else.
 
 Use the format and templates in references/step-file.md. For every step after Setup:
 - **Objective first:** 1 to 3 lines on what the feature is for (the user goal), then "Done means:"
-  bullets, each an observable outcome from a user's point of view.
+  bullets, each an observable outcome from a user's point of view, then one **Done when:** line:
+  a single end-to-end check a person can do in the running app without reading the step.
 - **Scope:** the full, exact specification of what to build, taken from the specs' per-screen detail,
   component states and workflow write-ups for the screens this step covers. This is the one part
   that must be complete, not a summary: expand it into the detailed sections of
-  references/work-order-detail.md (Screens and controls, Workflows, Why it's built this way).
+  references/work-order-detail.md (Screens and controls, Workflows, Why it's built this way), with
+  the precise parts in TypeScript (references/typescript-spec.md): pages as `Page*` functions,
+  workflows as action functions with numbered steps and self-tests.
 - **Out of scope:** anything nearby that Scram's AI might build ahead of schedule (a related screen,
   a workflow a later step owns), said plainly; and what, if anything, exists instead as a visibly
   inactive placeholder.

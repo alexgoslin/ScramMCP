@@ -36,7 +36,10 @@ the screen it came from. Keep them in `open-questions.md` in the run folder, wit
    - which of two reasonable data designs to use;
    - payments and other services: in or out, and which provider;
    - naming (the app's name, if they care).
-3. **Not here:** the look, colours, fonts or vibe (the design questions cover those); anything
+3. **Never propose dropping a best-of item** (the research's list of what makes the product
+   great). If Scram can't do one exactly, ask which nearest version keeps its spirit, and
+   recommend the one closest to how it feels in the original.
+4. **Not here:** the look, colours, fonts or vibe (the design questions cover those); anything
    already decided; trivia. Prefer fewer, sharper questions: usually 3 to 7, at most 10. If
    nothing is genuinely open, ask none.
 

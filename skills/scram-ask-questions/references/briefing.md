@@ -24,9 +24,17 @@ buttons and menus, typed into search boxes without sending, noted what the site 
 its help pages and reviews); and what I deliberately didn't touch (anything that changes or
 deletes data or the account, areas out of scope).
 
+## What I already knew, and what I found
+In a few lines: what I knew about the product before exploring, what the site confirmed, and what
+was different or new.
+
 ## What I understood the product to be
 Who it's for, the main things people do with it, and the main "things" it keeps track of (posts,
 bookings, customers…) and how they relate.
+
+## What makes {product} great, and how we'll keep it
+The best-of list in plain words: each thing people love about it, and how our app keeps it
+(or the nearest version, where Scram can't do it exactly, and why).
 
 ## What we'll build
 One ### section per core feature: what it lets people do, the screens involved, the information

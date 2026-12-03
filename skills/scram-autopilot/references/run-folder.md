@@ -8,6 +8,8 @@ re-state the essentials (instructions, decisions, where the build is) whenever y
 ```
 scram-run/<app-slug>/
   run.md                 the run's state (below): read it first when resuming
+  knowledge.md           what you already knew about the product, checked against the site
+  best-of.md             what makes the product great, ranked, and how each is kept
   specs/<nn>-<kind>.md   one screen spec per kind of screen
                          (category runs: specs/<product>-<nn>-<kind>.md)
   open-questions.md      uncertainties noted while scouting

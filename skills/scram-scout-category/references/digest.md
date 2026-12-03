@@ -3,8 +3,9 @@
 Once a product is scouted, condense its screen specs (and what you learnt from reviews and its
 docs) into one digest. The tribunal works from the digests, so each must be concrete and
 complete: keep real labels, flows and numbers ("a 10 MB upload limit", "drag the handle on the
-left of a field", "up to 3 logic rules on the free plan"). Mark what's observed, documented and
-inferred, as in the specs. No marketing copy, no personal data.
+left of a field", "up to 3 logic rules on the free plan"). Mark what's observed, documented,
+known (from what you already knew, not seen) and inferred, as in the specs. No marketing copy, no
+personal data.
 
 ## The template (`digests/<product>.md`)
 
@@ -12,6 +13,10 @@ inferred, as in the specs. No marketing copy, no personal data.
 # {Product}: digest
 
 Researched: {date}; {how many} screens; how: {browser, signed in / public pages / docs only}; mode: {safe / full}.
+
+## What I already knew
+The headline points of what you knew before scouting, and what the scouting confirmed, corrected
+or couldn't check.
 
 ## Product and users
 What it is, who uses it, the main job it does.
@@ -32,8 +37,13 @@ notable components. (Reference for the design questions, not for copying.)
 The main records and how they relate; how the key actions work: checks, side effects, what's
 saved when, real-time or not.
 
+## What makes it great (best-of)
+The specific things its users love and choose it for, ranked: what each is, why users love it, the
+evidence (known / observed on {screen} / reviews: {source}), and how it feels to use. Not general
+praise: "drag a field anywhere and the form reflows instantly", not "great UX".
+
 ## Strengths
-What it does better than most.
+Anything else it does better than most.
 
 ## Weaknesses
 Friction, missing pieces, and what users complain about, each with its source ("G2 reviews, several

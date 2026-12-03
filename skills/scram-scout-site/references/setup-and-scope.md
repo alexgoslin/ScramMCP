@@ -53,8 +53,9 @@ Note in `run.md` where the app lives (all its addresses).
 
 ## 4. Decide the scope (the core features)
 
-From the first real app screen (its navigation, the links you can see, its visible text) and what
-you know of the product, decide:
+From what you already know (`knowledge.md`, references/prior-knowledge.md), the best-of list
+(references/best-of.md), and the first real app screen (its navigation, the links you can see,
+its visible text), decide:
 
 - **product:** one line on what it is and who uses it.
 - **core:** the features to explore and rebuild, most important first (typically 6 to 14). Each
@@ -74,6 +75,9 @@ Think critically about each feature:
   interactions like drag and drop) is fine: Scram's AI does the building. Too much means it
   needs something on Scram's "can't do" list, or a huge separate system (a full automation engine,
   an integrations marketplace, AI agents, video calls).
+
+Every best-of item is core. If one needs something on Scram's "can't do" list (section 6), keep
+it as the nearest version and make that one of the user's questions: never drop it quietly.
 
 Keep a feature when its value is real and the effort reasonable. Don't skip a feature just
 because it isn't the very centre of the product: saved views, favourites, dashboards built from

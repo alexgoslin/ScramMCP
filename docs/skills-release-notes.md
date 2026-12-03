@@ -2,6 +2,12 @@
 
 Your AI works with its own tools: a browser it controls (for example Claude in Chrome, or ChatGPT's agent mode) or computer use, plus web search. Nothing else to install.
 
+## New in 1.1
+
+- **Research starts from what your AI already knows.** Before it opens a site, it writes down what it knows about the product (its features, how they work, what people love and complain about), then checks all of it on the site. Nothing important is missed just because a screen couldn't be reached.
+- **It finds what makes the site great, and keeps it.** A ranked "best of" list (from what it knows, what users say in reviews, and what it sees) travels through every stage: the scope, your briefing, the design, the build steps (marked ★), the supervision (no cheaper substitutes) and the final review.
+- **Build steps follow the TypeScript research.** The precise parts of every step (tables, pages, actions) are written in the TypeScript style that research found Scram's AI reads best, with one "Done when" check per step, self-tests, a proper read-back, and an "As built" record that later steps follow.
+
 ## Install
 
 **The Claude app:**

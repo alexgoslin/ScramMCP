@@ -10,6 +10,10 @@ from and what the user wants to keep.
 | The look comes from a design concept, applied screen by screen | The look is one theme (batch 0) plus a few page notes |
 | You'll supervise Scram's AI through each step | The user wants one spec file they can keep and re-read, with an AS BUILT record |
 
+Both use the same TypeScript conventions for the precise parts (references/typescript-spec.md):
+step files keep the explaining parts in plain words around them and are supervised step by step;
+a brief is one TypeScript file the user keeps.
+
 A TypeScript brief is pseudo-code that Scram's AI reads very precisely: `interface` = a table,
 `enum` = a dropdown, `function` = an action, `Page*` = a page, comments = rules. It's never compiled.
 It is sent one **batch** at a time, each with a "Done when" line a person can check, and after each

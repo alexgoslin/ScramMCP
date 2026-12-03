@@ -7,13 +7,20 @@ for the screens it touches open beside you: the screen specs (their per-screen d
 library, the "why" notes and component states first), the user's decisions, the blueprint (category
 apps) and the design concept.
 
+The precise parts are written in TypeScript (references/typescript-spec.md): the data a step
+uses as interfaces and enums, each page as a `Page*` function, each workflow as an action function
+with numbered steps. The detail below goes into those, as fields, `// UI:` comments, rule comments
+and `// Why:` lines; the explaining sections stay in plain words.
+
 ## What to write, in this order (plain headings)
 
 ### ## Relevant details
-Keep the tables (with the columns it reads or writes), routes and shared components this step uses.
+Keep the tables (with the columns it reads or writes), routes and shared components this step uses,
+as a ```` ```ts ```` block of interfaces, enums and consts, written against what's **as built** so far.
 
 ### ## Objective
-Keep it (what the feature is FOR) and its "Done means:" outcomes.
+Keep it (what the feature is FOR) and its "Done means:" outcomes, and end with one **Done when:**
+line: a single end-to-end check a person can do in the running app without reading the file.
 
 ### ## Screens and controls
 For **every** screen, panel, dialog and menu this step builds or changes:
@@ -40,7 +47,9 @@ For **every** screen, panel, dialog and menu this step builds or changes:
   state, page size or limits.
 
 ### ## Workflows
-Every workflow this step creates or changes:
+Every workflow this step creates or changes, as an action function (`/** Action: … */`, numbered
+steps in its body, saying when it's the ONLY way a record is created or changed), followed by
+`// SELF-TESTS` with inputs and expected outputs for every pure function:
 - its name · its trigger · its inputs;
 - its actions, in order. Each Execute SQL described: what it selects, inserts or updates, with
   BEGIN/COMMIT where writes must succeed together;
@@ -82,7 +91,32 @@ Keep it (`- [ ] …` lines). You may make items more specific; don't add many (a
 - **No context block, no project overview, no testing rules and no filler** in these sections: the
   step's Context and Quick check section carry those.
 
-## A worked bullet
+## A worked control, in the TypeScript form
+
+```ts
+/** Page: /orders. Login with the Customer role. */
+function PageOrders() {
+  return {
+    row: {
+      cancel: {
+        button: "Cancel order", variant: "outline, danger colour", where: "right end of each order row",
+        shownWhen: "status is Pending", whileRunning: "disabled, with a spinner",
+        does: "opens CancelDialog",
+        // Why: cancelling can't be reversed, so it's confirmed first and styled as destructive;
+        // the button disappears once cancelled so it can't run twice.
+      },
+    },
+    CancelDialog: {
+      text: "Cancel this order? This can't be undone.",
+      confirm: { button: "Cancel order", variant: "filled, danger", does: "cancelOrder(order.id), then close; toast \"Order cancelled\"; the row updates in place" },
+      keep: { button: "Keep order", variant: "outline", does: "close" },
+      onError: "stay open; show \"Couldn't cancel the order. Try again.\" under the buttons",
+    },
+  };
+}
+```
+
+The same control in plain words, for comparison:
 
 > **Button "Cancel order"** (outline, danger colour, right end of each order row; shown only while
 > `orders.status` is "pending"; disabled with a spinner while it runs). Opens a confirm dialog

@@ -33,6 +33,10 @@ confidence.
 - **observed via UI timing**: the screen's behaviour shows it (updated before any request
   finished, so it's optimistic; showed a spinner, so it waits for the server);
 - **documented**: the product's own help pages, docs or changelog say so;
+- **known**: from what you already knew about the product (`knowledge.md`), not yet seen on the
+  site. Use it to fill what you couldn't see (a control you mustn't press, a screen behind a
+  paywall, what other users see), labelled "known, not verified". When the site confirms it, it's
+  observed; when the site differs, the site wins;
 - **inferred**: reasoning from static evidence (labels, icons, disabled states, nearby text,
   confirmation text, how such features are normally built). Label it "inferred, unverified", and
   for controls you deliberately didn't click, "inferred, unverified: not clicked".
@@ -130,7 +134,8 @@ the standard you hand to Scram's AI, written as hard requirements (see the templ
 - Source address(es):
 - Explored: {date}; how: {browser with clicks / browser read-only / documentation only}; mode: {safe / full}
 - Screen type: {type}; screen sizes checked: {1440 / 768 / 375, or which}
-- Evidence used: {screenshot, page capture, load trace, click log, docs}
+- Evidence used: {screenshot, page capture, load trace, click log, docs, what I already knew}
+- Best-of on this screen: {★ items from `best-of.md` that live here, or "none"}
 
 ## 1. Screen inventory
 | # | Screen or state | What it is | Screenshot |
@@ -162,6 +167,7 @@ the standard you hand to Scram's AI, written as hard requirements (see the templ
 - Appearance:
 - States seen: default / hover / active / focus / disabled / selected / loading / empty / error (say which were seen)
 - Starts workflow(s): {pointers to section 10}
+- ★ Best-of: {if it's one of the things that make the product great: which, and every detail of how it feels: speed, feedback, shortcuts, undo, what makes it pleasant}
 
 ## 5. Per-screen detail
 ### {Screen or state}
@@ -273,4 +279,8 @@ the standard you hand to Scram's AI, written as hard requirements (see the templ
 - Nothing inferred is written with the confidence of something observed.
 - A builder who has never seen the original could build something structurally correct and
   behaviourally coherent from it: not just similar-looking, and not a shell with dead buttons.
+- Every best-of item that lives on this screen is marked ★ and described in full, every state,
+  as it actually feels to use.
+- What you already knew is used, marked known where the site didn't show it, and corrected where
+  the site differs.
 - You haven't copied the original's branding, marketing copy or anyone's personal data.

@@ -1,9 +1,16 @@
 {
   "name": "scram",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Skills for building apps in Scram with your own AI: operate Scram's editor, scout sites, ask the right questions, design, plan small steps, supervise Scram's AI and review the result.",
-  "author": { "name": "Scram Software Limited" },
+  "author": {
+    "name": "Scram Software Limited"
+  },
   "homepage": "https://github.com/alexgoslin/ScramMCP",
   "repository": "https://github.com/alexgoslin/ScramMCP",
-  "keywords": ["scram", "no-code", "app builder", "skills"]
+  "keywords": [
+    "scram",
+    "no-code",
+    "app builder",
+    "skills"
+  ]
 }

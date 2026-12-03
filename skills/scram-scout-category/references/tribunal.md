@@ -60,6 +60,9 @@ First, the **product vision**, so every later decision fits one idea:
 - **Expectations:** 8 to 15 things a user arriving from the leading products will expect to just
   work, especially how things feel to use (drag and drop, editing in place, keyboard shortcuts,
   undo, instant feedback, live preview, autosave…), each naming the products that set it.
+- **The best of each:** from every digest's "What makes it great" list, the items our app must
+  have (most of them: these are why people use these products), each naming the product it comes
+  from. Together with the expectations, they're non-negotiable unless Scram can't do them.
 - **Signature ideas:** 2 to 5 ways our app can be better than all of them for its users, from the
   weaknesses and complaints in the digests.
 - **App name and idea:** an original name for our app (never any product's name or a play on it)

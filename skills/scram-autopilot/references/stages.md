@@ -15,6 +15,11 @@ method; the essentials are here so a run works without them.
 ## 2. Research
 
 **One site** (`scram-scout-site`):
+- First, before opening it: write down what you already know about the product (what it is, core
+  features and how they work, signature interactions, its data, what users love and complain
+  about, recent changes, what you're unsure of), marked **known** until the site confirms it. Then
+  the best-of list: the specific things that make it great, ranked, from what you know, what users
+  say (a quick web search of reviews) and, later, what you see.
 - Check you're in the product, not its public marketing site: if it shows "Log in / Sign up" and
   no account, ask the user to log in themselves in the browser you're using, then carry on from
   the app's main screen (it may live on another address, like `app.example.com`).
@@ -30,8 +35,8 @@ method; the essentials are here so a run works without them.
 - Never: log out, delete, deactivate, pay, upgrade, subscribe, post, reply, send, publish, invite,
   report or message; never visit left-out or business pages (about, careers, press, ads, help,
   docs, legal, pricing); stay on the product's own site.
-- **Produces:** `specs/` (one screen spec per kind of screen), `open-questions.md`, the scope in
-  `run.md`.
+- **Produces:** `knowledge.md`, `best-of.md`, `specs/` (one screen spec per kind of screen),
+  `open-questions.md`, the scope in `run.md`.
 
 **A category** (`scram-scout-category`):
 - Find 3 to 6 leading products with web search (leaders users know, plus ones that do the core job
@@ -78,10 +83,13 @@ what was inferred.
   (a short core every step carries, and the full reference that Step 0 builds); Step 0 Setup only
   (theme, tables with create/read/update/delete and security rules, pages and navigation, the app
   shell at desktop/tablet/mobile, current user, roles, a DEV ONLY email login with one test account
-  per role); then one screen or workflow per step, in dependency order; each step: objective and
-  "Done means", relevant details, screens and controls, workflows, why it's built this way, scope,
-  out of scope, needs the user, at most 6 checklist items, and the standard quick check; then a
-  final regression step. Split any step over about 6,000 characters or 6 checklist items.
+  per role, the admin one holding the admin role); then one screen or workflow per step, in
+  dependency order; each step: objective, "Done means" and one "Done when" check, relevant
+  details, screens and controls, workflows, why it's built this way, scope, out of scope, needs
+  the user, at most 6 checklist items, and the standard quick check (with its read-back); the
+  precise parts in TypeScript (tables as interfaces, dropdowns as enums, settings as consts,
+  pages as `Page*` functions, workflows as action functions with numbered steps and self-tests);
+  then a final regression step. Split any step over about 6,000 characters or 6 checklist items.
 - **Produces:** `steps/manifest.md` and `steps/step-<nn>-<slug>.md`.
 - **Done when:** every core feature is in a step, every step stands alone, and the last step is
   the final regression.

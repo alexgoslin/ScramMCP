@@ -18,6 +18,9 @@ exactly where the build is and why. Write it to `build-log.md` in the run folder
 - **Stalls:** nudges, halves, new chats (and the note you sent), drift corrections.
 - **The user:** each message from them, and your answer.
 - **Pauses:** what you asked the user for, and when they answered.
+- **Done when:** that you checked the step's "Done when" line yourself, and what you saw.
+- **As built:** that its read-back went into the step file's `## As built`, and any later steps you
+  adjusted to it (field renamed, page moved).
 - **Step complete:** the one-line summary of what was built.
 - **Equivalent results accepted:** anything built differently from the step file but working, and
   why you accepted it.
@@ -31,7 +34,10 @@ exactly where the build is and why. Write it to `build-log.md` in the run folder
   Arrow keys myself, asked it to check the selection with SQL.
 - 14:18 ✔ Verified: arrow keys move the selection; Escape closes the editor.
 - 14:22 Scram dropped back to Edit → Run on again.
-- 14:31 Reports objective achieved, nothing failed, nothing hardcoded → step complete:
+- 14:31 Reports objective achieved, nothing failed, nothing hardcoded; read-back: shortcuts in a
+  `KeyboardShortcuts` component, the help dialog became a page at /shortcuts.
+- 14:33 Done when checked myself: arrow keys and Escape work on the board → As built recorded;
+  step 7's link to the help dialog changed to /shortcuts → step complete:
   "Keyboard navigation and shortcuts on the board."
 ```
 
