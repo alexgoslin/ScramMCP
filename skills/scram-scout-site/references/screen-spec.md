@@ -88,7 +88,7 @@ toggling settings, signing in and out, presence and typing indicators), write th
 - **What Scram needs:** the behaviour to rebuild, in Scram's terms where you can (tables, a
   workflow on the button, page data that reloads, Table Security for who may see what, the file
   store for uploads), stated as requirements, not code. Where Scram can't do it the same way (no
-  live push), the nearest version (a Refresh button, a reload after each action).
+  live push), the nearest version (the screen refreshing itself every few seconds with a timer).
 
 Worked example, "Send message":
 > Trigger: the send button, or Enter in the message box (Shift+Enter for a new line, observed).
@@ -102,8 +102,9 @@ Worked example, "Send message":
 > is swapped for the saved one by matching the nonce. Failure (inferred): the item turns red with
 > "Retry". Why: an instant send matters for a frequent action; waiting for the server would feel
 > sluggish. What Scram needs: a messages table (channel, author, content, created_at), a send
-> workflow that inserts and returns the row, the list reloading after each send, and a Refresh
-> button for others' new messages (Scram has no live push).
+> workflow that inserts and returns the row, the list reloading after each send, and a timer
+> on the screen that refreshes the list every few seconds for others' new messages (Scram has no
+> live push).
 
 **Why (section 11, and inline in section 10).** For each workflow and each non-obvious structural
 or visual choice, a sentence or two on why it's plausibly built that way. Lenses: perceived speed

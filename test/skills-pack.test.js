@@ -10,7 +10,7 @@ import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { inflateRawSync } from "node:zlib";
-import { allSkillsZip, build, checkSkill, crc32, frontmatter, listSkills, pluginZip, ROOT, skillFiles, skillZip } from "../tools/skill-pack.mjs";
+import { allSkillsZip, build, checkSkill, crc32, frontmatter, listSkills, PLUGIN_FILE, pluginZip, ROOT, skillFiles, skillZip } from "../tools/skill-pack.mjs";
 
 const EXPECTED = [
   "scram-ask-questions",
@@ -158,6 +158,31 @@ test("build steps follow the TypeScript research: typed precise parts, Done when
   assert.match(read("scram-supervise-build"), /check the step's \*\*Done when\*\*\s+line yourself/);
 });
 
+test("lessons from real builds: refresh timers, the right user, no hidden bugs, app-wide rules", () => {
+  const all = (skill) => skillFiles(skill).map((f) => f.data.toString("utf8")).join("\n");
+  const every = EXPECTED.map(all).join("\n");
+  assert.doesNotMatch(every, /Refresh button (instead of|because)|use a Refresh\s+button/i); // a timer refreshes the screen instead
+  assert.match(all("scram-build-well"), /never let a repeating workflow save page state/i);
+  assert.match(all("scram-plan-build"), /Never let a repeating workflow save page state/);
+  const supervise = all("scram-supervise-build");
+  for (const want of [
+    /Scram's AI must never sign the preview in or out/,
+    /sign back in\s+as the admin test account/,
+    /Never accept a workaround that hides a bug/,
+    /After a big workflow edit, ask for its steps/,
+    /review the step against what has really been built/,
+    /AI response paused/,
+    /once it has finished building/,
+    /every step, without exception/,
+  ])
+    assert.match(supervise, want);
+  assert.match(all("scram-plan-build"), /Rules \(everywhere\)/);
+  assert.match(all("scram-plan-build"), /no placeholder is left/);
+  assert.match(all("scram-plan-build"), /over about \*\*7,500 characters\*\*/);
+  assert.match(all("scram-operate"), /dev app has been shut\s+down/);
+  assert.match(all("scram-review-app"), /Other kinds of user/);
+});
+
 test("the ZIPs: one per skill with its folder at the top, and one with every skill", () => {
   for (const name of EXPECTED) {
     const entries = unzip(skillZip(name));
@@ -169,25 +194,30 @@ test("the ZIPs: one per skill with its folder at the top, and one with every ski
   assert.deepEqual(skillZip("scram-operate"), skillZip("scram-operate")); // the same every time
   const out = mkdtempSync(join(tmpdir(), "skill-zips-"));
   const written = build(out).map((f) => f.slice(out.length + 1)).sort();
-  assert.deepEqual(written, [...EXPECTED.map((n) => `${n}.zip`), "scram-plugin.zip", "scram-skills-all.zip"].sort());
+  assert.deepEqual(written, [...EXPECTED.map((n) => `${n}.zip`), "Scram-Recreate-Full.zip", "scram-skills-all.zip"].sort());
+  assert.equal(PLUGIN_FILE, "Scram-Recreate-Full.zip");
 });
 
-test("the plugin ZIP (the Claude app's Upload plugin): exactly one plugin.json, and every skill under skills/", () => {
+test("Scram Recreate Full (the Claude app's Upload plugin): exactly one plugin.json, its README, and every skill under skills/", () => {
   const entries = unzip(pluginZip());
   const manifests = Object.keys(entries).filter((n) => n.endsWith(".claude-plugin/plugin.json"));
-  assert.deepEqual(manifests, ["scram/.claude-plugin/plugin.json"]);
-  assert.deepEqual(entries[manifests[0]], readFileSync(join(ROOT, ".claude-plugin", "plugin.json")));
-  for (const name of EXPECTED) for (const f of skillFiles(name)) assert.deepEqual(entries[`scram/skills/${name}/${f.path}`], f.data, `${name}/${f.path}`);
-  assert.ok(Object.keys(entries).every((n) => n.startsWith("scram/")));
+  assert.deepEqual(manifests, ["scram-recreate-full/.claude-plugin/plugin.json"]);
+  const manifest = JSON.parse(entries[manifests[0]].toString("utf8"));
+  assert.equal(manifest.name, "scram-recreate-full");
+  assert.equal(manifest.displayName, "Scram Recreate Full");
+  assert.match(entries["scram-recreate-full/README.md"].toString("utf8"), /^# Scram Recreate Full\n[\s\S]*Claude in Chrome/);
+  for (const name of EXPECTED) for (const f of skillFiles(name)) assert.deepEqual(entries[`scram-recreate-full/skills/${name}/${f.path}`], f.data, `${name}/${f.path}`);
+  assert.ok(Object.keys(entries).every((n) => n.startsWith("scram-recreate-full/")));
 });
 
 test("the Claude Code plugin: the repo is the plugin, and its marketplace lists it", () => {
   const plugin = JSON.parse(readFileSync(join(ROOT, ".claude-plugin", "plugin.json"), "utf8"));
   const market = JSON.parse(readFileSync(join(ROOT, ".claude-plugin", "marketplace.json"), "utf8"));
-  assert.equal(plugin.name, "scram");
+  assert.equal(plugin.name, "scram-recreate-full");
+  assert.equal(plugin.displayName, "Scram Recreate Full");
   assert.match(plugin.version, /^\d+\.\d+\.\d+$/);
   assert.equal(market.plugins.length, 1);
-  assert.deepEqual([market.plugins[0].name, market.plugins[0].source], ["scram", "./"]);
+  assert.deepEqual([market.plugins[0].name, market.plugins[0].source], ["scram-recreate-full", "./"]);
   assert.ok(market.owner?.name);
 });
 

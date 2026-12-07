@@ -29,8 +29,9 @@ the screen it came from. Keep them in `open-questions.md` in the run folder, wit
 2. **Then the other open decisions**, for example:
    - how sign-up and sign-in work (email and password, invite-only, Google…), and which kinds of
      users (roles) there are;
-   - whether a feed or list must update live, or on refresh (Scram has no live push: a Refresh
-     button or reload after each action is the usual answer);
+   - whether a feed or list must stay current by itself (Scram has no live push, but the screen can
+     refresh itself every few seconds with a small timer: the usual answer for anything that must
+     stay current), or only on refresh;
    - how media uploads are stored and limited;
    - what happens with features Scram can't do the same way;
    - which of two reasonable data designs to use;
@@ -55,8 +56,8 @@ Example:
 
 > **2. Should the feed update by itself?** (Scram can't push live updates, so this decides how
 > new posts appear.) *From: Home feed.*
-> a. A "New posts" button that loads them (recommended)
-> b. The feed refreshes after each action you take
+> a. The feed refreshes itself every few seconds (recommended)
+> b. A "New posts" button that loads them
 > c. Only when the page is reloaded
 
 ## What good looks like

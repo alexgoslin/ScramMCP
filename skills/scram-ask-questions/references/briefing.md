@@ -49,8 +49,9 @@ Each question, the answer that will be used, and in a few words what that change
 questions were needed.")
 
 ## Where Scram's limits change things
-Features that will be simplified because Scram can't do them yet (for example a Refresh button
-instead of live updates), and what the simpler version is. Or "None".
+Features that will be simplified because Scram can't do them yet (for example a screen that
+refreshes itself every few seconds instead of instant live updates), and what the simpler version
+is. Or "None".
 
 ## To double-check
 What I guessed or couldn't see (behind a login, buttons I didn't press), so you can correct me.

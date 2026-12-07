@@ -49,12 +49,21 @@ reads attached `.md` files well.
 
 - Signs it's working: the box says "Add to queue…", progress lines appear ("85s · 9 steps …"),
   and the send arrow has turned into a square stop button (it may have no label).
-- A message sent now is queued: don't send anything unless you mean to add to its queue.
+- A message sent now is queued, and Scram's AI reads it at its next step, part-way through the
+  task. So normally **wait until it has finished building** before you send anything. Send while
+  it works only when it's urgent and it must see it now: it's clearly heading the wrong way (one
+  short correction, then let it carry on), or the user asks for something immediately.
 - **To stop it** (it's going the wrong way, or the user asks): click that square stop button.
 - Keep the chat scrolled to its newest message: Scram stops following new output once the chat is
   scrolled up, and a page reload redraws it from the top.
 - Keep Scram's tab visible, and keep Run mode on (see run-mode-and-preview.md): Scram can drop back
   to Edit while its AI works.
+
+## Reading a long reply
+
+Scroll through the chat and zoom in to read it on screen. Copying the chat's text out with a
+script can be blocked when the reply contains a link with an access key in it; reading it on screen
+always works.
 
 ## Knowing it has finished
 

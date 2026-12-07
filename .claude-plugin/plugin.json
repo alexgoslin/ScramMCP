@@ -1,7 +1,8 @@
 {
-  "name": "scram",
-  "version": "1.1.0",
-  "description": "Skills for building apps in Scram with your own AI: operate Scram's editor, scout sites, ask the right questions, design, plan small steps, supervise Scram's AI and review the result.",
+  "name": "scram-recreate-full",
+  "displayName": "Scram Recreate Full",
+  "version": "1.2.0",
+  "description": "Build whole apps in Scram with your own AI: scout the sites you like, ask the right questions, design, plan small steps, supervise Scram's AI and review the result.",
   "author": {
     "name": "Scram Software Limited"
   },

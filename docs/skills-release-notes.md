@@ -2,6 +2,15 @@
 
 Your AI works with its own tools: a browser it controls (for example Claude in Chrome, or ChatGPT's agent mode) or computer use, plus web search. Nothing else to install.
 
+## New in 1.2: Scram Recreate Full, and lessons from real builds
+
+- **One file for Claude: Scram-Recreate-Full.zip.** Every skill plus what Claude needs to load them, as the plugin **Scram Recreate Full**. (It replaces the plugin called "scram": remove that one first.)
+- **Screens that must stay current refresh themselves** every few seconds with a timer on the screen, and never with a workflow that keeps re-starting itself (that writes old page state back over the screen).
+- **Features for one kind of user are checked as that user** (a customer, a guest, a role) in a separate tab, then it signs back in as admin. Scram's AI never signs the preview in or out.
+- **Stricter supervising:** the "Done when" check every step without exception; no workaround that hides a bug; test changes through the app's own buttons when they have side effects; after a big workflow edit, Scram's AI lists the workflow's steps; messages go to Scram's AI once it has finished building, unless urgent; each step is reviewed against what's really been built before it's sent.
+- **Steps:** a "Rules" line of app-wide rules in every step (a step that adds one applies it to every screen it affects), "no placeholder is left" when a page replaces a "coming soon" one, whose screen a check is on, and a 7,500-character limit.
+- **Scram's editor:** what to do when the preview stays outdated (Edit, then Run), checking for "AI response paused" every time, and reading long replies on screen.
+
 ## New in 1.1
 
 - **Research starts from what your AI already knows.** Before it opens a site, it writes down what it knows about the product (its features, how they work, what people love and complain about), then checks all of it on the site. Nothing important is missed just because a screen couldn't be reached.
@@ -11,13 +20,13 @@ Your AI works with its own tools: a browser it controls (for example Claude in C
 ## Install
 
 **The Claude app:**
-1. Download **scram-plugin.zip** below (all ten skills in one file).
-2. In Claude, go to **Customize**, click **Add**, then **Upload plugin**, and choose `scram-plugin.zip`. (Or **Add → Add marketplace**, enter `alexgoslin/ScramMCP`, and install the **scram** plugin from it.)
+1. Download **Scram-Recreate-Full.zip** below (all ten skills, and what Claude needs to load them, in one file).
+2. In Claude, go to **Customize**, click **Add**, then **Upload plugin**, and choose `Scram-Recreate-Full.zip`. It shows up as **Scram Recreate Full**. (If you had the older plugin called **scram**, remove it first. Or: **Add → Add marketplace**, enter `alexgoslin/ScramMCP`, and install **scram-recreate-full** from it.)
 3. To build in Scram, Claude needs a browser it can use, such as Claude in Chrome (Settings → Connectors → Claude in Chrome).
 
 (If your Claude shows **Customize → Skills → Upload a skill** instead, upload the separate skill ZIPs below one at a time, with code execution switched on in **Settings → Capabilities**.)
 
-**Claude Code:** `/plugin install scram --marketplace alexgoslin/ScramMCP` installs every skill at once.
+**Claude Code:** `/plugin install scram-recreate-full --marketplace alexgoslin/ScramMCP` installs every skill at once.
 
 **The ChatGPT desktop app or OpenAI's Codex:** download `scram-skills-all.zip`, unzip it, and put the skill folders in the `.agents/skills` folder in your home folder (create it if it isn't there), then restart the app. Or upload the ZIPs in ChatGPT's skills settings.
 

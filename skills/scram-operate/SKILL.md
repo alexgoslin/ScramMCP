@@ -74,8 +74,11 @@ Details and the exact wording are in references/ai-chat.md. In short:
   button has gone back to the send arrow and the chat has been quiet for about 25 seconds, or
   sooner if a plan card or a question form is waiting for you. Keep the chat scrolled to the
   bottom: it stops following new output once scrolled up.
+- **Wait until it has finished before sending more.** It reads messages queued while it works at
+  its next step, part-way through: send one then only when it's urgent (it's heading the wrong way).
 - **Read only what's new**, and skip its collapsed "Thought for …" blocks and tool-step lists:
-  they're its private working, not its reply.
+  they're its private working, not its reply. Read long replies on screen (scroll and zoom):
+  copying the chat out with a script can be blocked when a reply holds a link with an access key.
 
 ## Edit, Run and the preview
 
@@ -86,13 +89,16 @@ Details in references/run-mode-and-preview.md.
 - The Run toolbar: **Refresh**, the **path box** (type a path such as `/orders`, then Enter),
   **Preview size** (Desktop / Tablet / Mobile, `breakpoint=` in the address), and a small number
   badge that opens the **Activity** panel (close it with its ✕).
-- After a rebuild the preview may say "This version is outdated" or "Build pending": wait for the
-  build, then press Refresh.
+- After a rebuild the preview may say "This version is outdated", "Click to update" or "Build
+  pending": wait for the build, then press Refresh. If it's still outdated after that, the dev app
+  was shut down: switch to Edit and back to Run (references/run-mode-and-preview.md).
 
 ## Keep Scram's tab on screen
 
-Scram pauses its AI when its tab isn't the visible one ("AI paused by the browser"). Keep the Scram
-tab in front, in its own window, while Scram's AI works. Don't minimise that window.
+Scram pauses its AI when its tab isn't the visible one ("AI paused by the browser", "AI response
+paused"). Keep the Scram tab in front, in its own window, while Scram's AI works. Don't minimise
+that window. Look for the paused notice every time you check on the chat, and get it going again
+straight away (references/recovery.md).
 
 ## Getting back to the page view
 

@@ -40,14 +40,20 @@ forms, Run mode, the preview, getting back to the page view, what never to click
    > choose what best serves it. Then do the quick check at the end of the file and report back
    > in a few lines.
 
-   Before sending, fill the step's "## Before this step" section (it travels in the file): the
-   answers to any questions Scram's AI asked at the end of the last step, and any fixes the last
-   read-back showed are needed. Add the user's standing instructions and spec changes, if any
+   Before sending, **review the step against what has really been built** (the As built notes, the
+   pages and addresses that actually exist, how things were really done) and change anything that
+   no longer fits: steps written up front can assume pages or rules that turned out differently.
+   Then fill its "## Before this step" section (it travels in the file): the answers to any
+   questions Scram's AI asked at the end of the last step, and any fixes the last read-back showed
+   are needed. Add the user's standing instructions and spec changes, if any
    (references/user-messages.md). Start the step's tally afresh: rounds, nudges, items verified,
    messages sent.
 2. **Wait** until Scram's AI has finished its turn or is waiting for you (a plan card, a question
-   form). While waiting, every 15 to 30 seconds: keep Run mode on, keep the running app in view,
-   keep the chat scrolled to the bottom, and check for messages from the user.
+   form). While waiting, every 15 to 30 seconds: look for "AI response paused" / "AI paused by the
+   browser" (if it's there, bring Scram's tab to the front and get it going again), keep Run mode
+   on, keep the running app in view, keep the chat scrolled to the bottom, and check for messages
+   from the user. Don't send Scram's AI anything while it builds unless it's urgent: it reads queued
+   messages part-way through.
 3. **Read what's new**: expand "Read more", skip "Thought" blocks, and look at a screenshot at the
    start of a step and whenever something looks unusual (an error, a dialog or form, no new output,
    the bot stuck or saying the app isn't running).
@@ -56,8 +62,8 @@ forms, Run mode, the preview, getting back to the page view, what never to click
    - A plan card with "Approve plan" and no question form → approve it.
    - A question → answer it yourself from the step file, decisively.
    - It reports the step built and checked, with nothing failing → check the step's **Done when**
-     line yourself in the running app, record its read-back under **As built** in the step file,
-     then **the step is complete**.
+     line yourself in the running app (as the kind of user the step is for, if it's only for one),
+     record its read-back under **As built** in the step file, then **the step is complete**.
    - A real gap in its report → ask for exactly that.
    - It stopped, went quiet or looks cut off → "Please continue where you left off."
    - It asks for Run mode, or says the app isn't running → restart Run yourself, then "Run mode is
@@ -88,6 +94,10 @@ send Scram's AI one list of fixes as a final step. Supervise that step like any 
 - **Never pause because a step is long.** There's no round limit. Nudge, re-explain, try another
   approach, start a new chat; ask the user only for the things in "When to stop and ask the user".
 - **Never accept work it says it couldn't test** (it can't sign in, a key is missing).
+- **Never accept a workaround that hides a bug.** Ask for the cause to be fixed.
+- **Check as the right user.** Features only for one kind of user, you check as that user in a
+  separate tab (via the DEV ONLY login), then sign back in as admin. Scram's AI never signs the
+  preview in or out.
 - **Never accept a downgraded ★ item** (one of the things that make the original great, marked ★
   in the step): if it built a simpler substitute (buttons instead of dragging, a reload instead of
   an instant update), ask for the real thing once, with the step's detail; accept the nearest

@@ -19,6 +19,12 @@ result with SQL when it matters.
 - **Screen sizes.** It can't resize the preview: switch to Tablet and Mobile yourself.
 - **Seeing.** It can't see colours, positions, overlap, scrollbars or contrast: you judge those from
   screenshots and the layout check.
+- **Other kinds of user.** It only tests as whoever is signed in to the preview, and must never sign
+  the preview in or out. For features built only for one kind of user (customers, guests, a role,
+  public visitors), check them yourself as that user: a separate tab at the app's own address,
+  signed in with that role's DEV ONLY test account (`/dev-login`), or logged out for public pages.
+  Features built for everyone only need checking once. Afterwards, sign back in as the admin test
+  account.
 
 ## Then have it check the data
 

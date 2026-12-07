@@ -62,7 +62,9 @@ accept it and move on.
   jobs.
 - **Scheduled jobs / CRON** (nightly syncs, daily digests).
 - **Real-time push** (WebSockets, server-sent events): no live chat updates, presence or live
-  notifications. Use a Refresh button, or reload after each action.
+  notifications pushed from the server. A screen that must stay current gets a small timer that
+  refreshes its data every few seconds; each run sees the page as it is now. Never use a workflow
+  that keeps re-starting itself for this (references/gotchas.md).
 - **Database triggers** (run a workflow when a row changes): the workflow that writes the row does
   the side effect itself.
 - **External database access** (a connection string, BI tools, replication).

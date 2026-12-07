@@ -4,7 +4,8 @@
 //   node tools/skill-pack.mjs check   lists any problems (exit code 1 if there are some)
 //   node tools/skill-pack.mjs build   checks, then writes dist/skills/<name>.zip for each skill
 //                                     dist/skills/scram-skills-all.zip (every skill folder), and
-//                                     dist/skills/scram-plugin.zip (every skill as one plugin)
+//                                     dist/skills/Scram-Recreate-Full.zip (every skill as one plugin,
+//                                     for the Claude app's Upload plugin)
 //
 // The rules are in docs/skills-conventions.md.
 
@@ -187,16 +188,19 @@ export function skillEntries(names, prefix = "") {
 export const skillZip = (name) => zip(skillEntries([name]));
 export const allSkillsZip = () => zip(skillEntries(listSkills()));
 
-// Every skill as one plugin, for the Claude app's Customize → Add → Upload plugin (and Claude
-// Code): scram/.claude-plugin/plugin.json plus scram/skills/<name>/…
-export const PLUGIN_NAME = "scram";
+// Every skill as one plugin, "Scram Recreate Full", for the Claude app's Customize → Add → Upload
+// plugin (and Claude Code): <name>/.claude-plugin/plugin.json, <name>/README.md and
+// <name>/skills/<skill>/…, where <name> is the plugin's name in .claude-plugin/plugin.json.
+export const PLUGIN_FILE = "Scram-Recreate-Full.zip";
+export const pluginManifest = () => JSON.parse(readFileSync(join(ROOT, ".claude-plugin", "plugin.json"), "utf8"));
 export function pluginZip() {
   const manifest = readFileSync(join(ROOT, ".claude-plugin", "plugin.json"));
-  const p = `${PLUGIN_NAME}/`;
+  const p = `${pluginManifest().name}/`;
   return zip([
     { name: p },
     { name: `${p}.claude-plugin/` },
     { name: `${p}.claude-plugin/plugin.json`, data: manifest },
+    { name: `${p}README.md`, data: readFileSync(join(ROOT, "docs", "plugin-readme.md")) },
     { name: `${p}skills/` },
     ...skillEntries(listSkills(), `${p}skills/`),
   ]);
@@ -213,7 +217,7 @@ export function build(out = OUT) {
   const all = join(out, "scram-skills-all.zip");
   writeFileSync(all, allSkillsZip());
   written.push(all);
-  const plugin = join(out, "scram-plugin.zip");
+  const plugin = join(out, PLUGIN_FILE);
   writeFileSync(plugin, pluginZip());
   written.push(plugin);
   return written;

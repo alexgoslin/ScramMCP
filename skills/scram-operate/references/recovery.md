@@ -49,10 +49,21 @@ its newest message, and check Run mode.
 - A new tab opened (the external preview link, the manual): close it, or switch back to the Scram
   editor tab.
 
-## "AI paused by the browser"
+## "AI paused by the browser" / "AI response paused"
 
-Scram pauses its AI when its tab isn't the visible one. Bring the Scram tab to the front and keep
-its window visible (not minimised). If the user's other windows keep covering it, tell them.
+Scram pauses its AI when its tab isn't the visible one. Look for this notice **every time you check
+on the chat** while Scram's AI works: it can happen several times in a build. Bring the Scram tab to
+the front, keep its window visible (not minimised), and get it going again (its resume control if
+there is one, otherwise "Please continue where you left off."). If the user's other windows keep
+covering it, tell them.
+
+## The preview is old, asleep or stuck
+
+- "This version is outdated", "Click to update", or the dev app gone to sleep: wait for the build,
+  then press Refresh (or "Click to update").
+- Still outdated after waiting: the dev app was shut down. Switch to Edit, then back to Run.
+  (Clicking Run when it's already on opens the list of builds: press Escape.)
+- The editor falls back to the page overview: open the page's own editor address directly.
 
 ## Scram's AI stopped
 

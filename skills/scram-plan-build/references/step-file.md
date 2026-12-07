@@ -69,8 +69,9 @@ SELF-TESTS for its pure functions}
 
 Headings exactly as above ("## Before this step", "## Context", "## Relevant details", "##
 Objective", "## Screens and controls", "## Workflows", "## Why it's built this way", "## Scope", "##
-Out of scope", "## Needs the user", "## Testing checklist"). Leave out "Before this step" and
-"Needs the user" when there's nothing in them. Step 0 has no "Relevant details": it carries the
+Out of scope", "## Where the new rule applies", "## Needs the user", "## Testing checklist"). Leave
+out "Before this step", "Where the new rule applies" (only for a step that adds an app-wide rule)
+and "Needs the user" when there's nothing in them. Step 0 has no "Relevant details": it carries the
 whole reference in its Context instead. A step that builds a best-of item marks it **★** where it
 appears, with every detail of how it feels.
 
@@ -246,6 +247,7 @@ function seedTestAccounts(): void { /* 1. … 2. … */ }
 - Index: tables {names}; pages {names and paths}; shared components {names}; the ONE action for each kind of record: {names}.
 - Design: VIBE: {…}. CONCEPT: {…}. Use the project theme for everything; nothing hard-coded; shapes, the signature element, motion and voice follow the concept.
 - What must stay great (★): {the best-of items, one line each}.
+- Rules (everywhere): {each app-wide rule, one line}.
 - How to read this file: {the conventions line}
 - Already built (Steps 0–{n-1}): {ledger}
 - Everything earlier steps built (theme, database + security, routes, components) is already in this Scram project: look things up there, don't re-create them.
@@ -260,7 +262,7 @@ enum {Choice} { … }
 {What this feature is for.}
 Done means:
 - {Outcome, from a user's point of view, end to end.}
-**Done when:** {one end-to-end check in the running app, as a user, logged out where the page is public}.
+**Done when:** {one end-to-end check in the running app, as a user: say whose screen it's on when it isn't the admin's ("as a customer, on her own device"), logged out where the page is public; "and no placeholder is left" when this step replaces one}.
 
 ## Screens and controls
 ```ts
@@ -295,6 +297,10 @@ function {action}({inputs}): {result} {
 
 ## Out of scope
 - {Nearby things a later step owns; inactive placeholders instead, if the layout needs them.}
+
+{If this step adds a rule that holds everywhere:}
+## Where the new rule applies
+- {Each existing screen and workflow it affects, and what changes there.}
 
 ## Testing checklist
 - [ ] As a user, I can {…} and then {…}.

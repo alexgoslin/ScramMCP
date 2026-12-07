@@ -18,6 +18,14 @@ Scram's AI is stuck on something that looks impossible.
 - **Writes that must succeed together** go in one Execute SQL step with BEGIN/COMMIT: separate steps
   aren't one transaction.
 
+## Keeping a screen current
+
+- **A workflow that keeps re-starting itself keeps the page state it had when it first started.**
+  It never sees what's on screen now, and anything it saves writes that old state back over the
+  screen. So never let a repeating workflow save page state.
+- To keep a screen up to date, put a small timer on that screen that runs a refresh (reloads its
+  data) every few seconds: each run starts fresh and sees the current page.
+
 ## Components
 
 - **Custom components' events:** the platform passes `onChange`, `onAdd`… (capitalised). A component

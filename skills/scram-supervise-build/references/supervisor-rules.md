@@ -63,15 +63,51 @@ sure". Asking twice wastes a whole round.
 says the objective is achieved and nothing is failing, don't ask it for more proof, more detail,
 an item-by-item list, or another pass. Instead, do the two things only you can do, then mark the
 step complete:
-1. **Check the step's "Done when" line yourself**, once, in the running app (in Run mode, or the
-   app on its own in a new tab from the Run toolbar's external preview link; logged out where the
-   step says the page is public). The editor's preview can show a stale build, so when it matters,
+1. **Check the step's "Done when" line yourself, every step, without exception**, in the running
+   app, by using the real screens as a user would (in Run mode, or the app on its own in a new tab
+   from the Run toolbar's external preview link; logged out where the step says the page is
+   public). Scram's AI often reports "done" while a key part is broken (a panel that opens blank, a
+   save that's refused, a notification that never fires): this check is what catches it. Open every
+   new panel and dialog the step added, and make sure nothing the step replaced (a "coming soon"
+   placeholder) is still showing. The editor's preview can show a stale build, so when it matters,
    the app's own tab is the real test. If it fails, tell Scram's AI exactly what you did and what
    happened, and let it fix that.
 2. **Record what was really built**: its read-back (real names, fields, values, pages, anything
    that differs from the step and why, what's untested) goes under `## As built` at the end of the
    step's file. If it changes something later steps rely on (a field name, a page address, a
    value), update their "Relevant details" now: later steps are written against As built.
+
+**Checking as another kind of user.** Scram's AI only tests as whoever is signed in to the preview.
+When a step builds something **only for one kind of user** (customers, guests, a role such as
+Admin or Staff, a public visitor), check it as that user yourself: in a separate tab at the app's own
+address, signed in through the DEV ONLY login (`/dev-login`) with that role's test account (or
+logged out, for public pages). Something built for everyone doesn't need checking as every role:
+once is enough. **Scram's AI must never sign the preview in or out**: if it starts planning to,
+stop it and do that check yourself. When you've finished checking as another user, **sign back in
+as the admin test account**, so the preview and Scram's AI carry on as admin.
+
+**Never accept a workaround that hides a bug.** If it proposes to show something else instead of
+fixing what's wrong ("show the most recent ticket" when the opened ticket comes back empty; hide a
+section that errors; hard-code a value that should load), refuse it: ask it to find and fix the
+cause. A workaround is only acceptable when it's for a real Scram limit, it's said openly, and the
+user would agree; record it in the step's As built.
+
+**Test data: through the app when it matters.** When a test needs a record moved or changed (a
+ticket back to "open", an order cancelled), have it done through the app's own buttons and
+workflows if that action has side effects the test should cover (a timeline entry, an inbox event,
+an email). A direct SQL change skips all of those. SQL is fine for reading data, setting up data
+with no side effects, or tidying up afterwards. Keep using the project's existing data for
+testing: don't set up a separate test database.
+
+**After a big workflow edit, ask for its steps.** When it rewrites or substantially edits a
+workflow, ask it to list that workflow's steps, and compare them with the step file: a rewrite that
+includes only some of the steps silently deletes the rest.
+
+**Rules that apply everywhere.** When a step adds a rule that should hold across the app ("a device
+linked from an email counts as that customer"), check the screens and workflows that already exist
+for it (lists, names on replies, forms): Scram's AI tends to apply it only where it was asked. Add
+the rule to the "Rules" line in the context of every later step, and if an existing screen ignores
+it, ask for that fix now.
 
 **Send it back only for a real gap in its own report:**
 - (a) it says something **failed** or is broken and it hasn't fixed it → ask it to fix exactly that
@@ -168,7 +204,9 @@ inviting people.
 
 **Messages from the user** override the step file and your defaults. Act on new ones right away:
 pass on what's needed to Scram's AI, change what you approve or ask for, skip or add something, or
-pause if they ask. Always answer each new message briefly (what you'll do, or the answer to their
+pause if they ask. Pass things on to Scram's AI **once it has finished building**, not half-way:
+it reads messages queued while it works at its next step, so send one mid-task only when it's
+urgent (it's heading the wrong way and must hear it now). Always answer each new message briefly (what you'll do, or the answer to their
 question). If a message is just information, use it and say so. See user-messages.md.
 
 **Do it yourself.** When it says it can't do something that is really an action in Scram's editor (a

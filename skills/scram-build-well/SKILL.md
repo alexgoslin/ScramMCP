@@ -19,8 +19,9 @@ builds the right thing first time.
    existing product? Take its structure and features, never its name, logo, copy or exact look.
 2. **Plan only what Scram can build.** Check every feature against Scram's official limits
    (references/platform.md): no live push updates, scheduled jobs, charts, maps, fuzzy search,
-   database triggers or bulk background jobs. Build the nearest simple version (a Refresh button
-   instead of live updates; numbers as cards instead of a chart) or leave it out and say why.
+   database triggers or bulk background jobs. Build the nearest simple version (a timer on the
+   screen that refreshes it every few seconds instead of live updates; numbers as cards instead of a
+   chart) or leave it out and say why.
    Rich interactions (drag and drop, inline editing, shortcuts, live previews) **are** possible:
    plan them when users expect them. How much work something is never matters: Scram's AI builds.
 3. **Size the request, then pick its form** (references/writing-requests.md):

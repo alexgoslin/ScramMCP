@@ -64,9 +64,14 @@ running app is on screen.
 
 ## Notices after a rebuild
 
-- "This version is outdated" or "Build pending": the build is still going or the preview is old.
-  Wait for the build to finish (the Activity panel shows it), close the Activity panel, then press
-  Refresh.
+- "This version is outdated", "Click to update", "Build pending", or a dev app that has gone to
+  sleep: the build is still going or the preview is old. Wait for the build to finish (the Activity
+  panel shows it), close the Activity panel, then press **Refresh** (or click "Click to update").
+- **"This version is outdated" won't go away** after waiting and Refresh: the dev app has been shut
+  down, and Refresh doesn't bring it back. Switch to **Edit**, then back to **▷ Run**: that starts
+  it again. (Clicking Run while it's already on opens the list of builds instead: press Escape.)
+- **The editor falls back to the page overview** instead of the page: open the page's own editor
+  address directly (the one with `/page/` and `preview=run` in it).
 - A blank page, a skeleton that never fills in, or a placeholder: restart Run (above).
 - A form submission can leave the preview on an error page even though the data was saved: check
   the data (have Scram's AI look in the database) before submitting again, then press Refresh.

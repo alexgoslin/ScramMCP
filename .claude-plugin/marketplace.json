@@ -1,12 +1,14 @@
 {
   "name": "scram-skills",
-  "owner": { "name": "Scram Software Limited" },
+  "owner": {
+    "name": "Scram Software Limited"
+  },
   "description": "Scram's skills for AI agents: build apps in Scram end to end.",
   "plugins": [
     {
-      "name": "scram",
+      "name": "scram-recreate-full",
       "source": "./",
-      "description": "Operate Scram's editor, scout sites to recreate their features, ask the right questions, design, plan small build steps, supervise Scram's AI and review the result.",
+      "description": "Scram Recreate Full: every Scram skill in one plugin. Scout sites to recreate their features, ask the right questions, design, plan small build steps, supervise Scram's AI and review the result.",
       "category": "productivity"
     }
   ]

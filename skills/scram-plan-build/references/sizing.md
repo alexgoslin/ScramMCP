@@ -5,8 +5,8 @@ Scram's AI handles a step well when it can hold all of it in mind and test it in
 ## The limits
 
 A step is too big when either is true:
-- its text is over about **6,000 characters** (before the Context is added; the TypeScript blocks
-  count too);
+- its text is over about **7,500 characters** (before the Context is added; the TypeScript blocks
+  count too: steps that held 7,500 to 8,500 characters worked, but the bigger ones took more rounds);
 - its testing checklist has more than **6 items** (count the `- [ ]` lines; without checkboxes,
   the list items under "## Testing checklist").
 
@@ -24,7 +24,7 @@ Split a step that's too big into **2 or 3 consecutive, smaller steps** that toge
 - has its own Scope and Out of scope, and its own testing checklist of at most 6 `- [ ]` items that
   check those outcomes end to end;
 - ends with the standard Quick check section, and nothing else about testing;
-- stays well under 6,000 characters.
+- stays well under 7,500 characters.
 
 Good places to cut: by screen (the list, then the detail view), by workflow (add and view, then edit
 and delete, then attachments), or by state (the main flow, then the empty and error cases if they're

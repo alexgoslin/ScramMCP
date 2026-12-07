@@ -91,6 +91,9 @@ parts:
   hard-coded. Shapes, the signature element, motion and copy voice follow the concept. If a screen
   would look generic (plain white, default blue buttons, plain cards), restyle it to the vibe.";
 - what must stay great: the best-of items (★), one line each;
+- **the rules that apply everywhere**, one line each ("a device linked from an email counts as that
+  customer", "prices show with the currency symbol"): every rule any step adds goes on this list, so
+  every later step carries it;
 - the "How to read this file" conventions line for the TypeScript parts (references/typescript-spec.md);
 - the progress ledger (references/step-file.md) and, from Step 1 on, the "Already in this Scram
   project" line.
@@ -124,7 +127,13 @@ and tokens it touches. Nothing else.
 Use the format and templates in references/step-file.md. For every step after Setup:
 - **Objective first:** 1 to 3 lines on what the feature is for (the user goal), then "Done means:"
   bullets, each an observable outcome from a user's point of view, then one **Done when:** line:
-  a single end-to-end check a person can do in the running app without reading the step.
+  a single end-to-end check a person can do in the running app without reading the step. When the
+  check is on someone else's screen (a customer on their own device, a guest, a public visitor, a
+  role), it says whose. When the step builds a page that had a placeholder, it ends with "and no
+  placeholder is left".
+- **A new app-wide rule** (a step that adds a rule that should hold everywhere): the step also
+  lists every existing screen and workflow the rule affects, and applies it there too; the rule
+  joins the "Rules" line in the context of every later step.
 - **Scope:** the full, exact specification of what to build, taken from the specs' per-screen detail,
   component states and workflow write-ups for the screens this step covers. This is the one part
   that must be complete, not a summary: expand it into the detailed sections of
@@ -187,7 +196,7 @@ skill, use it), and one list of fixes.
 - Step 0 holds only the bedrock (theme, tables and security, pages and navigation, shell, users),
   and nothing in it is re-argued later.
 - Every step's Context stands alone: no "see step X", no "as established earlier".
-- Every step is one screen or one workflow, under about 6,000 characters, with at most 6 checklist
+- Every step is one screen or one workflow, under about 7,500 characters, with at most 6 checklist
   items.
 - Every step starts with its Objective and "Done means:", explains why, and ends with the standard
   Quick check section.

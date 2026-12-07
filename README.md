@@ -28,21 +28,23 @@ booking apps, then build one in Scram"*, or *"Use the Scram autopilot to build m
 
 Download the ZIPs from the [Releases page](https://github.com/alexgoslin/ScramMCP/releases)
 (a `skills-v…` release), or build them yourself with `npm run build:skills` (they land in
-`dist/skills/`): `scram-plugin.zip` (every skill as one plugin), one ZIP per skill, and
-`scram-skills-all.zip` (every skill folder).
+`dist/skills/`): **`Scram-Recreate-Full.zip`** (every skill as one plugin, "Scram Recreate
+Full"), one ZIP per skill, and `scram-skills-all.zip` (every skill folder).
 
 - **The Claude app:** go to **Customize**, click **Add → Upload plugin**, and choose
-  `scram-plugin.zip`: all ten skills at once. Or **Add → Add marketplace** and enter
-  `alexgoslin/ScramMCP`, then install the **scram** plugin from it (it can then update itself).
+  `Scram-Recreate-Full.zip`: all ten skills at once, as the plugin **Scram Recreate Full**. Or
+  **Add → Add marketplace** and enter `alexgoslin/ScramMCP`, then install **scram-recreate-full**
+  from it (it can then update itself).
   To drive Scram, Claude also needs a browser it can use, such as Claude in Chrome.
 - **claude.ai, where it offers Customize → Skills → Upload a skill instead:** upload each skill's
   ZIP, one at a time (skills need code execution switched on: **Settings → Capabilities**).
 - **Claude Code** (and other places that install Claude Code plugins): this repo is a plugin
   marketplace with every skill in one plugin:
   ```
-  /plugin install scram --marketplace alexgoslin/ScramMCP
+  /plugin install scram-recreate-full --marketplace alexgoslin/ScramMCP
   ```
-  (or `/plugin marketplace add alexgoslin/ScramMCP`, then `/plugin install scram@scram-skills`).
+  (or `/plugin marketplace add alexgoslin/ScramMCP`, then
+  `/plugin install scram-recreate-full@scram-skills`).
   Or copy them into your own skills folder with the script below.
 - **The ChatGPT desktop app and OpenAI's Codex:** they read skills from `~/.agents/skills` (on
   Windows, `%USERPROFILE%\.agents\skills`). From a copy of this repo, run `sh install-skills.sh`

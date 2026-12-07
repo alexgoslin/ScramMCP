@@ -80,10 +80,13 @@ about the product, not yet seen on the site) or **inferred** (reasoning, "inferr
 - **Screen spec**: `# Screen Spec: <screen>` with the 13 numbered sections plus the Button manifest
   (defined in `scram-scout-site`).
 - **Step file**: `# Step <n> of <N>: <Title>`, then `## Before this step` (only if any: answers
-  and fixes from the last step), `## Context` (with the "How to read this file" line),
-  `## Relevant details`, `## Objective` (with "Done means:" and one "Done when:" line),
+  and fixes from the last step), `## Context` (with the "Rules" line of app-wide rules and the "How
+  to read this file" line),
+  `## Relevant details`, `## Objective` (with "Done means:" and one "Done when:" line, saying whose
+  screen when it isn't the admin's, and "no placeholder is left" when it replaces one),
   `## Screens and controls`, `## Workflows`, `## Why it's built this way`, `## Scope`,
-  `## Out of scope`, `## Needs the user` (only if any), `## Testing checklist` (at most 6 `- [ ]`
+  `## Out of scope`, `## Where the new rule applies` (only for a step that adds an app-wide rule),
+  `## Needs the user` (only if any), `## Testing checklist` (at most 6 `- [ ]`
   items), the standard `## Quick check in Run mode (required)` section (with the read-back), and,
   once built, `## As built` (defined in `scram-plan-build`). Relevant details, Screens and
   controls, and Workflows are TypeScript pseudo-code (interfaces, enums, consts, `Page*` and

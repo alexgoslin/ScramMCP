@@ -63,7 +63,7 @@ TypeScript brief may suit better: references/briefs-vs-steps.md.
 7. **Expand every step after Step 0 into an exact work order** (references/work-order-detail.md):
    every screen, control, field, list and workflow spelled out, with where it is, what it looks like
    in each state, what it does, which workflow runs, what it reads and writes, and **why**.
-8. **Check the size of every step** (references/sizing.md): over about 6,000 characters, or more than
+8. **Check the size of every step** (references/sizing.md): over about 7,500 characters, or more than
    6 checklist items, split it into 2 or 3 consecutive steps covering exactly the same scope.
 9. **Number the steps 0, 1, 2… with no gaps**, add the progress ledger to each step's context, and
    save them (below). Show the user the manifest (not the step files) and get their go-ahead.
@@ -77,7 +77,7 @@ TypeScript brief may suit better: references/briefs-vs-steps.md.
   view ("a user writes a post and it appears at the top of their feed and on their profile, and is
   still there after a refresh"). The checklist checks those outcomes end to end.
 - **Explain the why.** Real, specific reasons on the key behaviours ("confirms first because it
-  can't be undone", "a Refresh button because Scram has no live updates"), taken from the research,
+  can't be undone", "refreshes itself every 5 seconds, because Scram has no live push"), taken from the research,
   the user's decisions and Scram's limits. Never generic ("for a better user experience").
 - **Small steps:** one screen or one workflow per step, at most 6 checklist items. More, smaller
   steps beat fewer big ones. A complex screen gets an arc ("3a: list + add", "3b: edit + delete").
@@ -87,6 +87,10 @@ TypeScript brief may suit better: references/briefs-vs-steps.md.
 - **Testable sign-in:** with Google or other social sign-in, the sign-in step also builds the DEV ONLY
   email and password login (one test account per role), and its "Needs the user" section says how
   the user sets up the provider.
+- **Rules that apply everywhere** are listed in every step's context, and a step that adds one also
+  applies it to every existing screen and workflow it affects (named in the step).
+- **Say whose screen a check is on** when it isn't the admin's (a customer on her own device, a
+  guest, a public visitor), and **no placeholder left** when a step replaces a "coming soon" page.
 - **Keep the best of it:** the context core lists the best-of items in one line each; every step
   that builds one marks it **★**, spells out every state and detail of how it feels, and says in
   its "Why" what users love about it. The final regression step checks each ★ item by hand.
@@ -101,8 +105,10 @@ TypeScript brief may suit better: references/briefs-vs-steps.md.
 
 ## While the build runs
 
-- **Before each step** (from Step 1 on), its "## Before this step" section gets the answers to the
-  questions Scram's AI asked at the end of the last step, and any fixes to make first.
+- **Before each step** is sent, review it against what has really been built (As built, the pages
+  and addresses that exist, how things were done) and change what no longer fits. Then its "##
+  Before this step" section (from Step 1 on) gets the answers to the questions Scram's AI asked at
+  the end of the last step, and any fixes to make first.
 - **After each step**, its read-back is recorded under `## As built` at the end of its file. As
   built wins over the plan: adjust later steps' "Relevant details" to it before sending them.
   (The `scram-supervise-build` skill does both.)

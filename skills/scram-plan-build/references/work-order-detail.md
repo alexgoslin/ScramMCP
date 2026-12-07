@@ -38,8 +38,8 @@ For **every** screen, panel, dialog and menu this step builds or changes:
     where it goes;
   - **why** it is this way: the user goal it serves, and the reason for its particular behaviour or
     look ("matches the original because users expect…", "confirms first because it can't be
-    undone", "disabled while saving so a double click can't create two records", "a Refresh button
-    because Scram has no live updates");
+    undone", "disabled while saving so a double click can't create two records", "refreshes
+    itself every 5 seconds with a timer on the screen, because Scram has no live push");
   - its validation, error and empty states, with the exact text shown.
 - **Forms:** every field: label, type, placeholder, default, required or not, the validation rule,
   the exact error message.

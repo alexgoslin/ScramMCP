@@ -59,8 +59,8 @@ its visible text), decide:
 
 - **product:** one line on what it is and who uses it.
 - **core:** the features to explore and rebuild, most important first (typically 6 to 14). Each
-  with **why** (its value to users and, for anything Scram limits, how it'll be simplified: "a
-  Refresh button instead of live updates") and the address fragments that lead to it, if any.
+  with **why** (its value to users and, for anything Scram limits, how it'll be simplified: "the
+  screen refreshes itself every few seconds instead of live updates") and the address fragments that lead to it, if any.
 - **skip:** the features not to rebuild, each with **why**, naming the reason: not functional
   (marketing, legal, help, careers, pricing and billing, ads), admin or enterprise plumbing (single
   sign-on, permission consoles, audit logs), the effort far outweighs the value, or Scram can't do
@@ -121,8 +121,8 @@ Scram builds web apps with pages, components (including custom ones and rich int
 as drag and drop, inline editing, keyboard shortcuts and live previews), workflows, a built-in
 PostgreSQL database with row-level security ("Table Security"), users with sign-in and roles,
 file uploads, and calls to other services' APIs. From Scram's public documentation, it can't yet:
-- push live updates to the screen (live chat, presence, live notifications): use a Refresh
-  button or reload after each action;
+- push live updates to the screen (live chat, presence, live notifications): instead, a screen
+  that must stay current has a small timer that refreshes its data every few seconds;
 - run scheduled jobs, or background jobs over many records;
 - run database triggers (the workflow that writes a row does its side effects itself);
 - do fuzzy, full-text or "smart" search (only simple text matching);

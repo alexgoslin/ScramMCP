@@ -15,6 +15,12 @@ problems.
 - Forms that don't save, save wrongly, or give no feedback; data that doesn't show up everywhere it
   should (references/testing-like-a-user.md).
 - Anything that looks like data but never changes (hardcoded).
+- A "coming soon" placeholder still showing where the real screen has been built, or an old card
+  left on top of the new one.
+- A workaround that hides a bug (showing "the most recent" item when the chosen one comes back
+  empty, a section quietly hidden because it errors): report the bug itself.
+- Features meant only for one kind of user that don't work for that user (check them as that user:
+  references/testing-like-a-user.md).
 
 ## Visual problems
 

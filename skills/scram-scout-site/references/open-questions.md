@@ -9,8 +9,8 @@ isn't interrupted for each one during the scouting.
 
 Good open questions:
 - a feature that needs something Scram can't do (live updates, charts, maps, fuzzy search,
-  scheduled jobs…): which simpler version the user wants (a Refresh button? numbers instead of a
-  chart? addresses as text instead of a map?), or to leave it out;
+  scheduled jobs…): which simpler version the user wants (the screen refreshing itself every few
+  seconds? numbers instead of a chart? addresses as text instead of a map?), or to leave it out;
 - two reasonable ways to organise the data ("Is a label shared across boards, or per board?");
 - who may see or change something (private, a team, anyone with the link, public);
 - how uploads should work (which files, how big, who sees them);
@@ -34,8 +34,9 @@ In `open-questions.md`, one line each, grouped by screen:
 ```markdown
 - [Board view] Should moving a card between lists be by dragging, by a "Move" menu, or both? — the
   original drags; the menu exists too for keyboard users.
-- [Notifications] The original updates notifications live; Scram can't push live updates. A
-  Refresh button, or reload every time the page opens? — badge count changes without a reload.
+- [Notifications] The original updates notifications live; Scram can't push live updates. Refresh
+  them every few seconds with a timer, or only when the page opens? — badge count changes without a
+  reload.
 - [Settings › Members] Inviting needs an email to be sent to real people: build invitations now
   (with an email provider you set up), or add members directly by email for now? — not clicked
   (sends to other people).

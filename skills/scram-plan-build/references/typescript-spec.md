@@ -131,6 +131,11 @@ Keep pure functions tiny, and name them so a self-test reads naturally.
 ## Scram behaviours to write into the spec
 
 Say what you want for each, or Scram decides:
+- **Screens that must stay current** (a chat, an inbox, a queue, a status board): Scram has no live
+  push, so give the screen a small timer that refreshes its data every few seconds; each run sees
+  the page as it is now. **Never let a repeating workflow save page state:** a workflow that keeps
+  re-starting itself keeps the page state from when it first started, so whatever it saves writes
+  that old state back over the screen.
 - **Modals may become pages.** If it matters that something is a dialog, say so; otherwise accept
   it and note it in the step's As built.
 - **Components have no id**, so in-page links (jump to a section) need an invisible marker element

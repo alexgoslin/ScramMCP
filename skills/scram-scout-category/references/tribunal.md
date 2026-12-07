@@ -35,8 +35,8 @@ their arguments independent; it isn't required.
 ## Scram's official limits (the only "can't" that counts)
 
 From Scram's public documentation, Scram can't yet:
-- push live updates to the screen (live chat, presence, live notifications): use a Refresh
-  button, or reload after each action;
+- push live updates to the screen (live chat, presence, live notifications): instead, a screen
+  that must stay current has a small timer that refreshes its data every few seconds;
 - run scheduled jobs, or background jobs over many records;
 - run database triggers (the workflow that writes a row does its side effects itself);
 - do fuzzy, full-text or "smart" search (only simple text matching);

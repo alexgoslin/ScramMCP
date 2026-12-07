@@ -89,7 +89,7 @@ what was inferred.
   the user, at most 6 checklist items, and the standard quick check (with its read-back); the
   precise parts in TypeScript (tables as interfaces, dropdowns as enums, settings as consts,
   pages as `Page*` functions, workflows as action functions with numbered steps and self-tests);
-  then a final regression step. Split any step over about 6,000 characters or 6 checklist items.
+  then a final regression step. Split any step over about 7,500 characters or 6 checklist items.
 - **Produces:** `steps/manifest.md` and `steps/step-<nn>-<slug>.md`.
 - **Done when:** every core feature is in a step, every step stands alone, and the last step is
   the final regression.
