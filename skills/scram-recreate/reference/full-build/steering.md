@@ -1,4 +1,4 @@
-# The user steering the run
+# Steering a build
 
 The user can message you at any time: during research, while you wait for their answers, and in
 the middle of the build. Their messages override the plan, the step files and your defaults.

@@ -1,95 +1,73 @@
-# How the Scram skills are written (for whoever edits them)
+# How the Scram skill is written
 
-The skills in `skills/` teach any AI agent (Claude, ChatGPT, Codex and other tools that read the
-Agent Skills format) to do everything the RoboBuild extension did: operate Scram, scout websites,
-ask the user the right questions, design, plan the build in steps, supervise Scram's AI, and
-review the result. The agent works **with its own tools**: a browser it controls (for example
-Claude in Chrome, a built-in browser, ChatGPT's agent mode), computer use, web search and page
-reading, and file creation. There is no MCP server, no desktop app and no extension: never name
-`scram_*` tools, Scram Desktop, or "the extension" in a skill.
+`skills/scram-recreate/` is one skill, in the Agent Skills format that Claude, ChatGPT, Codex and
+other AI tools read. It teaches an AI to build apps in Scram with its own tools (a browser it
+controls, or computer use, plus web search): recreating features of sites the user likes,
+researching, asking the right questions, designing, planning the build in steps, working with
+Scram's AI through the build, and reviewing the result.
 
-## The skills
+## Who reads it
 
-| Folder (= name) | What it's for |
-|---|---|
-| `scram-autopilot` | The whole job end to end, in order, using the other skills: start of run, scouting, questions, design, plan, setup, supervised build, final review, steering. |
-| `scram-operate` | Using Scram's editor yourself: dashboard and projects, the AI chat (sending, attaching, plans, question forms, waiting), Edit/Run mode, the preview (size, path, Refresh), panels, getting back to the page view, never-click list, recovery. |
-| `scram-build-well` | What Scram can and can't build, how to word requests and work orders, the testing standard, TypeScript briefs for big builds, platform gotchas, UI quality rules. |
-| `scram-scout-site` | HEAVY: scouting one website in depth: setup and login, scope, the exploration loop by screen types, the button audit, clicking and typing safely and recording every effect, capturing the page and its network requests, the screen spec per screen, open questions. |
-| `scram-scout-category` | Researching the leaders of a category: picking sites (the user confirms each), scouting each, digests, the design tribunal, the blueprint. |
-| `scram-ask-questions` | The questions: the run's instructions at the start, the open build decisions (with recommendations), the design questions, how to ask and record answers, and the research briefing. |
-| `scram-design` | Art direction: design direction rules, the design concept, theme tokens, Scram's theme rules, example themes, sending a theme to Scram's AI. |
-| `scram-plan-build` | The handoff: merging specs, the step plan (Setup first, small steps), the step file format, the detailed work order per step, size limits, the manifest. |
-| `scram-supervise-build` | Driving Scram's AI through the steps: each round, plans, questions, testing once, stalls, new chat, halves, drift, known limits, do-it-yourself, need-the-user, the user's messages. |
-| `scram-review-app` | Testing the finished app like a picky user: crawl its pages, click everything, check each size, the layout check script, one fix list for Scram's AI, re-test. |
+Two readers, always:
+- **the AI** that follows it, which needs exact, complete instructions;
+- **a person** (a Scram user, a teammate) who opens it on GitHub to see what it does. Everything
+  in it must be something we're comfortable with any user reading.
+
+## How it's organised, and why
+
+```
+scram-recreate/
+  SKILL.md        the front page: what it does, when to use it, the ground rules, the stages,
+                  and a link to the guide for each stage
+  guides/         one short guide per stage: what to do, in order
+  reference/      the detail a guide links to: formats, checklists, templates in words
+  templates/      TypeScript templates and example themes
+  scripts/        small scripts the AI can run in a web page
+```
+
+It's one skill, so there's one thing to install and one name to ask for. It's split into files
+because the AI reads `SKILL.md` first and opens a guide only when it reaches that stage, and a
+reference only when it needs the detail: that keeps its working memory free for the build. People
+get the same benefit: start at `SKILL.md`, click into the stage you care about.
 
 ## Format rules (checked by `test/skills-pack.test.js`)
 
-- Folder name = the `name` in SKILL.md. Names: lowercase letters, digits and hyphens.
-- SKILL.md starts with YAML frontmatter holding only `name` and `description`. The description is at
-  most 200 characters (Claude's upload limit), says what the skill does and when to use it, and has
-  no `<` or `>`.
-- SKILL.md stays short (under 300 lines): the steps and rules the agent needs every time. Details go
-  in `references/*.md`, templates and examples in `assets/`, runnable snippets in `scripts/`.
-- Every file in `references/`, `assets/` and `scripts/` is named (as `references/x.md` and so on)
-  somewhere in that skill, and every file named exists.
-- Each skill is self-contained: it never reads another skill's files. It may say "if you have the
-  `scram-x` skill, follow it for this", and then still give the essentials itself.
-- Line endings `\n`; plain Markdown; British spelling (colour, behaviour), as in the rest of the repo.
+- `SKILL.md` starts with YAML frontmatter holding only `name` (`scram-recreate`, the folder's
+  name) and `description` (at most 200 characters, no `<` or `>`). It stays under 300 lines.
+- Guides and reference files have no frontmatter. Each starts with a `# Title` and one short
+  paragraph saying what it's for.
+- **Every mention of another file is a relative Markdown link** from the file it's in (for example
+  `[the exploration loop](../reference/scouting/exploration-loop.md)`), so people can click
+  through on GitHub and the AI can open it. Every link points at a file that exists, and every file
+  is linked from somewhere.
+- `\n` line endings, plain Markdown, British spelling (colour, behaviour).
 
 ## Writing rules
 
-- Written to the agent ("you"), about "the user" (the person) and "Scram's AI" (the builder bot in
-  Scram's AI chat). Plain, direct and specific; imperatives; no filler, no marketing tone.
-- Keep the extension's substance: its rules, checklists, formats, limits and lessons. Rewrite its
-  machinery (crawler code, JSON hand-offs between models) as what the agent does itself.
-- Public material only: nothing internal, private or internal-only (no internal datasets or tools,
-  no private repositories, no internal infrastructure). Facts about Scram come from Scram's public
-  docs and from using Scram's editor.
-
-## Shared safety rules (every skill that acts says the parts it needs)
-
-- In Scram: never publish to Live or deploy, delete a project or data, change billing or buy
-  anything, invite people, change account settings, log out, or open Cookie Preferences. The user
-  logs in themselves; never ask for or type their password.
-- On other sites (scouting): look, don't touch by default. Clicking things that change data (likes,
-  follows, toggles, composers) only with the user's explicit OK, only in their own account, and
-  undo toggles straight away. Never: log out, delete, deactivate, pay, upgrade, subscribe, post,
-  reply, send, publish, invite, report, message, or submit a real form. Type test text into boxes to
-  see what happens, never submit it. Personal data in specs becomes realistic placeholders.
-- Don't copy branding: the new app gets its own name and look; record the original's style only as
-  input to the design questions.
-
-## Evidence tiers (research)
-
-Every finding says how it's known: **observed** (seen happen), **observed via network**,
-**documented** (the product's own help or docs), **known** (from what the agent already knew
-about the product, not yet seen on the site) or **inferred** (reasoning, "inferred, unverified").
+- **Plain, direct, friendly.** Written to the AI ("you"), about "the user" (the person) and
+  "Scram's AI" (the builder in Scram's AI chat). Short sentences. No filler, no marketing tone.
+- **Say what to do, constructively.** Describe how Scram behaves and what works well, not what's
+  wrong with it: "Open each new panel yourself to check it shows its content", not "Scram's AI
+  often reports it done while it's broken". No words like bug, broken, froze, crash, lie, fails
+  silently about Scram or its AI. Where something needs care, say what to do and why, calmly.
+- **Respect other products.** The AI learns how a site works to build the user's own app with its
+  own name, look and words. Say "learn from", "recreate the features", "study"; never "clone",
+  "copy", "scrape" or "steal".
+- **Nothing internal.** No mention of earlier tools or projects this grew out of (no extension, no
+  desktop app, no MCP server, no tool names), of people or teams, of internal systems, private
+  repositories or datasets, or of "lessons from real builds" anecdotes. Write the lesson as plain
+  guidance.
+- **Say each thing once.** The ground rules (safety, privacy, not copying) live in `SKILL.md`; what
+  Scram can and can't build lives in `reference/building/platform.md`; the step format and its
+  standard Quick check live in `reference/planning/step-file.md`; the design questions in
+  `reference/design/design-questions.md`; the run folder in `reference/full-build/run-folder.md`.
+  Elsewhere, link to them.
 
 ## Shared names and formats
 
-- **The run folder** (when the agent can write files): `scram-run/<app-slug>/` with
-  `run.md` (the user's instructions, scope, decisions, progress), `knowledge.md` (what the agent
-  already knew about the product, checked against the site), `best-of.md` (what makes the
-  product great, ranked: carried through every stage, its items marked ★ in specs and steps),
-  `specs/<nn>-<screen-type>.md`,
-  `open-questions.md`, `questions.md` (asked and answered), `briefing.md`, `design-concept.md`,
-  `digests/<product>.md`, `tribunal.md` and `blueprint.md` (category runs; their specs are
-  `specs/<product>-<nn>-<screen-type>.md`), `steps/manifest.md`, `steps/step-<nn>-<slug>.md`,
-  `build-log.md`, `known-limits.md`, `review.md`. Without files, keep the same things in the chat.
-- **Screen spec**: `# Screen Spec: <screen>` with the 13 numbered sections plus the Button manifest
-  (defined in `scram-scout-site`).
-- **Step file**: `# Step <n> of <N>: <Title>`, then `## Before this step` (only if any: answers
-  and fixes from the last step), `## Context` (with the "Rules" line of app-wide rules and the "How
-  to read this file" line),
-  `## Relevant details`, `## Objective` (with "Done means:" and one "Done when:" line, saying whose
-  screen when it isn't the admin's, and "no placeholder is left" when it replaces one),
-  `## Screens and controls`, `## Workflows`, `## Why it's built this way`, `## Scope`,
-  `## Out of scope`, `## Where the new rule applies` (only for a step that adds an app-wide rule),
-  `## Needs the user` (only if any), `## Testing checklist` (at most 6 `- [ ]`
-  items), the standard `## Quick check in Run mode (required)` section (with the read-back), and,
-  once built, `## As built` (defined in `scram-plan-build`). Relevant details, Screens and
-  controls, and Workflows are TypeScript pseudo-code (interfaces, enums, consts, `Page*` and
-  action functions), following research into briefing Scram's AI; the rest is plain words. The
-  Quick check text is word for word the same in `scram-plan-build` and `scram-supervise-build`.
-- **Design concept**: first line `VIBE: …`, second line `CONCEPT: …` (defined in `scram-design`).
+- **The run folder** (when the AI can write files): `scram-run/<app-slug>/`, described in
+  `reference/full-build/run-folder.md`.
+- **Evidence tiers** (research): observed, observed via network, documented, known (from what the
+  AI already knew), inferred.
+- **Screen spec**: `reference/scouting/screen-spec.md`. **Step file**: `reference/planning/step-file.md`.
+  **Design concept**: `reference/design/design-concept.md` (first lines `VIBE:` and `CONCEPT:`).

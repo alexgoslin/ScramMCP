@@ -1,4 +1,4 @@
-# Starting and finishing a run
+# Starting and finishing a build
 
 ## The confirmation (once, before stage 1)
 
