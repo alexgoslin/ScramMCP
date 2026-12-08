@@ -9,7 +9,7 @@ their arguments independent; it isn't required.
 
 ## Ground rules for every role
 
-- We're making a product people would **choose over the leaders**, not a minimum viable copy.
+- We're making a product people would **choose over the leaders**, not a bare-minimum version.
   The bar: "feels as good as the best product in the category", with the leaders' friction
   removed.
 - **Build effort is never a reason.** Scram's AI builds everything; nobody here pays for

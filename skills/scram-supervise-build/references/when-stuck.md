@@ -73,8 +73,9 @@ does).
 
 ## A new chat
 
-Start one when the chat is broken (it reset, or shows only a list of past chats), keeps stopping
-mid-reply after nudges, goes in circles after a different approach was tried, has lost track twice,
+Start one when the chat has stopped being useful (it reset, or shows only a list of past chats),
+keeps stopping mid-reply after nudges, keeps repeating the same attempt after a different approach
+was tried, has lost the step twice,
 or hasn't progressed for 12 rounds, or when the user asks.
 1. Click the + in the chat's title row (never re-open an old chat from the history).
 2. Send the step file again, with this added to the message:

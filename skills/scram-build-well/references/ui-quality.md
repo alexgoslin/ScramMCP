@@ -6,7 +6,7 @@ Rules for the screens Scram builds. Use them two ways:
 - **Before calling a screen finished:** check it against the gate below, with evidence, in Run
   mode, like a user: screenshots at each size (switch the preview-size menu in Run mode's toolbar:
   Desktop, Tablet, Mobile), every state reached by really using it, very long text typed into
-  fields and then none, to see overflow and empty states. If you have the `scram-review-app`
+  fields and then none, to see overflow and empty states. If you have the [`scram-review-app`](../../scram-review-app/SKILL.md)
   skill, its layout-check script measures overflow, overlap, repeats, contrast and sideways
   scrolling for you. Anything you couldn't check, report as unverified, as the gate says.
 

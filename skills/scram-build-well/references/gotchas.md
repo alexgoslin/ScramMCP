@@ -1,7 +1,7 @@
 # Platform facts that save rounds
 
-Learnt on real builds. Put the relevant ones in your requests up front, and reach for them when
-Scram's AI is stuck on something that looks impossible.
+Useful facts about how Scram works. Put the relevant ones in your requests up front, and reach for
+them when Scram's AI is stuck on something that looks impossible.
 
 ## Data and Table Security
 
@@ -43,7 +43,7 @@ Scram's AI is stuck on something that looks impossible.
 - **Email in dev** only reaches the project owner's address; other recipients show "Not sent". That
   is correct: real delivery needs a third-party email provider the user sets up.
 - **Social sign-in can't be tested by Scram's AI** (it opens a popup): build the DEV ONLY email and
-  password login with one test account per role in the same step (references/platform.md).
+  password login with one test account per role in the same step ([references/platform.md](platform.md)).
 - **New accounts start with no roles:** someone has to give the first admin their role.
 
 ## What Scram's AI can't do itself (so you do it, in the editor)

@@ -49,6 +49,6 @@ that makes it unclear`. Also list them in section 12 of that screen's spec.
 
 When the scouting is done, these go to the user's questions step: first in the list, merged where
 similar, dropped if something you found later settles them, each given 2 to 4 options and a
-recommendation. With the `scram-ask-questions` skill, follow it; without it, ask them in one
+recommendation. With the [`scram-ask-questions`](../../scram-ask-questions/SKILL.md) skill, follow it; without it, ask them in one
 message, numbered, with your recommended answer marked, and record the answers in `run.md` as
 decisions that override everything else.

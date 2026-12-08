@@ -24,14 +24,14 @@ Work like a careful person at the screen: **look, act, then check what happened.
 
 - Publish to Live or deploy (the Publish / Deployment button), delete a project, page or data,
   buy, upgrade or change billing, invite people, change account settings, or log out.
-- Open the account menu's **Cookie Preferences** (it froze the whole editor until a reload), debug
+- Open the account menu's **Cookie Preferences** (the editor can stop responding until a reload), debug
   items, feature-flag switches or "Reset pane layout"; press "New savepoint"; open Bug Report.
 - Click "Add page", "Add frontend", "Add integration", "Add workflow", "Add Tables", "Add user" or
   "Generate token" (they create things), or "Change favicon" (it leaves the page view).
 - Type into the dashboard's **"What shall we build today?"** box: it starts a whole new project
   from whatever you type. Only ever write to Scram's AI in a project editor's chat box.
 - Press Delete, Backspace, Ctrl+X or Ctrl+V on the canvas, or right-click the canvas or the Page
-  Structure tree (they delete, cut, paste, insert or clone components). Ctrl+Z undoes a slip.
+  Structure tree (they delete, cut, paste, insert or duplicate components). Ctrl+Z undoes a slip.
 - Type the user's password, or ask for it. **The user logs in to Scram themselves.**
 
 Publishing, deleting, billing and inviting are always the user's to do, in their own time.
@@ -40,7 +40,7 @@ Publishing, deleting, billing and inviting are always the user's to do, in their
 
 1. Open `https://dashboard.buildwithscram.com/`. If it shows a log-in page, ask the user to log in
    in that browser window and tell you when they're in. Wait; don't fill in the form.
-2. Open the project the user names from the Projects grid, or create one (references/projects.md):
+2. Open the project the user names from the Projects grid, or create one ([references/projects.md](references/projects.md)):
    click the **"Create new project"** card (a "+" tile), never the prompt box. Scram opens the new
    project's editor by itself after about 20 seconds (sometimes in a new tab: follow it).
 3. Note the editor's address (`https://editor.buildwithscram.com/…/page/…`) so you can come back.
@@ -52,11 +52,11 @@ Publishing, deleting, billing and inviting are always the user's to do, in their
 AI chat on the left (its box says "Ask Claude…" or "Describe the problem you're trying to solve…"),
 the page canvas in the middle, page settings on the right. The **Edit / ▷ Run** toggle is at the top
 right of the canvas; next to it the **Preview size** button. Its address contains `/page/`. The
-full map of every screen, panel and dialog is in references/editor-map.md.
+full map of every screen, panel and dialog is in [references/editor-map.md](references/editor-map.md).
 
 ## Talking to Scram's AI
 
-Details and the exact wording are in references/ai-chat.md. In short:
+Details and the exact wording are in [references/ai-chat.md](references/ai-chat.md). In short:
 - **Short messages:** click the chat box, put the text in, press Enter (or the send arrow). For a
   new line inside a message use Shift+Enter, or paste the whole text at once: a typing tool that
   turns each line break into Enter sends the first line on its own. Before sending, check the whole
@@ -82,7 +82,7 @@ Details and the exact wording are in references/ai-chat.md. In short:
 
 ## Edit, Run and the preview
 
-Details in references/run-mode-and-preview.md.
+Details in [references/run-mode-and-preview.md](references/run-mode-and-preview.md).
 - **Run mode** (`preview=run` in the address) shows the running app in the middle. Scram's AI
   needs Run mode to test its work and **can't switch it on itself**: keep it on for the whole
   build. Scram sometimes drops back to Edit by itself: check and switch Run back on.
@@ -91,21 +91,21 @@ Details in references/run-mode-and-preview.md.
   badge that opens the **Activity** panel (close it with its ✕).
 - After a rebuild the preview may say "This version is outdated", "Click to update" or "Build
   pending": wait for the build, then press Refresh. If it's still outdated after that, the dev app
-  was shut down: switch to Edit and back to Run (references/run-mode-and-preview.md).
+  was shut down: switch to Edit and back to Run ([references/run-mode-and-preview.md](references/run-mode-and-preview.md)).
 
 ## Keep Scram's tab on screen
 
 Scram pauses its AI when its tab isn't the visible one ("AI paused by the browser", "AI response
 paused"). Keep the Scram tab in front, in its own window, while Scram's AI works. Don't minimise
 that window. Look for the paused notice every time you check on the chat, and get it going again
-straight away (references/recovery.md).
+straight away ([references/recovery.md](references/recovery.md)).
 
 ## Getting back to the page view
 
 From anywhere: Escape → close any panel in the way (Plans ×, Activity ✕, "Close history", "Close
 theme panel"; Warnings/Errors close by clicking their own icon again) → "‹ Back" (top left) on a
 workflow or data canvas, repeatedly → the frontend tab in the top bar, then a page from its list.
-If the chat is collapsed, click its "^" once. More in references/recovery.md.
+If the chat is collapsed, click its "^" once. More in [references/recovery.md](references/recovery.md).
 
 ## Credits and limits
 
@@ -117,4 +117,4 @@ credits or at a usage limit, stop and tell the user: only they can top up.
 Switch Edit/Run, change the preview size, type in the path box, press Refresh, close panels,
 start a new chat, leave a question form, or give real input (leaving a field, dragging, key
 presses) in the running app. Never ask it to; do these yourself and tell it they're done. For
-supervising a whole build, use the `scram-supervise-build` skill if you have it.
+supervising a whole build, use the [`scram-supervise-build`](../scram-supervise-build/SKILL.md) skill if you have it.

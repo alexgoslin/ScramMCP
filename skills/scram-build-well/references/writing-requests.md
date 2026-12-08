@@ -5,8 +5,8 @@
 | The request | Its form |
 |---|---|
 | Small or medium: a field, a colour, a page tweak, a bug, one small feature | **One plain message** (below) |
-| A feature with several screens or workflows, or a whole app | **Small steps**, one at a time, Setup first. Each step is a complete work order (below; the `scram-plan-build` skill has the full method and templates) |
-| Big, with a strict build order (more than about 2 tables, 2 pages, or an integration), or more than you could say clearly in about 1,500 characters, when the user wants one spec they can keep | **A staged TypeScript brief**, sent one batch at a time (references/typescript-briefs.md) |
+| A feature with several screens or workflows, or a whole app | **Small steps**, one at a time, Setup first. Each step is a complete work order (below; the [`scram-plan-build`](../../scram-plan-build/SKILL.md) skill has the full method and templates) |
+| Big, with a strict build order (more than about 2 tables, 2 pages, or an integration), or more than you could say clearly in about 1,500 characters, when the user wants one spec they can keep | **A staged TypeScript brief**, sent one batch at a time ([references/typescript-briefs.md](typescript-briefs.md)) |
 
 Only use TypeScript when the request is big. Most requests stay plain English.
 
@@ -49,7 +49,7 @@ step carries:
 
 ## 4. Word it in Scram's terms
 
-Use the names Scram uses (references/platform.md): pages, components (Repeater, Card, Input
+Use the names Scram uses ([references/platform.md](platform.md)): pages, components (Repeater, Card, Input
 Select, Tabbed Section…), workflows (on a button, on page load, on the server), Execute SQL,
 database tables and fields, Table Security ("only the owner can read and change their orders"),
 roles, the File Store, the theme's colour roles. Ask for real, working behaviour backed by the

@@ -22,10 +22,10 @@ Two things come before and alongside the clicking: **what you already know** abo
 
 ## When to use this
 
-- The user wants an app like an existing site ("like Trello for my team", "copy how Notion's
-  sidebar works", "I love this booking flow").
+- The user wants an app like an existing site ("like Trello for my team", "a sidebar that works
+  like Notion's", "I love this booking flow").
 - The user asks you to scout, scope out, study or research a site before building in Scram.
-- Another skill (`scram-autopilot`, `scram-scout-category`) hands you a site to scout.
+- Another skill ([`scram-autopilot`](../scram-autopilot/SKILL.md), [`scram-scout-category`](../scram-scout-category/SKILL.md)) hands you a site to scout.
 
 Not for a plain build request with nothing to learn from ("add a contact page"): build that.
 
@@ -33,9 +33,9 @@ Not for a plain build request with nothing to learn from ("add a contact page"):
 
 - **Best: a browser you control** (for example Claude in Chrome, a built-in browser, ChatGPT's
   agent mode, or computer use): you open screens, menus and dialogs, click, type, and see what
-  happens. Better still if it can run JavaScript in the page (for `scripts/capture-page.js` and
-  `scripts/list-requests.js`) and list network requests.
-- **Without a browser:** web search and page reading. Follow references/without-a-browser.md:
+  happens. Better still if it can run JavaScript in the page (for [`scripts/capture-page.js`](scripts/capture-page.js) and
+  [`scripts/list-requests.js`](scripts/list-requests.js)) and list network requests.
+- **Without a browser:** web search and page reading. Follow [references/without-a-browser.md](references/without-a-browser.md):
   the same write-up, built from the product's help centre, docs, changelog and tutorials.
 - **Files**, if you can create them: results go in the run folder (below). Otherwise keep them
   in the chat.
@@ -60,7 +60,7 @@ Tell the user which of these you have, and what that means for depth.
    account, ask the user to sign in (or sign up) in the browser tab you're using, then carry on.
 4. **Stay on the product.** Same site only (the app may live on a subdomain of it: that counts).
    Note links to other sites; don't follow them. Skip the company around the product (about,
-   careers, press, legal, help centre, pricing, blog…): see references/setup-and-scope.md.
+   careers, press, legal, help centre, pricing, blog…): see [references/setup-and-scope.md](references/setup-and-scope.md).
 5. **Be honest about evidence.** Every finding is **observed** (you saw it happen), **observed via
    network** (you saw the request), **documented** (the product's own help or docs say so),
    **known** (from what you already knew about the product, not yet seen on the site) or
@@ -71,24 +71,24 @@ Tell the user which of these you have, and what that means for depth.
 7. **Learn what it does, don't copy what it is.** Record the original's style (colours, fonts,
    density) as reference for the design questions, but the new app gets its own name, look and
    words: never its logo, brand name, illustrations or marketing copy.
-8. **Be polite to the site.** A focused look, not a scrape: about 20 screen types unless the user
+8. **Be polite to the site.** A focused look, not a sweep of the whole site: about 20 screen types unless the user
    asks for more, a pause of a second or two between actions, no bulk downloading, no getting
    round paywalls or limits.
 
 ## First: what you already know
 
 **By default, before opening the site,** write down what you already know about the product
-(references/prior-knowledge.md): what it is and who uses it, its core features and how they work,
+([references/prior-knowledge.md](references/prior-knowledge.md)): what it is and who uses it, its core features and how they work,
 its signature interactions, the data behind it, what people love and complain about, recent
 changes, and what you're unsure of. Everything in it is **known** until the site confirms it. Tell
 the user the headline points in a line or two. Then start the **best-of list**
-(references/best-of.md): the specific things that make the product great, from what you know and
+([references/best-of.md](references/best-of.md)): the specific things that make the product great, from what you know and
 from what users say (a quick web search of reviews and comparisons), ranked. Both steer
 everything that follows.
 
 ## Before you explore
 
-Follow references/setup-and-scope.md. In short:
+Follow [references/setup-and-scope.md](references/setup-and-scope.md). In short:
 1. **Ask the user, in one message:** which site (address); what to focus on and what to ignore
    ("only the timeline, profiles and messages; ignore Grok and Premium"); safe or full mode (safe
    is the default; explain full mode in one line); how many screen types (default about 20).
@@ -110,7 +110,7 @@ IDs as `:id`), and a list of **screen types** explored and queued. Think in **ty
 addresses**: every user's profile is one type ("user profile"), every post page is one type
 ("post detail"). Two pages are different types only when their layout or available actions
 really differ (your own profile with "Edit profile" against someone else's with "Follow").
-Details: references/exploration-loop.md.
+Details: [references/exploration-loop.md](references/exploration-loop.md).
 
 For each screen taken off the queue:
 
@@ -118,13 +118,13 @@ For each screen taken off the queue:
    found", is a sign-in form (a login wall: note it), matches an address to avoid, or is just
    another instance of a type already explored (still collect its links).
 2. **Name it** (a short screen name) and its **type**, and add the type to the explored list.
-3. **Load and settle.** Mark the network (references/capture-and-network.md), scroll down twice
+3. **Load and settle.** Mark the network ([references/capture-and-network.md](references/capture-and-network.md)), scroll down twice
    to trigger lazy loading and pagination, wait for requests to settle, scroll back to the top,
    then list the requests the load made.
 4. **Capture it:** a screenshot (desktop width; also 768 and 375 px wide for main screens if your
-   browser can resize), the page capture (`scripts/capture-page.js`, or the accessibility tree
+   browser can resize), the page capture ([`scripts/capture-page.js`](scripts/capture-page.js), or the accessibility tree
    and visible text if you can't run scripts).
-5. **Audit every button** (references/button-audit.md): every distinct button, icon button, tab,
+5. **Audit every button** ([references/button-audit.md](references/button-audit.md)): every distinct button, icon button, tab,
    menu trigger, toggle, navigation item and card that opens something. For each: what it most
    likely does; **build** (users really use it and Scram can build it) or **skip** (not
    functional, admin plumbing, or effort far beyond its value), with a short reason; repeated
@@ -143,18 +143,18 @@ For each screen taken off the queue:
    one per type, about 8 per screen, only real links, never guessed addresses), plus the screens
    behind navigation buttons in single-page apps (click each navigation control once and see where
    it goes, or what menu it opens).
-9. **Write the screen spec** (references/screen-spec.md): the full format, with the button
+9. **Write the screen spec** ([references/screen-spec.md](references/screen-spec.md)): the full format, with the button
    manifest and the click log as observed evidence, what you already knew filling the gaps (marked
    known), and best-of features marked ★ and described in full. After the first screen, the
    site-wide sections only say what's new on this screen. Update `knowledge.md` (confirmed,
    changed) and `best-of.md` (new things you noticed that make it good).
-10. **Note open questions** (references/open-questions.md): 0 to 3 things you genuinely can't
+10. **Note open questions** ([references/open-questions.md](references/open-questions.md)): 0 to 3 things you genuinely can't
     decide about how to build this screen in Scram, for the user.
 11. **Log it:** screen name, type, address, controls clicked, spec file, screens queued. Tell the
     user briefly every few screens ("6 of 20: Board view, card detail, …").
 
 **Stop** when you reach the budget, when the queue is empty (first refill it, as in
-references/exploration-loop.md), when the last few screens turned up nothing new, or at a login
+[references/exploration-loop.md](references/exploration-loop.md)), when the last few screens turned up nothing new, or at a login
 wall that needs credentials (ask the user). Then say what you did and didn't cover.
 
 ## After the loop
@@ -163,16 +163,16 @@ wall that needs credentials (ask the user). Then say what you did and didn't cov
    one set of design tokens, one component inventory, one data model and backend theory, one
    workflow library (one entry per workflow, even if several screens trigger it), one list of open
    questions. Prefer observed over documented over known over inferred where they disagree.
-2. **Finish the best-of list** (references/best-of.md): check each item against what you saw and
+2. **Finish the best-of list** ([references/best-of.md](references/best-of.md)): check each item against what you saw and
    what users say, rank it, note how each is kept in Scram, and list any Scram can't do exactly.
    Anything you already knew about that you never saw on the site: mark it "known, not verified"
    in the spec, or list it in the open questions if it matters.
-3. **Check the quality bar** at the end of references/screen-spec.md.
+3. **Check the quality bar** at the end of [references/screen-spec.md](references/screen-spec.md).
 4. **Tell the user** in plain words: what you explored, what you didn't (login walls, buttons you
    didn't press, skipped areas), the core features found, **what makes the product great and
    how the new app will keep it**, and the open questions.
-5. **Hand on.** Next come the user's questions (`scram-ask-questions`), the look (`scram-design`)
-   and the build steps (`scram-plan-build`), if the user has those skills; `scram-autopilot` runs
+5. **Hand on.** Next come the user's questions ([`scram-ask-questions`](../scram-ask-questions/SKILL.md)), the look ([`scram-design`](../scram-design/SKILL.md))
+   and the build steps ([`scram-plan-build`](../scram-plan-build/SKILL.md)), if the user has those skills; [`scram-autopilot`](../scram-autopilot/SKILL.md) runs
    the whole job. Without them: ask the open questions yourself, then turn the spec into small
    build steps for Scram's AI, one screen or workflow per step, Setup first.
 
@@ -190,13 +190,13 @@ In the run folder `scram-run/<app-slug>/` (or in the chat if you can't write fil
 
 ## Quick reference
 
-- What you already know (first, by default): references/prior-knowledge.md
-- What makes it great, and keeping it: references/best-of.md
-- Scope and setup: references/setup-and-scope.md
-- The loop, screen types, queueing, refills, stopping: references/exploration-loop.md
-- Assessing, clicking, typing, undoing, recording: references/button-audit.md
-- Capturing a page and its network requests: references/capture-and-network.md
-- The screen spec format and quality bar: references/screen-spec.md
-- Open questions: references/open-questions.md
-- No browser: references/without-a-browser.md
-- Scripts to run in the page: scripts/capture-page.js, scripts/list-requests.js
+- What you already know (first, by default): [references/prior-knowledge.md](references/prior-knowledge.md)
+- What makes it great, and keeping it: [references/best-of.md](references/best-of.md)
+- Scope and setup: [references/setup-and-scope.md](references/setup-and-scope.md)
+- The loop, screen types, queueing, refills, stopping: [references/exploration-loop.md](references/exploration-loop.md)
+- Assessing, clicking, typing, undoing, recording: [references/button-audit.md](references/button-audit.md)
+- Capturing a page and its network requests: [references/capture-and-network.md](references/capture-and-network.md)
+- The screen spec format and quality bar: [references/screen-spec.md](references/screen-spec.md)
+- Open questions: [references/open-questions.md](references/open-questions.md)
+- No browser: [references/without-a-browser.md](references/without-a-browser.md)
+- Scripts to run in the page: [scripts/capture-page.js](scripts/capture-page.js), [scripts/list-requests.js](scripts/list-requests.js)

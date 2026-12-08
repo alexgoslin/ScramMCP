@@ -41,7 +41,7 @@ Tips:
 ## Before you start: work out the product
 
 Before sending anything, work out what the app needs to be. If the user points at an existing
-product, study it (if you have the `scram-scout-site` skill, use it), but build it with its own
+product, study it (if you have the [`scram-scout-site`](../../scram-scout-site/SKILL.md) skill, use it), but build it with its own
 name and look. If they describe it, ask about anything important that's unclear. The more detail
 you bring, the more accurately Scram's AI builds it.
 
@@ -54,7 +54,7 @@ Document:
 - **Every kind of user:** what each can do; admin or owner abilities; what a signed-out visitor
   sees.
 - **Every thing the app manages** (users, posts, messages, orders, files…) and how they relate.
-- **The look:** decided separately, with the user (if you have the `scram-design` skill, use it).
+- **The look:** decided separately, with the user (if you have the [`scram-design`](../../scram-design/SKILL.md) skill, use it).
 
 If it's inspired by an existing product: take the structure and features, not the brand.
 
@@ -118,7 +118,7 @@ creates them. You can open them to inspect what was built.
 
 - **Give it the context first:** what the app is, who it's for, and the plan.
 - **One piece at a time:** a feature or a step per request, each with its scope, what's out of
-  scope, and how to check it (see references/writing-requests.md).
+  scope, and how to check it (see [references/writing-requests.md](writing-requests.md)).
 - **Let it plan, then approve:** compare its plan with the request; every requested feature should
   be in it.
 - **Have it test each piece in Run mode as it's built**, once, then trust its report unless it shows
@@ -130,7 +130,7 @@ creates them. You can open them to inspect what was built.
 
 ## The final review, before calling an app done
 
-When every feature is built, go through it all (if you have the `scram-review-app` skill, use
+When every feature is built, go through it all (if you have the [`scram-review-app`](../../scram-review-app/SKILL.md) skill, use
 it), and have Scram's AI fix what you find:
 1. The plan: every task complete.
 2. Every page, against the request (and the original product, if there is one).

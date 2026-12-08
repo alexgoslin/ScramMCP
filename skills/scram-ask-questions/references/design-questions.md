@@ -48,5 +48,5 @@ Exactly these three:
 - Must-haves and no-gos override taste.
 - Keep it tasteful and usable every day, and different from the user's other apps.
 
-The answers feed the design concept (the `scram-design` skill turns them into a concept, theme
+The answers feed the design concept (the [`scram-design`](../../scram-design/SKILL.md) skill turns them into a concept, theme
 tokens and a Scram theme). Record them with the build answers.

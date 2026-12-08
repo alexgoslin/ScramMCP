@@ -16,7 +16,7 @@ the step files, for the rest of the run.
 ## Moment 1: at the start (the run's instructions)
 
 Before scouting or planning anything bigger than a small change, ask in **one message**
-(references/run-instructions.md has the full list and the defaults):
+([references/run-instructions.md](references/run-instructions.md) has the full list and the defaults):
 - what to build from: a site they like (its address), a kind of app (a category), or their own idea;
 - what to focus on, and what to leave out (areas, features, pages: "ignore the AI assistant and
   anything Premium");
@@ -36,16 +36,16 @@ and turn "leave out" areas into address fragments to avoid while scouting (for e
 
 One message with two groups, design first:
 
-1. **The design questions** (always three, exactly as in references/design-questions.md): the
+1. **The design questions** (always three, exactly as in [references/design-questions.md](references/design-questions.md)): the
    vibe, how bold, any must-haves or no-gos for the look. In a category run, ask these earlier,
    after the products are studied and before the design tribunal, so its blueprint follows them.
 2. **The build questions**: only the decisions that change **how** it's built and that you can't
    sensibly decide yourself from the research, the user's instructions and what Scram can do
-   (references/build-questions.md). Every uncertainty you noted while scouting comes first.
+   ([references/build-questions.md](references/build-questions.md)). Every uncertainty you noted while scouting comes first.
    Usually 3 to 7, at most 10; none at all is fine.
 
 Every question has 2 to 4 short options with one marked **(recommended)**, and one line on what it
-changes. Present them as references/asking-and-recording.md shows, then **wait**. Anything the
+changes. Present them as [references/asking-and-recording.md](references/asking-and-recording.md) shows, then **wait**. Anything the
 user doesn't answer gets your recommendation; "you decide" means all recommendations.
 
 ## Moment 3: during the build (only what needs a person)
@@ -64,7 +64,7 @@ because a step is taking long.
 
 Write the **research briefing**: a plain-English document for the user on what you looked at,
 what you understood, what will be built, what's left out and why, their answers, where Scram's
-limits change things, what to double-check, and what happens next (references/briefing.md).
+limits change things, what to double-check, and what happens next ([references/briefing.md](references/briefing.md)).
 Save it as `briefing.md` in the run folder (or put it in the chat), show it, and get their
 go-ahead or corrections before planning the build.
 
@@ -77,10 +77,10 @@ go-ahead or corrections before planning the build.
 - Ask in batches at the moments above, not one at a time through the run.
 - Never ask for passwords, card numbers or secret keys in the chat: tell the user where to put
   them themselves (for example Scram's Users settings for a sign-in provider).
-- Record every answer (references/asking-and-recording.md) and follow it: in the plan, in every
+- Record every answer ([references/asking-and-recording.md](references/asking-and-recording.md)) and follow it: in the plan, in every
   step file, and in every answer you give Scram's AI.
 
 ## What comes next
 
-With the answers and the go-ahead: the design concept (the `scram-design` skill, if you have
-it), then the build plan (`scram-plan-build`). `scram-autopilot` runs the whole sequence.
+With the answers and the go-ahead: the design concept (the [`scram-design`](../scram-design/SKILL.md) skill, if you have
+it), then the build plan ([`scram-plan-build`](../scram-plan-build/SKILL.md)). [`scram-autopilot`](../scram-autopilot/SKILL.md) runs the whole sequence.

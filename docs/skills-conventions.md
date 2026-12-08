@@ -1,12 +1,14 @@
 # How the Scram skills are written (for whoever edits them)
 
-The skills in `skills/` teach any AI agent (Claude, ChatGPT, Codex and other tools that read the
-Agent Skills format) to do everything the RoboBuild extension did: operate Scram, scout websites,
-ask the user the right questions, design, plan the build in steps, supervise Scram's AI, and
-review the result. The agent works **with its own tools**: a browser it controls (for example
+The skills in `skills/` teach an AI assistant (Claude, ChatGPT, Codex and other tools that read the
+Agent Skills format) to build apps in Scram with its own tools: a browser it controls (for example
 Claude in Chrome, a built-in browser, ChatGPT's agent mode), computer use, web search and page
-reading, and file creation. There is no MCP server, no desktop app and no extension: never name
-`scram_*` tools, Scram Desktop, or "the extension" in a skill.
+reading, and file creation. They cover using Scram's editor, learning from sites, asking the right
+questions, designing, planning the build in steps, guiding Scram's AI and reviewing the result.
+
+Two readers, always: **the AI**, which needs exact, complete instructions, and **a person** (a
+Scram user) who opens them on GitHub. Everything in them must be something we're comfortable with
+any user reading.
 
 ## The skills
 
@@ -39,13 +41,19 @@ reading, and file creation. There is no MCP server, no desktop app and no extens
 
 ## Writing rules
 
-- Written to the agent ("you"), about "the user" (the person) and "Scram's AI" (the builder bot in
-  Scram's AI chat). Plain, direct and specific; imperatives; no filler, no marketing tone.
-- Keep the extension's substance: its rules, checklists, formats, limits and lessons. Rewrite its
-  machinery (crawler code, JSON hand-offs between models) as what the agent does itself.
-- Public material only: nothing internal, private or internal-only (no internal datasets or tools,
-  no private repositories, no internal infrastructure). Facts about Scram come from Scram's public
-  docs and from using Scram's editor.
+- Written to the AI ("you"), about "the user" (the person) and "Scram's AI" (the builder in Scram's
+  AI chat). Plain, direct and friendly; imperatives; short sentences; no filler, no marketing tone.
+- **Say what to do, constructively.** Describe how Scram behaves and what works, not what's wrong
+  with it: no "bug", "broken", "froze" or "crash" about Scram or its AI. Where something needs care,
+  say what to do and why, calmly.
+- **Respect other products.** "Learn from", "study", "recreate the features": never wording that
+  suggests copying or taking a site's content.
+- **Nothing about where the know-how came from:** no earlier tools or projects this grew out of,
+  or their tool names; no "learnt on…" notes; no people or teams; nothing internal (datasets,
+  systems, private repositories). Write each lesson as plain guidance. (The check in
+  `tools/skill-pack.mjs` lists the words it refuses.)
+- **Every mention of another file is a link** (relative to the file it's in), so people can click
+  through on GitHub and the AI can open it; the check makes sure each one goes somewhere.
 
 ## Shared safety rules (every skill that acts says the parts it needs)
 

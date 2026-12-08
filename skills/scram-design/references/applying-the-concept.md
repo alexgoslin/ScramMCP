@@ -7,7 +7,7 @@ site's visual styling and any design notes in a blueprint.
 ## 1. The theme comes first
 
 - The theme is built before any page: in **Step 0 (Setup)** of a step-by-step build, or **batch 0**
-  of a TypeScript brief. Send it with the theme message (references/scram-themes.md) and check its
+  of a TypeScript brief. Send it with the theme message ([references/scram-themes.md](scram-themes.md)) and check its
   "Done when" line in Run mode before the next step.
 - Step 0's context carries the full token list (colours by role and shade, fonts, type scale, radii,
   borders, shadows / texture, spacing). Setup's checklist includes "pages use the theme's values,
@@ -15,7 +15,7 @@ site's visual styling and any design notes in a blueprint.
 
 ## 2. Every step's context carries the design
 
-Put this in the core context of every step (the `scram-plan-build` skill's step file has a
+Put this in the core context of every step (the [`scram-plan-build`](../../scram-plan-build/SKILL.md) skill's step file has a
 `## Context` section for it):
 
 ```markdown
@@ -50,7 +50,7 @@ So the look is checked by you, in Run mode:
 - after the theme: its "Done when" line;
 - as screens are built: a screenshot when something looks off; tell Scram's AI exactly what's wrong
   ("the Save button is default blue, not primary 800 cocoa; cards have no 8 px corners");
-- at the end, in the final review of the whole app (if you have the `scram-review-app` skill, use
+- at the end, in the final review of the whole app (if you have the [`scram-review-app`](../../scram-review-app/SKILL.md) skill, use
   it): does every screen follow the concept (palette, fonts, shape language, signature element,
   voice)? Report screens that look generic or off-concept: a default white background, default blue
   buttons, plain cards, mixed corner radii, a font that isn't in the theme. Check AA contrast,

@@ -15,7 +15,7 @@ row, a status dot, a hover toolbar). Name screenshots `{screen-name}_{width}.png
 ## The page capture
 
 **If you can run JavaScript in the page** (for example Claude in Chrome's JavaScript tool, or the
-browser's developer console), run `scripts/capture-page.js`: paste its whole content as the code
+browser's developer console), run [`scripts/capture-page.js`](../scripts/capture-page.js): paste its whole content as the code
 to run. It returns one JSON object:
 - `url`, `title`, `viewport` (size, pixel ratio, page height), `colorScheme`;
 - `layout`: the page's main regions as an indented outline, with each region's tag, role and
@@ -52,7 +52,7 @@ Use, in this order:
    or the browser's developer tools (Network panel, with Fetch/XHR, WebSocket and EventSource
    shown). You see the method, the address, the status, the request body, the response and
    WebSocket messages.
-2. **`scripts/list-requests.js`**, if you can run JavaScript in the page. The first time you run
+2. **[`scripts/list-requests.js`](../scripts/list-requests.js)**, if you can run JavaScript in the page. The first time you run
    it on a page it lists the requests since the page loaded and sets a mark; each later run lists
    the requests since the previous run, and sets a new mark. So: run it just before an action
    (that sets the mark), do the action, run it again (those are the action's requests). It shows
@@ -88,7 +88,7 @@ the spec's "Network trace: page load and scroll".
 
 ### Requests per action
 
-For every click and every typing test, mark before and list after (references/button-audit.md),
+For every click and every typing test, mark before and list after ([references/button-audit.md](button-audit.md)),
 and put the requests in that action's record. Use the real shapes in the spec's backend and
 workflow sections, with the evidence tier "observed via network".
 

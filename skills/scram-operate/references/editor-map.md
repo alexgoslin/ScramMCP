@@ -1,7 +1,7 @@
 # Scram's editor: a map
 
-From a 303-action exploration of Scram's editor (October 2026) and real builds. "Scram's AI" is
-the builder bot in the editor's chat. Use this to read screenshots and to find any control.
+Every screen, panel and control of Scram's editor. "Scram's AI" is the builder in the editor's
+chat. Use this to read screenshots and to find any control.
 
 ## Quick reference
 
@@ -33,7 +33,7 @@ the builder bot in the editor's chat. Use this to read screenshots and to find a
 - **Keyboard**: Escape also unselects a selected component. **Never press Delete/Backspace or
   Ctrl+X/Ctrl+V on the canvas** (they delete, cut or paste the selected component); Ctrl+Z undoes
   a slip. `?` shows Scram's shortcut list. Don't right-click the canvas or the Page Structure tree
-  (Insert / Delete / Clone menus).
+  (menus that insert, delete or duplicate components).
 - **Component editing mode**: if the left column shows "Component Structure" instead of "Page
   Structure", a component definition is open. There's no Back button: leave it with the frontend
   tab → a page.
@@ -42,8 +42,8 @@ the builder bot in the editor's chat. Use this to read screenshots and to find a
   People › Invite send button › Send invites", action cards, no Edit/Run, no running app). Don't
   click those entries; if you land there, click ‹ Back until the page view returns.
 - **Never click**: Publish / the Deployment button; the Bug Report button; anything in the account
-  menu except its "Copy …" items (especially **Cookie Preferences**, which froze the editor until
-  a page reload; also Log out, Dashboard, debug items, feature-flag switches, "Reset pane layout");
+  menu except its "Copy …" items (especially **Cookie Preferences**: the editor can stop responding
+  until the page is reloaded; also Log out, Dashboard, debug items, feature-flag switches, "Reset pane layout");
   "New savepoint"; "Add page" / "Add frontend" / "Add integration" / "Add workflow" / "Add Tables"
   / "Add user" / "Generate token" (they create things); "Change favicon" (leaves the page for
   Configure Frontend); the left column's section headers and their icons (the AI chat's title row:

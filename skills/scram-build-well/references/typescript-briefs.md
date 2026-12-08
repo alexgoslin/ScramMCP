@@ -13,14 +13,14 @@ line a person can check, and send them one at a time. A brief is pseudo-code tha
 reads very precisely: `interface` = a table, `enum` = a dropdown, `function` = an action,
 `Page*` = a page, comments = rules. It is never compiled.
 
-Planned builds from research (step files, the `scram-plan-build` skill) use the same conventions
+Planned builds from research (step files, the [`scram-plan-build`](../../scram-plan-build/SKILL.md) skill) use the same conventions
 for their precise parts, with the explaining parts in plain words around them.
 
 ## The routine
 
-1. **Write the brief** from assets/brief-template.ts: the CONVENTIONS block, a BUILD LOG, then
+1. **Write the brief** from [assets/brief-template.ts](../assets/brief-template.ts): the CONVENTIONS block, a BUILD LOG, then
    `// BATCH n — title` sections, each with a `// Done when: …` line. Themes are not written by
-   hand in a brief: batch 0 is the theme (if you have the `scram-design` skill, it has Scram's
+   hand in a brief: batch 0 is the theme (if you have the [`scram-design`](../../scram-design/SKILL.md) skill, it has Scram's
    theme rules, examples and the exact theme message).
 2. **Keep it as a file** if you can write files (for example `scram-run/<app>/brief.ts`), so it
    outlives any one chat; otherwise keep it in your conversation and show it to the user.

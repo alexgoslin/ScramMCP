@@ -262,7 +262,7 @@ the standard you hand to Scram's AI, written as hard requirements (see the templ
   into sections 1, 2, 4, 5, 10 and the button manifest for what's specific to this screen.
 - **Not seen:** other screens are written up separately; list same-site links you haven't explored
   as candidate screens in section 12 rather than inventing them.
-- **The button manifest** comes from references/button-audit.md: every button on the screen, what
+- **The button manifest** comes from [references/button-audit.md](button-audit.md): every button on the screen, what
   it does (observed when clicked, otherwise inferred), whether it's worth building and why, and
   whether it was clicked. Every "build" button is described fully in sections 4 and 10.
 

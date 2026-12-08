@@ -17,7 +17,7 @@ Screen specs arrive one per screen type. Before planning, merge them as if they 
 - **Button manifests:** every button marked "build" is in some step; "skip" buttons are left out, or
   become a visibly inactive placeholder where the layout needs one.
 - **Open questions:** combine them (sections 8 and 12). Anything still open that changes how it's
-  built goes to the user before you finish the plan (if you have the `scram-ask-questions` skill,
+  built goes to the user before you finish the plan (if you have the [`scram-ask-questions`](../../scram-ask-questions/SKILL.md) skill,
   use it); the rest you decide sensibly and record as a decision.
 
 The user's instructions override the specs: create no steps for areas they said to ignore, even if
@@ -38,7 +38,7 @@ downloads). Where the product's UI links to them, the step renders the link as a
 placeholder.
 
 **Phrase everything in Scram's terms:** the theme, tables with Table Security, workflows, roles, the
-File Store, Run mode. Clone structure and behaviour, not the brand: use the new app name everywhere.
+File Store, Run mode. Recreate the structure and behaviour, not the brand: use the new app name everywhere.
 
 ## 2. Decide the order (the build sequence)
 
@@ -94,15 +94,15 @@ parts:
 - **the rules that apply everywhere**, one line each ("a device linked from an email counts as that
   customer", "prices show with the currency symbol"): every rule any step adds goes on this list, so
   every later step carries it;
-- the "How to read this file" conventions line for the TypeScript parts (references/typescript-spec.md);
-- the progress ledger (references/step-file.md) and, from Step 1 on, the "Already in this Scram
+- the "How to read this file" conventions line for the TypeScript parts ([references/typescript-spec.md](typescript-spec.md));
+- the progress ledger ([references/step-file.md](step-file.md)) and, from Step 1 on, the "Already in this Scram
   project" line.
 
 No testing standard in the context (each step ends with the standard Quick check section) and no
 long history.
 
-**The reference** (detailed, written once, its precise parts in TypeScript: references/typescript-spec.md):
-- the theme, as the exact theme call (the `scram-design` skill);
+**The reference** (detailed, written once, its precise parts in TypeScript: [references/typescript-spec.md](typescript-spec.md)):
+- the theme, as the exact theme call (the [`scram-design`](../../scram-design/SKILL.md) skill);
 - the full data model: every table as an `interface` (fields, types, rules as comments,
   relationships by id) with its Table Security; every dropdown as an `enum` with its default; every
   status order as a `const`;
@@ -111,7 +111,7 @@ long history.
 - the full navigation map: every page with its address and who may open it;
 - the shared components and their states.
 
-Decide the data and actions by the method's rules (references/typescript-spec.md): one way to do
+Decide the data and actions by the method's rules ([references/typescript-spec.md](typescript-spec.md)): one way to do
 each thing, append-only history, automatic moves forward only, secrets as placeholder settings,
 full addresses from `publicBaseUrl`, repeat-safe endpoints.
 
@@ -124,7 +124,7 @@ and tokens it touches. Nothing else.
 
 ## 4. Write the steps
 
-Use the format and templates in references/step-file.md. For every step after Setup:
+Use the format and templates in [references/step-file.md](step-file.md). For every step after Setup:
 - **Objective first:** 1 to 3 lines on what the feature is for (the user goal), then "Done means:"
   bullets, each an observable outcome from a user's point of view, then one **Done when:** line:
   a single end-to-end check a person can do in the running app without reading the step. When the
@@ -137,8 +137,8 @@ Use the format and templates in references/step-file.md. For every step after Se
 - **Scope:** the full, exact specification of what to build, taken from the specs' per-screen detail,
   component states and workflow write-ups for the screens this step covers. This is the one part
   that must be complete, not a summary: expand it into the detailed sections of
-  references/work-order-detail.md (Screens and controls, Workflows, Why it's built this way), with
-  the precise parts in TypeScript (references/typescript-spec.md): pages as `Page*` functions,
+  [references/work-order-detail.md](work-order-detail.md) (Screens and controls, Workflows, Why it's built this way), with
+  the precise parts in TypeScript ([references/typescript-spec.md](typescript-spec.md)): pages as `Page*` functions,
   workflows as action functions with numbered steps and self-tests.
 - **Out of scope:** anything nearby that Scram's AI might build ahead of schedule (a related screen,
   a workflow a later step owns), said plainly; and what, if anything, exists instead as a visibly
@@ -175,7 +175,7 @@ One step at a time, in order. The next step only after Scram's AI has reported t
 check: objective achieved, anything failed fixed, nothing hardcoded.
 ```
 
-If you split steps after writing the manifest (references/sizing.md), renumber and rewrite the
+If you split steps after writing the manifest ([references/sizing.md](sizing.md)), renumber and rewrite the
 manifest so it matches the final order.
 
 ## 6. The final regression step
@@ -188,7 +188,7 @@ features of the whole app, looking for what only shows once everything coexists:
 - any hardcoded value left anywhere;
 - any state that can't really be reached.
 
-After it, the app gets a hands-on review like a picky user (if you have the `scram-review-app`
+After it, the app gets a hands-on review like a picky user (if you have the [`scram-review-app`](../../scram-review-app/SKILL.md)
 skill, use it), and one list of fixes.
 
 ## Before you call the plan done

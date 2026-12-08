@@ -1,6 +1,6 @@
 # What Scram can build: platform facts
 
-From Scram's public documentation and real builds. This is about what **Scram's AI** builds with.
+From Scram's public documentation. This is about what **Scram's AI** builds with.
 Use it to plan only what Scram can really build, to word requests in Scram's terms, and to
 recognise a genuine platform limit when Scram's AI reports one.
 
@@ -64,7 +64,7 @@ accept it and move on.
 - **Real-time push** (WebSockets, server-sent events): no live chat updates, presence or live
   notifications pushed from the server. A screen that must stay current gets a small timer that
   refreshes its data every few seconds; each run sees the page as it is now. Never use a workflow
-  that keeps re-starting itself for this (references/gotchas.md).
+  that keeps re-starting itself for this ([references/gotchas.md](gotchas.md)).
 - **Database triggers** (run a workflow when a row changes): the workflow that writes the row does
   the side effect itself.
 - **External database access** (a connection string, BI tools, replication).

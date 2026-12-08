@@ -43,7 +43,7 @@ guess an address ("/boards" because the product has boards): a made-up address i
 - aren't hard-blocked (log-out, delete, deactivate, checkout, billing, payment, purchase,
   subscribe, premium, OAuth or "authorize", "/intent/", "/share?"; in safe mode also remove,
   unsubscribe, confirm, verify, compose, follow, like, download addresses);
-- aren't business pages (references/setup-and-scope.md section 5) or addresses to avoid;
+- aren't business pages ([references/setup-and-scope.md](setup-and-scope.md) section 5) or addresses to avoid;
 - aren't visited or queued already (by pattern), and lead to a new screen type;
 - fit the budget.
 
@@ -54,7 +54,7 @@ so keep choosing links to core screens you haven't explored until the budget is 
 in the scope either way: follow it if it's a working part of the product a user would use; skip
 it if it's marketing, admin plumbing or not worth building. About 8 new links per screen at most.
 
-When a click navigated to a new address (references/button-audit.md), queue that address too: it
+When a click navigated to a new address ([references/button-audit.md](button-audit.md)), queue that address too: it
 has no type yet, so check it after loading.
 
 ## Screens behind navigation buttons (single-page apps)

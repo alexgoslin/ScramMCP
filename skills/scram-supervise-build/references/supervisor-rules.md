@@ -16,7 +16,7 @@ Pick one action (or a short sequence, for question forms):
   and what to do next.
 - **Switch the preview size** (desktop, tablet or mobile), then tell it which size is on and what to
   check there.
-- **Start a new chat** and send the step again with a note on what's done (when-stuck.md).
+- **Start a new chat** and send the step again with a note on what's done ([when-stuck.md](when-stuck.md)).
 - **Look for yourself** without changing anything: open and close panels, read the running app,
   check Server Logs or the database view. Use it when you can't tell what's really going on (did
   it actually build that? is the app showing an error? is the page it mentions really there?)
@@ -66,8 +66,8 @@ step complete:
 1. **Check the step's "Done when" line yourself, every step, without exception**, in the running
    app, by using the real screens as a user would (in Run mode, or the app on its own in a new tab
    from the Run toolbar's external preview link; logged out where the step says the page is
-   public). Scram's AI often reports "done" while a key part is broken (a panel that opens blank, a
-   save that's refused, a notification that never fires): this check is what catches it. Open every
+   public). A report can miss a part that doesn't work yet (a panel that opens blank, a save
+   that's refused, a notification that doesn't arrive): this check is what catches it. Open every
    new panel and dialog the step added, and make sure nothing the step replaced (a "coming soon"
    placeholder) is still showing. The editor's preview can show a stale build, so when it matters,
    the app's own tab is the real test. If it fails, tell Scram's AI exactly what you did and what
@@ -132,10 +132,10 @@ continue where you left off." (It sometimes stops at random.)
 **Same problem for two rounds or more:** tell it to switch component or find another approach,
 rather than forcing the same method.
 
-**New chat** when the chat itself is broken: it shows no conversation (it reset, or only a list of
-past chats is visible), it keeps stopping mid-reply after nudges, it's confused or going in circles
-after a different approach was tried, or the user asks for one. Start a new chat with the + and
-send the step again with a note (when-stuck.md). Never re-open an old chat from the chat history.
+**New chat** when the chat itself has stopped being useful: it shows no conversation (it reset, or
+only a list of past chats is visible), it keeps stopping mid-reply after nudges, it keeps repeating
+the same attempt after a different approach was tried, or the user asks for one. Start a new chat with the + and
+send the step again with a note ([when-stuck.md](when-stuck.md)). Never re-open an old chat from the chat history.
 Don't start new chats twice in a row unless the new chat breaks too.
 
 **Errors** (a red cross, a failed deployment, an error banner): click the "let the AI fix it" control
@@ -178,7 +178,7 @@ requests unless something is plainly broken in what it reports.
 **Stay on this step (check every round).** Compare what it's building with the current step's scope
 and the plan's list of steps. If it has moved on to another step's work (a screen, feature or
 workflow a different step owns), tell it plainly to stop, go back to the current step, and not build
-the other step yet (when-stuck.md, "Drift").
+the other step yet ([when-stuck.md](when-stuck.md), "Drift").
 
 **Screen sizes.** Build and check the sizes the step file asks for (1440 px desktop, 768 px tablet,
 375 px mobile). It can't resize the preview: when a check needs another size, switch the preview
@@ -207,7 +207,7 @@ pass on what's needed to Scram's AI, change what you approve or ask for, skip or
 pause if they ask. Pass things on to Scram's AI **once it has finished building**, not half-way:
 it reads messages queued while it works at its next step, so send one mid-task only when it's
 urgent (it's heading the wrong way and must hear it now). Always answer each new message briefly (what you'll do, or the answer to their
-question). If a message is just information, use it and say so. See user-messages.md.
+question). If a message is just information, use it and say so. See [user-messages.md](user-messages.md).
 
 **Do it yourself.** When it says it can't do something that is really an action in Scram's editor (a
 toggle, a button, a setting, a panel, a menu, selecting something in the editor, switching a view,

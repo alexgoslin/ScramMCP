@@ -57,7 +57,7 @@ until I see it on the site._
 - **It fills the gaps:** behaviour you couldn't see (a button you mustn't press, a screen behind a
   paywall, what other people see) can be described from what you know, marked **known, not
   verified**, rather than left blank or guessed.
-- **It feeds the "best of" list** (references/best-of.md) and the scope (references/setup-and-scope.md).
+- **It feeds the "best of" list** ([references/best-of.md](best-of.md)) and the scope ([references/setup-and-scope.md](setup-and-scope.md)).
 - **It's not copied into the app:** knowing the product's own wording, brand or look is only for
   understanding it. The new app gets its own name, look and words.
 

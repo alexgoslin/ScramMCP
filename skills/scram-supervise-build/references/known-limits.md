@@ -69,7 +69,7 @@ you can, ask for a different check that proves the same thing, or move on.
 
 Keep `known-limits.md` in the run folder (or a "Known limits" list in the chat). Start it with the
 table above. Then:
-- When Scram's AI says it can't do something (see the phrases in supervisor-rules.md), add one short,
+- When Scram's AI says it can't do something (see the phrases in [supervisor-rules.md](supervisor-rules.md)), add one short,
   general line: what it can't do, and what you do instead. E.g. "Can't scroll inside the date
   picker's popover: scroll it myself, then ask it to check the value with SQL."
 - Don't add something already there in other words, and don't add your own mistakes (a message that

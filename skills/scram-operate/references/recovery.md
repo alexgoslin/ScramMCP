@@ -70,5 +70,5 @@ covering it, tell them.
 - "Out of credits" or a usage limit: stop and tell the user (only they can top up).
 - It stopped mid-reply, or went quiet: "Please continue where you left off."
 - The same problem twice: ask it to try a different approach or component.
-- The chat seems broken (it reset, shows only a list of past chats, or keeps stopping): start a new
+- The chat stops working as it should (it reset, shows only a list of past chats, or keeps stopping): start a new
   chat with the + in the chat's title row and send the work again, with a line on what's done.

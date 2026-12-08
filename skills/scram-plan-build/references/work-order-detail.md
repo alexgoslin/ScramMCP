@@ -7,7 +7,7 @@ for the screens it touches open beside you: the screen specs (their per-screen d
 library, the "why" notes and component states first), the user's decisions, the blueprint (category
 apps) and the design concept.
 
-The precise parts are written in TypeScript (references/typescript-spec.md): the data a step
+The precise parts are written in TypeScript ([references/typescript-spec.md](typescript-spec.md)): the data a step
 uses as interfaces and enums, each page as a `Page*` function, each workflow as an action function
 with numbered steps. The detail below goes into those, as fields, `// UI:` comments, rule comments
 and `// Why:` lines; the explaining sections stay in plain words.

@@ -10,32 +10,32 @@ requirements get dropped or half-built, testing is put off, and by the time some
 it's buried under more features. So the build is cut into **small, self-contained step files**,
 given to Scram's AI **one at a time**, each a complete work order that ends with a quick check in
 Run mode. This skill writes those step files. It doesn't build anything: if you have the
-`scram-supervise-build` skill, it sends them and drives Scram's AI through them.
+[`scram-supervise-build`](../scram-supervise-build/SKILL.md) skill, it sends them and drives Scram's AI through them.
 
 ## What you start from
 
 Any of these (the more, the better):
-- **Screen specs** of a site the user wants to recreate (from the `scram-scout-site` skill:
+- **Screen specs** of a site the user wants to recreate (from the [`scram-scout-site`](../scram-scout-site/SKILL.md) skill:
   `specs/*.md`, each "# Screen Spec: …" with its button manifest and workflows);
-- a **blueprint** for a category app (from `scram-scout-category`: it is the source of truth and
+- a **blueprint** for a category app (from [`scram-scout-category`](../scram-scout-category/SKILL.md): it is the source of truth and
   overrides any single product);
 - the **user's request** and their answers to the open questions (their **decisions** override
   everything else, and so do their instructions about what to focus on or leave out);
 - the **best-of list** (`best-of.md` from the research): what makes the product great. Every item
   is built, marked ★ in the steps, in full detail, never as a simpler substitute;
-- the **design concept** (from `scram-design`: `VIBE:` and `CONCEPT:` lines, theme tokens): the
+- the **design concept** (from [`scram-design`](../scram-design/SKILL.md): `VIBE:` and `CONCEPT:` lines, theme tokens): the
   source of truth for the look. The specs give layout and behaviour; the concept gives the look.
 
 For one big request with a strict build order that the user wants as a single spec, a staged
-TypeScript brief may suit better: references/briefs-vs-steps.md.
+TypeScript brief may suit better: [references/briefs-vs-steps.md](references/briefs-vs-steps.md).
 
 ## The procedure
 
-1. **Merge the inputs** into one picture of the app (references/handoff-method.md, section 1):
+1. **Merge the inputs** into one picture of the app ([references/handoff-method.md](references/handoff-method.md), section 1):
    one screen inventory, one set of components, one data model, one workflow per action, one list
    of open questions. Prefer what was observed over what was inferred.
 2. **Name the app.** An original name, never the source site's brand, used everywhere.
-3. **Plan the order and write the manifest** (references/handoff-method.md, sections 2 and 5):
+3. **Plan the order and write the manifest** ([references/handoff-method.md](references/handoff-method.md), sections 2 and 5):
    - **Step 0 is Setup, and only Setup:** the theme, every table with its Table Security, the pages
      and navigation, the app shell at three sizes, the current user and (with social sign-in) the
      DEV ONLY login. No screen content, no features.
@@ -47,23 +47,23 @@ TypeScript brief may suit better: references/briefs-vs-steps.md.
    of tables, pages and shared components, the VIBE and CONCEPT lines), and the detailed
    **reference** (theme tokens with values, every table with its columns and security rules, the
    full navigation map, shared components) that goes into Step 0 in full.
-5. **Design the data and actions by the method's rules** (references/typescript-spec.md): ONE
+5. **Design the data and actions by the method's rules** ([references/typescript-spec.md](references/typescript-spec.md)): ONE
    action for each kind of change, reused everywhere; append-only history; automatic moves forward
    only; secrets as placeholder settings; full addresses from one `publicBaseUrl`; repeat-safe
    endpoints; the exact words for empty states, errors and the 404 page, and the date format.
-6. **Write each step file** in the exact format (references/step-file.md): Context, Relevant
+6. **Write each step file** in the exact format ([references/step-file.md](references/step-file.md)): Context, Relevant
    details, Objective with "Done means:" and one **Done when:** line, Screens and controls,
    Workflows, Why it's built this way, Scope, Out of scope, Needs the user (if any), Testing
    checklist (at most 6 items), and the standard Quick check section. **The precise parts are
-   TypeScript** (references/typescript-spec.md), following research into briefing Scram's AI:
+   TypeScript** ([references/typescript-spec.md](references/typescript-spec.md)), following research into briefing Scram's AI:
    tables as `interface`s, dropdowns as `enum`s with their default, settings and status orders as
    `const`s, pages as `Page*` functions with who may open them and `// UI:` layout notes,
    workflows as action functions with numbered steps, and self-tests for pure functions. Comments
    are rules; every step carries a one-line "how to read this file".
-7. **Expand every step after Step 0 into an exact work order** (references/work-order-detail.md):
+7. **Expand every step after Step 0 into an exact work order** ([references/work-order-detail.md](references/work-order-detail.md)):
    every screen, control, field, list and workflow spelled out, with where it is, what it looks like
    in each state, what it does, which workflow runs, what it reads and writes, and **why**.
-8. **Check the size of every step** (references/sizing.md): over about 7,500 characters, or more than
+8. **Check the size of every step** ([references/sizing.md](references/sizing.md)): over about 7,500 characters, or more than
    6 checklist items, split it into 2 or 3 consecutive steps covering exactly the same scope.
 9. **Number the steps 0, 1, 2… with no gaps**, add the progress ledger to each step's context, and
    save them (below). Show the user the manifest (not the step files) and get their go-ahead.
@@ -111,7 +111,7 @@ TypeScript brief may suit better: references/briefs-vs-steps.md.
   the end of the last step, and any fixes to make first.
 - **After each step**, its read-back is recorded under `## As built` at the end of its file. As
   built wins over the plan: adjust later steps' "Relevant details" to it before sending them.
-  (The `scram-supervise-build` skill does both.)
+  (The [`scram-supervise-build`](../scram-supervise-build/SKILL.md) skill does both.)
 
 ## Where the steps go
 

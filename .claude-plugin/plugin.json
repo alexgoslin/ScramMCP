@@ -1,8 +1,8 @@
 {
   "name": "scram-recreate-full",
   "displayName": "Scram Recreate Full",
-  "version": "1.2.0",
-  "description": "Build whole apps in Scram with your own AI: scout the sites you like, ask the right questions, design, plan small steps, supervise Scram's AI and review the result.",
+  "version": "1.3.0",
+  "description": "Build complete apps in Scram by asking Claude: it learns from sites you like, asks only what matters, designs, plans small steps, guides Scram's AI and tests the result.",
   "author": {
     "name": "Scram Software Limited"
   },

@@ -43,7 +43,7 @@ can rename it themselves (More → the name).
 ## Getting the project ready for a build
 
 1. The page view is showing, with the AI chat open (click its "^" if it's collapsed).
-2. Run mode is on (run-mode-and-preview.md) and the preview is at Desktop size.
+2. Run mode is on ([run-mode-and-preview.md](run-mode-and-preview.md)) and the preview is at Desktop size.
 3. If the chat has a model or thinking-level selector, set a Claude Sonnet model with low thinking
    (Scram's own advice: other settings cost far more credits), unless the user chose otherwise.
 4. The Scram tab is visible, in its own window (Scram pauses its AI when its tab is hidden).

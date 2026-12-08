@@ -1,6 +1,6 @@
 # What makes it great (the "best of" list)
 
-People rarely want a copy of a product's features. They want what makes the product **good**: the
+People rarely want just a list of a product's features. They want what makes the product **good**: the
 reasons its users chose it and stay. A rebuild that has every feature but loses those feels cheap.
 So, alongside the screens, find out what the best things about the product are, write them down
 as a short ranked list, and keep them in mind through every later stage, so they survive into the
@@ -9,7 +9,7 @@ app Scram builds.
 ## Where the best things come from
 
 Combine three sources, and say which each item came from:
-1. **What you already know** (references/prior-knowledge.md): what the product is known for, what
+1. **What you already know** ([references/prior-knowledge.md](prior-knowledge.md)): what the product is known for, what
    people praise.
 2. **What users say**, with web search: reviews and comparisons ("why I switched to {product}",
    "{product} vs {competitor}", review sites, app store reviews, community forums, discussion

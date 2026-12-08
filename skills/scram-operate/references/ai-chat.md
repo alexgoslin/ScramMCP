@@ -56,7 +56,7 @@ reads attached `.md` files well.
 - **To stop it** (it's going the wrong way, or the user asks): click that square stop button.
 - Keep the chat scrolled to its newest message: Scram stops following new output once the chat is
   scrolled up, and a page reload redraws it from the top.
-- Keep Scram's tab visible, and keep Run mode on (see run-mode-and-preview.md): Scram can drop back
+- Keep Scram's tab visible, and keep Run mode on (see [run-mode-and-preview.md](run-mode-and-preview.md)): Scram can drop back
   to Edit while its AI works.
 
 ## Reading a long reply
@@ -114,8 +114,8 @@ yourself, then pick "I'll open Run myself · go ahead when it's up" if there is 
 
 ## A new chat
 
-Start a new chat only when the current one is broken or lost (it reset, keeps stopping mid-reply,
-goes in circles, or has lost track of the work):
+Start a new chat only when the current one has stopped being useful (it reset, keeps stopping
+mid-reply, keeps repeating the same attempt, or no longer has the work in mind):
 1. Press Escape. In the chat's title row (the chat's name in quotes, then small icons), click the
    **+**.
 2. If a small menu opens, choose "New chat". If a list of past chats or a search box opens

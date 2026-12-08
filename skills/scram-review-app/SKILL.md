@@ -12,7 +12,7 @@ intentional? Then you give Scram's AI **one** list of fixes, let it fix them, an
 most **three** review passes.
 
 You operate Scram's editor and the running app with your own browser or computer use. If you have
-the `scram-operate` skill, follow it for the mechanics (Run mode, the preview, sending messages).
+the [`scram-operate`](../scram-operate/SKILL.md) skill, follow it for the mechanics (Run mode, the preview, sending messages).
 
 ## Before you start
 
@@ -32,7 +32,7 @@ the `scram-operate` skill, follow it for the mechanics (Run mode, the preview, s
    Use the app's own links, or the preview's path box (type a path, Enter).
 2. **On each page:**
    - Take a screenshot of the running app.
-   - Run the layout check (scripts/layout-check.js) if you can run a script in the app's page, or
+   - Run the layout check ([scripts/layout-check.js](scripts/layout-check.js)) if you can run a script in the app's page, or
      look for the same problems yourself in the screenshot (the list is in the script's header).
    - **Use it.** Click its buttons, tabs, toggles and menus one at a time (up to about 8 per page,
      skipping ones you already tried on earlier pages, such as the header and navigation, and
@@ -43,11 +43,11 @@ the `scram-operate` skill, follow it for the mechanics (Run mode, the preview, s
      shows; the page breaks. Screenshot anything that looks wrong.
    - Put the page back (Escape, the dialog's Close, or back to the page) before the next click.
    - Try its forms with real input, including leaving fields and dragging where the app has them
-     (references/testing-like-a-user.md).
+     ([references/testing-like-a-user.md](references/testing-like-a-user.md)).
 3. **Other sizes.** For each size the build targets (usually tablet, 768 px, and mobile, 375 px),
    switch the preview size and repeat the screenshot and layout check on the main pages. Then switch
    back to Desktop.
-4. **Judge it** with references/review-criteria.md: confirm each automatic finding against the
+4. **Judge it** with [references/review-criteria.md](references/review-criteria.md): confirm each automatic finding against the
    screenshots (drop false alarms), add what a picky designer and tester would notice, and check the
    app follows its design concept. Write at most 12 issues, most important first, each with the
    page, what's wrong and where, and what it should be instead. Verdict: **good** (nothing to fix)
@@ -63,7 +63,7 @@ If the verdict is "fix", send Scram's AI one message (Run mode on):
 > 2. …
 
 Treat this as one more step, "Final review fixes", whose checklist is the list. Supervise it like any
-step (the `scram-supervise-build` skill): approve, answer, nudge; mark it complete once it reports
+step (the [`scram-supervise-build`](../scram-supervise-build/SKILL.md) skill): approve, answer, nudge; mark it complete once it reports
 each listed problem fixed; add no new requests of your own while it's fixing. Then run the next
 pass. Stop after a "good" verdict or after three passes, whichever comes first.
 

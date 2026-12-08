@@ -13,28 +13,28 @@ behaviour** come from the research, but its **look** is designed here, from the 
 
 ## The routine
 
-1. **Ask the three design questions** (references/design-questions.md), unless the user has already
+1. **Ask the three design questions** ([references/design-questions.md](references/design-questions.md)), unless the user has already
    said what they want: the vibe (8 options suited to this app, one recommended), how bold (Subtle,
    Balanced, Bold), and must-haves or no-gos. Ask them with any other open questions, in one message.
    If the user says "your call", use your recommendations.
-2. **Write the design concept** (references/design-concept.md), following the design rules
-   (references/design-direction.md), and keeping the feel of any best-of items from the research
+2. **Write the design concept** ([references/design-concept.md](references/design-concept.md)), following the design rules
+   ([references/design-direction.md](references/design-direction.md)), and keeping the feel of any best-of items from the research
    (`best-of.md`) that are about how the product feels (calm, dense, fast, playful, forgiving): first line `VIBE: <vibe> — <boldness>`, second line
    `CONCEPT: <one line>`, then why it suits the app, the theme tokens with exact values, shape
    language, texture and depth, the signature element, motion, how each kind of screen uses it,
    the voice, and what never to do. Save it as `scram-run/<app-slug>/design-concept.md` if you can
    write files. Show the user the VIBE and CONCEPT lines and the palette.
-3. **Turn the tokens into a Scram theme** that passes Scram's theme rules (references/scram-themes.md):
+3. **Turn the tokens into a Scram theme** that passes Scram's theme rules ([references/scram-themes.md](references/scram-themes.md)):
    all six base colours, pins only for the exact hexes the design depends on, fonts as single Google
    Font names, scales as steps (not px), an icon library, and the colour scheme mode. Or start from
    one of the six example themes (assets/themes/) when one fits the vibe, and adjust it. Check every
    rule before sending: a theme Scram rejects or misreads costs a round.
-4. **Send it to Scram's AI as the exact theme call**, written from assets/theme-template.ts, with a
+4. **Send it to Scram's AI as the exact theme call**, written from [assets/theme-template.ts](assets/theme-template.ts), with a
    "Done when" line a person can check by eye in Run mode, and the read-back. It's the first thing
    built (Step 0, or batch 0 of a brief), before any page.
 5. **Check it in Run mode**, not in the editor preview: the "Done when" line, and the read-back
    against what you sent.
-6. **Carry the concept into every step** (references/applying-the-concept.md): the VIBE and CONCEPT
+6. **Carry the concept into every step** ([references/applying-the-concept.md](references/applying-the-concept.md)): the VIBE and CONCEPT
    lines in every step's context, theme roles instead of raw values, and each screen saying how it
    uses the shape language, the signature element and the voice. At the end, review the finished app
    against the concept.

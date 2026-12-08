@@ -44,4 +44,4 @@ and progress ledger, and rewrite the manifest so its rows match the final order.
 If, during the build, Scram's AI struggles with a step (it goes round in circles, or needs repeated
 nudges), hand it the checklist in two halves: "This step is a lot at once, so let's do it in two
 halves. For now, build and test ONLY these items, then report back on each: …", and the rest once
-those work. (The `scram-supervise-build` skill has the details.)
+those work. (The [`scram-supervise-build`](../../scram-supervise-build/SKILL.md) skill has the details.)

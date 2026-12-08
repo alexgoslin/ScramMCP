@@ -17,7 +17,7 @@ So every step file writes its **precise parts** in TypeScript, and keeps the par
 | everything else | plain Markdown |
 
 Step 0 writes the whole data model, the settings and the page list this way, and the theme as the
-exact theme call (the `scram-design` skill writes it).
+exact theme call (the [`scram-design`](../../scram-design/SKILL.md) skill writes it).
 
 ## The conventions line (in every step's Context)
 
@@ -163,6 +163,6 @@ Say what you want for each, or Scram decides:
 ## After a step: AS BUILT wins
 
 When a step is done, its read-back (what was really built) is recorded under `## As built` at the
-end of that step's file (the `scram-supervise-build` skill does it). It wins over the spec above it
+end of that step's file (the [`scram-supervise-build`](../../scram-supervise-build/SKILL.md) skill does it). It wins over the spec above it
 where they differ, and **later steps are written against As built, not the original plan**:
 update their `## Relevant details` (names, fields, values) before sending them.

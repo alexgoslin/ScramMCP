@@ -6,11 +6,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { inflateRawSync } from "node:zlib";
-import { allSkillsZip, build, checkSkill, crc32, frontmatter, listSkills, PLUGIN_FILE, pluginZip, ROOT, skillFiles, skillZip } from "../tools/skill-pack.mjs";
+import { allSkillsZip, build, checkSkill, crc32, FORBIDDEN, frontmatter, listSkills, PLUGIN_FILE, pluginZip, ROOT, SKILLS_FILE, skillFiles, skillZip } from "../tools/skill-pack.mjs";
 
 const EXPECTED = [
   "scram-ask-questions",
@@ -88,9 +88,9 @@ test("the checker catches the problems it should", () => {
     /references\/unused\.md is never mentioned/,
     /scripts\/broken\.js is never mentioned/,
     /Windows line endings/,
-    /a Scram Desktop tool name/,
-    /Scram Desktop \(retired\)/,
-    /"the extension"/,
+    /a tool name \(scram_…\) from an earlier project/,
+    /an earlier project \(Scram Desktop/,
+    /"the extension": an earlier project/,
     /internal market research/,
     /scripts\/broken\.js: not valid JavaScript/,
   ])
@@ -183,6 +183,26 @@ test("lessons from real builds: refresh timers, the right user, no hidden bugs, 
   assert.match(all("scram-review-app"), /Other kinds of user/);
 });
 
+test("what users read is free of earlier projects and internal wording: the GitHub page, the release text, the plugin readme", () => {
+  for (const file of ["README.md", "docs/skills-release-notes.md", "docs/plugin-readme.md", "docs/skills-conventions.md"]) {
+    const text = readFileSync(join(ROOT, file), "utf8");
+    for (const [re, why] of FORBIDDEN.filter(([re]) => !/scram_|real builds/.test(re.source))) assert.doesNotMatch(text, re, `${file}: ${why}`);
+    // Links on the page go somewhere.
+    for (const m of text.matchAll(/\]\(([^)\s#]+)\)/g)) if (!/^https?:/.test(m[1])) assert.ok(existsSync(join(ROOT, dirname(file), m[1])), `${file}: link ${m[1]}`);
+  }
+  const readme = readFileSync(join(ROOT, "README.md"), "utf8");
+  for (const name of EXPECTED) assert.match(readme, new RegExp(`\\(skills/${name}/SKILL\\.md\\)`), `the README links ${name}`);
+  assert.match(readme, /\*\*Why ten\?\*\*/);
+  assert.match(readme, /\*\*Why a ZIP\?\*\*/);
+});
+
+test("every link inside the skills goes to a file that exists", () => {
+  for (const name of EXPECTED)
+    for (const f of skillFiles(name).filter((x) => x.path.endsWith(".md")))
+      for (const m of f.data.toString("utf8").matchAll(/\]\(([^)\s#]+)\)/g))
+        if (!/^https?:/.test(m[1])) assert.ok(existsSync(join(ROOT, "skills", name, dirname(f.path), m[1])), `${name}/${f.path}: ${m[1]}`);
+});
+
 test("the ZIPs: one per skill with its folder at the top, and one with every skill", () => {
   for (const name of EXPECTED) {
     const entries = unzip(skillZip(name));
@@ -194,7 +214,8 @@ test("the ZIPs: one per skill with its folder at the top, and one with every ski
   assert.deepEqual(skillZip("scram-operate"), skillZip("scram-operate")); // the same every time
   const out = mkdtempSync(join(tmpdir(), "skill-zips-"));
   const written = build(out).map((f) => f.slice(out.length + 1)).sort();
-  assert.deepEqual(written, [...EXPECTED.map((n) => `${n}.zip`), "Scram-Recreate-Full.zip", "scram-skills-all.zip"].sort());
+  assert.deepEqual(written, ["Scram-Recreate-Full.zip", "scram-skills.zip"]); // two downloads, not one per skill
+  assert.equal(SKILLS_FILE, "scram-skills.zip");
   assert.equal(PLUGIN_FILE, "Scram-Recreate-Full.zip");
 });
 

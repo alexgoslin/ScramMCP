@@ -26,7 +26,7 @@ the build is paused. Their messages override the step files and your own default
 | Skip step N | Mark it skipped in the log and don't send it. If it's the current step, move to the next. |
 | Jump to step N | Send step N next; the steps in between stay unbuilt unless they ask. |
 | Redo step N (with a reason) | Send step N again, with the section below, then go back to where the build was. |
-| Add a step after step N | Write the new step in the same format (the `scram-plan-build` skill), add it to the manifest, and send it at that point. |
+| Add a step after step N | Write the new step in the same format (the [`scram-plan-build`](../../scram-plan-build/SKILL.md) skill), add it to the manifest, and send it at that point. |
 | Change a future step | Edit that step file before it's sent. |
 | Pause / stop | Stop sending anything. If Scram's AI is mid-reply, let it finish (or press its stop button if they say stop now). |
 | Resume / carry on | Pick up from the next round: read what appeared while paused, then decide. |

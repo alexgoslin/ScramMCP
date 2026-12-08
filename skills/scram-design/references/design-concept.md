@@ -1,7 +1,7 @@
 # The design concept
 
 You are the art director. The app's layout and functionality come from the research (or the user's
-request); its **look** is yours to design, following references/design-direction.md and the user's
+request); its **look** is yours to design, following [references/design-direction.md](design-direction.md) and the user's
 answers to the design questions. Write the concept that Scram's AI will build from: concept first,
 then a token system, then page composition.
 
@@ -59,7 +59,7 @@ The generic choices to avoid for this app specifically.
 
 ## Mapping tokens to Scram's theme
 
-Scram's theme can't store everything in the concept (references/scram-themes.md):
+Scram's theme can't store everything in the concept ([references/scram-themes.md](scram-themes.md)):
 - **Stored in the theme:** the six base colours (primary, secondary, neutral, success, alert, error),
   pinned shades for exact hexes (the page colour at neutral 50, the button fill at primary 800, extra
   accents as custom1–5 at 500), heading and body fonts, the spacing, text size, roundness, border and

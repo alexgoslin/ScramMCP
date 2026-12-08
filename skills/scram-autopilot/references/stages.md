@@ -14,7 +14,7 @@ method; the essentials are here so a run works without them.
 
 ## 2. Research
 
-**One site** (`scram-scout-site`):
+**One site** ([`scram-scout-site`](../../scram-scout-site/SKILL.md)):
 - First, before opening it: write down what you already know about the product (what it is, core
   features and how they work, signature interactions, its data, what users love and complain
   about, recent changes, what you're unsure of), marked **known** until the site confirms it. Then
@@ -38,7 +38,7 @@ method; the essentials are here so a run works without them.
 - **Produces:** `knowledge.md`, `best-of.md`, `specs/` (one screen spec per kind of screen),
   `open-questions.md`, the scope in `run.md`.
 
-**A category** (`scram-scout-category`):
+**A category** ([`scram-scout-category`](../../scram-scout-category/SKILL.md)):
 - Find 3 to 6 leading products with web search (leaders users know, plus ones that do the core job
   differently); **the user confirms, drops or adds each** before you study it.
 - Scout each lightly (core screens and workflows), plus what users love and complain about (real
@@ -68,7 +68,7 @@ what was inferred.
 - **Briefing:** in a nutshell; what I researched; what I understood; what we'll build (per core
   feature); what's left out and why; your answers; where Scram's limits change things; to
   double-check; what happens next. Saved as `briefing.md`; shown to the user.
-- **Design concept** (`scram-design`): `VIBE:` and `CONCEPT:` lines; why it suits the app; theme
+- **Design concept** ([`scram-design`](../../scram-design/SKILL.md)): `VIBE:` and `CONCEPT:` lines; why it suits the app; theme
   tokens with exact values (background that isn't plain white, ink, 1 to 3 accents, semantic
   colours, AA contrast), fonts (display, body, optional utility; Google Fonts) with a type scale,
   radii, borders, shadows or texture, spacing; one shape language; texture and depth; a signature
@@ -79,7 +79,7 @@ what was inferred.
 ## 5. The build plan
 
 - **Needs:** specs or blueprint, decisions, design concept, Scram's limits.
-- **Do** (`scram-plan-build`): an original app name (never the studied product's); the context
+- **Do** ([`scram-plan-build`](../../scram-plan-build/SKILL.md)): an original app name (never the studied product's); the context
   (a short core every step carries, and the full reference that Step 0 builds); Step 0 Setup only
   (theme, tables with create/read/update/delete and security rules, pages and navigation, the app
   shell at desktop/tablet/mobile, current user, roles, a DEV ONLY email login with one test account
@@ -96,7 +96,7 @@ what was inferred.
 
 ## 6. Scram setup
 
-- **Do** (`scram-operate`): open `https://dashboard.buildwithscram.com/`; if the user isn't logged
+- **Do** ([`scram-operate`](../../scram-operate/SKILL.md)): open `https://dashboard.buildwithscram.com/`; if the user isn't logged
   in, ask them to log in there and tell you when; click **Create new project** (the "+" card;
   never the "What shall we build today?" box); wait (about 20 seconds) for the project's editor
   (`editor.buildwithscram.com/…`); rename it (More → click the project name → type → Enter →
@@ -107,7 +107,7 @@ what was inferred.
 
 ## 7. The build
 
-- **Do** (`scram-supervise-build`), for each step in order:
+- **Do** ([`scram-supervise-build`](../../scram-supervise-build/SKILL.md)), for each step in order:
   1. Send the step file: attach it as `step-<nn>-<slug>.md` with a short message ("Here's step N
      of M: <title>. Read the attached work order and build it straight away; then do the quick
      check at the end and report back in a few lines."), or paste it whole if attaching doesn't
@@ -124,7 +124,7 @@ what was inferred.
 
 ## 8. The final review
 
-- **Do** (`scram-review-app`): in Run mode at desktop size, visit each page of the app (up to
+- **Do** ([`scram-review-app`](../../scram-review-app/SKILL.md)): in Run mode at desktop size, visit each page of the app (up to
   about 8), click its buttons and menus (up to about 8 per page) and note what happened, take
   screenshots, run the layout check, check the other sizes the plan targets; judge it like a
   picky user and designer (and against the design concept); send at most 12 issues, most
@@ -134,4 +134,4 @@ what was inferred.
 
 ## 9. Finish
 
-See references/start-and-finish.md.
+See [references/start-and-finish.md](start-and-finish.md).

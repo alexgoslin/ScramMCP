@@ -47,14 +47,14 @@ On the first screen, before anything else:
   open the app's main screen (their workspace, boards, feed…). Then carry on from wherever the tab
   is: if that's a subdomain of the site, it's part of the site too. Never ask for their password.
 - **The user doesn't want to sign in:** explore what's public, fill the gaps from the help centre
-  (references/without-a-browser.md), and mark those parts "documented".
+  ([references/without-a-browser.md](without-a-browser.md)), and mark those parts "documented".
 
 Note in `run.md` where the app lives (all its addresses).
 
 ## 4. Decide the scope (the core features)
 
-From what you already know (`knowledge.md`, references/prior-knowledge.md), the best-of list
-(references/best-of.md), and the first real app screen (its navigation, the links you can see,
+From what you already know (`knowledge.md`, [references/prior-knowledge.md](prior-knowledge.md)), the best-of list
+([references/best-of.md](best-of.md)), and the first real app screen (its navigation, the links you can see,
 its visible text), decide:
 
 - **product:** one line on what it is and who uses it.

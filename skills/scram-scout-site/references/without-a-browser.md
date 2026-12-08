@@ -7,9 +7,9 @@ questions.
 
 ## Start from what you already know
 
-Write down what you already know first (references/prior-knowledge.md): without a browser it's an
+Write down what you already know first ([references/prior-knowledge.md](prior-knowledge.md)): without a browser it's an
 even bigger share of the picture. Then use the sources below to confirm it (it becomes
-**documented**), correct it, and fill its gaps. Start the best-of list (references/best-of.md)
+**documented**), correct it, and fill its gaps. Start the best-of list ([references/best-of.md](best-of.md))
 from what you know and what users say in reviews.
 
 ## Where to look
@@ -36,8 +36,8 @@ In this order of usefulness:
 
 ## Turning it into specs
 
-- Decide the scope the same way (references/setup-and-scope.md section 4).
-- One screen spec per screen type, in the same format (references/screen-spec.md). Fill what the
+- Decide the scope the same way ([references/setup-and-scope.md](setup-and-scope.md) section 4).
+- One screen spec per screen type, in the same format ([references/screen-spec.md](screen-spec.md)). Fill what the
   sources show; write "not documented" where they don't.
 - Section 3 (design tokens): from screenshots in the docs, marked "approximate, from published
   screenshots".

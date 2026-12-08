@@ -6,7 +6,7 @@ did.
 
 ## 1. List every control on the screen
 
-Read the page's controls (the page capture's `controls` list from `scripts/capture-page.js`, or
+Read the page's controls (the page capture's `controls` list from [`scripts/capture-page.js`](../scripts/capture-page.js), or
 your browser's accessibility tree, plus a screenshot for icon-only buttons). For each, note: its
 role (button, link, tab, menu item, switch, checkbox, text box…), its label (or its icon, if it has
 no label), where it goes (for links), and its state: disabled, pressed/checked, selected or current,
@@ -18,7 +18,7 @@ Mark the ones the rules block, and why:
 - it submits a form (a submit button or input), or it's a file, reset or submit input;
 - a link to another site (including other subdomains that aren't the app);
 - a hard-blocked label or address (section 3);
-- a business page (references/setup-and-scope.md section 5), or an address to avoid;
+- a business page ([references/setup-and-scope.md](setup-and-scope.md) section 5), or an address to avoid;
 - a text box (those are typed into separately, section 6);
 - inside a dialog or menu that's open (you'll see those when you open their trigger);
 - in safe mode: anything that changes data (section 4).
@@ -76,7 +76,7 @@ deleting, paying or account changes, ever.
 For each control on your click list, one at a time:
 
 1. **Before:** note the address, how many dialogs, menus or popovers are open, the control's label
-   and state, and the visible text; mark the network (references/capture-and-network.md).
+   and state, and the visible text; mark the network ([references/capture-and-network.md](capture-and-network.md)).
 2. **Click it.** If it isn't there any more (the page re-rendered), note "not clickable any more:
    skipped" and move on.
 3. **Wait** about 1.5 seconds, and until no requests have been in flight for about half a second

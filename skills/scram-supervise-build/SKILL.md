@@ -11,21 +11,21 @@ until each step is genuinely finished. The real user may be away, but they can m
 time, and their messages come first. Be decisive and brief with Scram's AI.
 
 You operate Scram's editor yourself with your browser or computer use. If you have the
-`scram-operate` skill, follow it for the mechanics (sending, attaching files, plans, question
+[`scram-operate`](../scram-operate/SKILL.md) skill, follow it for the mechanics (sending, attaching files, plans, question
 forms, Run mode, the preview, getting back to the page view, what never to click).
 
 ## Before the first step
 
-- The steps exist: a manifest and one file per step, in order (made with the `scram-plan-build`
+- The steps exist: a manifest and one file per step, in order (made with the [`scram-plan-build`](../scram-plan-build/SKILL.md)
   skill, or written with the user). Each ends with the standard "Quick check in Run mode
-  (required)" section; add it to any step that lacks it (references/supervisor-rules.md).
+  (required)" section; add it to any step that lacks it ([references/supervisor-rules.md](references/supervisor-rules.md)).
 - The project is open on the page view, the AI chat is visible, **Run mode is on**, the preview is
   at **Desktop**, and the Scram tab is visible in its own window (Scram pauses its AI otherwise).
 - You have a place for the build log and the known limits: `build-log.md` and `known-limits.md` in
   the run folder (`scram-run/<app>/`), or the chat if you can't write files. Read `known-limits.md`
   before every message you send to Scram's AI.
 - If the app uses Google or other social sign-in, tell the user now that they'll need to set it up
-  themselves (references/supervisor-rules.md, "Test blockers"), while a temporary dev login is
+  themselves ([references/supervisor-rules.md](references/supervisor-rules.md), "Test blockers"), while a temporary dev login is
   used for testing.
 
 ## Each step
@@ -46,7 +46,7 @@ forms, Run mode, the preview, getting back to the page view, what never to click
    Then fill its "## Before this step" section (it travels in the file): the answers to any
    questions Scram's AI asked at the end of the last step, and any fixes the last read-back showed
    are needed. Add the user's standing instructions and spec changes, if any
-   (references/user-messages.md). Start the step's tally afresh: rounds, nudges, items verified,
+   ([references/user-messages.md](references/user-messages.md)). Start the step's tally afresh: rounds, nudges, items verified,
    messages sent.
 2. **Wait** until Scram's AI has finished its turn or is waiting for you (a plan card, a question
    form). While waiting, every 15 to 30 seconds: look for "AI response paused" / "AI paused by the
@@ -57,7 +57,7 @@ forms, Run mode, the preview, getting back to the page view, what never to click
 3. **Read what's new**: expand "Read more", skip "Thought" blocks, and look at a screenshot at the
    start of a step and whenever something looks unusual (an error, a dialog or form, no new output,
    the bot stuck or saying the app isn't running).
-4. **Decide one action** (references/supervisor-rules.md has every rule):
+4. **Decide one action** ([references/supervisor-rules.md](references/supervisor-rules.md) has every rule):
    - Still working → wait.
    - A plan card with "Approve plan" and no question form → approve it.
    - A question → answer it yourself from the step file, decisively.
@@ -71,12 +71,12 @@ forms, Run mode, the preview, getting back to the page view, what never to click
    - It says it can't do something → believe it; do it yourself if it's an editor action, or find
      another check; record the lesson.
    - Something only the user can do → stop and ask them.
-5. **Act**, then **log the round** (references/build-log.md): what appeared, what you decided and
+5. **Act**, then **log the round** ([references/build-log.md](references/build-log.md)): what appeared, what you decided and
    why, what you did, and any checklist items newly verified.
 6. Repeat from 2 until the step is complete. Then set the preview back to Desktop, mark the step
    done in the log and the run's progress, and send the next step.
 
-After the last step, test the finished app like a picky user (the `scram-review-app` skill) and
+After the last step, test the finished app like a picky user (the [`scram-review-app`](../scram-review-app/SKILL.md) skill) and
 send Scram's AI one list of fixes as a final step. Supervise that step like any other.
 
 ## The rules that matter most
@@ -105,8 +105,8 @@ send Scram's AI one list of fixes as a final step. Supervise that step like any 
 - **The user's messages override the step files and your defaults.** Act on them at once, and
   answer them.
 
-Handling stalls, loops, drift, lost memory and broken chats: references/when-stuck.md.
-What Scram's AI can't do, and what to do instead: references/known-limits.md.
+Handling stalls, repeats, drift, lost memory and chats that stop working: [references/when-stuck.md](references/when-stuck.md).
+What Scram's AI can't do, and what to do instead: [references/known-limits.md](references/known-limits.md).
 
 ## When to stop and ask the user
 

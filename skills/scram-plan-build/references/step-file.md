@@ -1,9 +1,9 @@
 # The step file
 
 Every step file has the same shape, so Scram's AI always finds things in the same place, and so you
-(or the `scram-supervise-build` skill) can check its progress against the checklist. The precise
+(or the [`scram-supervise-build`](../../scram-supervise-build/SKILL.md) skill) can check its progress against the checklist. The precise
 parts (tables, pages, actions) are TypeScript pseudo-code, following the research in
-references/typescript-spec.md; the rest is plain words.
+[references/typescript-spec.md](typescript-spec.md); the rest is plain words.
 
 ## The format
 

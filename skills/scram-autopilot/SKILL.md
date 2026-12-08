@@ -17,64 +17,64 @@ this skill gives the order, the hand-overs and the essentials, so the run works 
 ## Before you start
 
 - **Use it when** the user wants an app built in Scram end to end ("build me something like
-  Trello in Scram", "clone this site's core features", "build my idea, hands-off"). For one small
+  Trello in Scram", "recreate this site's core features for my business", "build my idea, hands-off"). For one small
   change, just ask Scram's AI directly.
-- **Confirm once** (references/start-and-finish.md): what you'll build, the stages, that it uses
+- **Confirm once** ([references/start-and-finish.md](references/start-and-finish.md)): what you'll build, the stages, that it uses
   their Scram credits and takes a while, that they need to be logged in to Scram (and to the site
   to study, if it has accounts) in the browser you'll use, and that they can message you at any
   time to steer, pause or stop. Then go.
 - **Keep a run folder** if you can write files, `scram-run/<app-slug>/`, and keep `run.md` up to
-  date as you go (references/run-folder.md). It's how you (or another session) pick a run back up.
+  date as you go ([references/run-folder.md](references/run-folder.md)). It's how you (or another session) pick a run back up.
 
 ## The stages
 
-1. **The run's instructions** (`scram-ask-questions`, moment 1): what to build from, focus and
+1. **The run's instructions** ([`scram-ask-questions`](../scram-ask-questions/SKILL.md), moment 1): what to build from, focus and
    leave-outs, who it's for, look-only or full interaction when scouting, how deep, ask or decide.
    One message with defaults. Record in `run.md`.
 2. **Research**:
-   - one site: `scram-scout-site`: first **what you already know** about the product (written down
+   - one site: [`scram-scout-site`](../scram-scout-site/SKILL.md): first **what you already know** about the product (written down
      before you open it, and checked on the site) and **what makes it great** (a ranked best-of
      list from what you know, what users say and what you see), then the scope (core features to
      build, every best-of item included, what to skip), the exploration loop by kinds of screen,
      the button audit, safe clicking and typing, a screen spec per kind of screen, and open
      questions noted as you go;
-   - a category: `scram-scout-category`: find the leaders (the user confirms each), scout each
+   - a category: [`scram-scout-category`](../scram-scout-category/SKILL.md): find the leaders (the user confirms each), scout each
      lightly (what you already know about it first) with its best-of list, a digest each, **then the three design questions** (so the blueprint's look
      follows the user's choice), then the design tribunal and the blueprint;
    - their own idea: skip research; go to the questions with what they described.
-3. **The questions** (`scram-ask-questions`, moment 2): the three design questions (already asked
+3. **The questions** ([`scram-ask-questions`](../scram-ask-questions/SKILL.md), moment 2): the three design questions (already asked
    in a category run), then the open build decisions (scouting uncertainties first; in a category
    run, only what the blueprint left open), each with a recommendation. **Wait for the answers.**
    Record them as **Decisions**.
 4. **The briefing and the design**: write the research briefing for the user
-   (`scram-ask-questions`), and the design concept from their design answers (`scram-design`:
+   ([`scram-ask-questions`](../scram-ask-questions/SKILL.md)), and the design concept from their design answers ([`scram-design`](../scram-design/SKILL.md):
    VIBE and CONCEPT lines, theme tokens, shape, signature element, motion, voice). Show the
    briefing; get their go-ahead or corrections.
-5. **The build plan** (`scram-plan-build`): an original app name; the manifest; Step 0 Setup
+5. **The build plan** ([`scram-plan-build`](../scram-plan-build/SKILL.md)): an original app name; the manifest; Step 0 Setup
    (theme, tables and security, pages and navigation, the app shell, users and a DEV ONLY login)
    then small steps in dependency order, each with its objective, a "Done when" check, the why,
    scope, out of scope, at most 6 checklist items and the standard quick check; the precise parts
    (tables, pages, actions) written in TypeScript, the way research found Scram's AI reads best;
    each expanded into an exact work order; a final regression step. Too-big steps split.
-6. **Scram setup** (`scram-operate`): open Scram's dashboard; the user logs in if needed; **Create
+6. **Scram setup** ([`scram-operate`](../scram-operate/SKILL.md)): open Scram's dashboard; the user logs in if needed; **Create
    new project** (never type in "What shall we build today?"); wait for the editor; rename the
    project to the app name (More → click the name → type → Enter); switch Run mode on. Keep
    Scram's tab visible while it builds: Scram pauses its AI when its tab isn't on screen.
-7. **The build** (`scram-supervise-build`): for each step, send the step file (attached as a
+7. **The build** ([`scram-supervise-build`](../scram-supervise-build/SKILL.md)): for each step, send the step file (attached as a
    `.md` file with a short pointer, or pasted), then supervise round by round: approve plans,
    answer questions from the plan and decisions, keep Run mode on, switch the preview size when a
    check needs it, nudge when it stops, try another approach when stuck, start a new chat when the
    chat breaks, keep it on the current step, learn its limits, and accept the step when it reports
    the objective met and nothing failing and you've checked its "Done when" line yourself. Record
    its read-back as the step's "As built", and adjust later steps to it. Log each step in `build-log.md`.
-8. **The final review** (`scram-review-app`): every step built, test the app yourself in Run mode
+8. **The final review** ([`scram-review-app`](../scram-review-app/SKILL.md)): every step built, test the app yourself in Run mode
    like a picky user (every page, its buttons and menus, each target size, the layout check),
    send Scram's AI one fix list as "Final review fixes", supervise it, test again: up to 3 passes.
-9. **Finish** (references/start-and-finish.md): tell the user what was built, what to try first,
+9. **Finish** ([references/start-and-finish.md](references/start-and-finish.md)): tell the user what was built, what to try first,
    what only they can do (set up Google sign-in, add keys, remove the DEV ONLY login before
    publishing, publish when they're happy), and where the run folder is.
 
-references/stages.md has each stage's inputs, outputs and "done when".
+[references/stages.md](references/stages.md) has each stage's inputs, outputs and "done when".
 
 ## Throughout
 
@@ -82,10 +82,10 @@ references/stages.md has each stage's inputs, outputs and "done when".
 - **Keep the best of it.** The best-of list (`best-of.md`) travels through every stage: it's in
   the scope, the briefing, the design, every step that builds one (marked ★), the supervision
   (no downgraded substitutes) and the final review.
-- **Know what Scram can build, and word things in its terms** (`scram-build-well`): its building
+- **Know what Scram can build, and word things in its terms** ([`scram-build-well`](../scram-build-well/SKILL.md)): its building
   blocks and official limits (no live push, scheduled jobs, charts or maps yet), the testing
   standard (nothing hardcoded), the gotchas that save rounds, and the UI quality rules.
-- **The user can steer at any time** (references/steering.md): standing instructions ("use blue
+- **The user can steer at any time** ([references/steering.md](references/steering.md)): standing instructions ("use blue
   buttons everywhere"), skip, redo, add or edit a step, change the spec, send something to
   Scram's AI now, pause, resume, stop. Act on it straight away and say what you did.
 - **Pause only for a person's job**: logging in, Scram out of credits, keys, accounts or payments

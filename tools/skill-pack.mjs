@@ -1,16 +1,16 @@
 // The Scram skills (skills/<name>/SKILL.md, in the Agent Skills format that Claude, ChatGPT and
-// Codex read): checks them, and packs each one as the ZIP Claude and ChatGPT upload.
+// Codex read): checks them, and packs the two files people install from.
 //
 //   node tools/skill-pack.mjs check   lists any problems (exit code 1 if there are some)
-//   node tools/skill-pack.mjs build   checks, then writes dist/skills/<name>.zip for each skill
-//                                     dist/skills/scram-skills-all.zip (every skill folder), and
-//                                     dist/skills/Scram-Recreate-Full.zip (every skill as one plugin,
-//                                     for the Claude app's Upload plugin)
+//   node tools/skill-pack.mjs build   checks, then writes to dist/skills/:
+//     Scram-Recreate-Full.zip   every skill as one plugin, for the Claude app's Add → Upload plugin
+//     scram-skills.zip          every skill folder, for ChatGPT and Codex (~/.agents/skills)
+// Nobody needs a ZIP to read the skills: every file is plain text in skills/.
 //
 // The rules are in docs/skills-conventions.md.
 
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { deflateRawSync } from "node:zlib";
@@ -52,16 +52,19 @@ export function frontmatter(text) {
   return { ok: true, fields, body: String(text).slice(m[0].length) };
 }
 
-// Words that must never appear in a skill: the retired desktop app and its tools, the extension's
-// machinery, and anything internal.
+// Words that must never appear in a skill: earlier projects the skills grew out of, anything
+// internal, and wording we wouldn't want users to read (docs/skills-conventions.md).
 export const FORBIDDEN = [
-  [/\bscram_[a-z]/, "a Scram Desktop tool name (scram_…): the skills don't use an MCP server"],
-  [/Scram Desktop/i, "Scram Desktop (retired)"],
-  [/\bthe extension\b/i, "\"the extension\": the agent does the work itself"],
-  [/RoboBuild|ScramAutoBot/i, "the old extension's name"],
+  [/\bscram_[a-z]/, "a tool name (scram_…) from an earlier project"],
+  [/Scram Desktop|MCP server/i, "an earlier project (Scram Desktop, its MCP server)"],
+  [/\bthe extension\b/i, "\"the extension\": an earlier project"],
+  [/RoboBuild|ScramAutoBot/i, "an earlier project's name"],
+  [/real builds|learnt on|lessons from/i, "where the know-how came from: just say what to do"],
   [/market[- ]selection|market dataset|market-dataset|Scram Not_/i, "internal market research"],
   [/CloudWatch|codegen|house style/i, "internal material"],
+  [/\bclon(e|es|ed|ing)\b|\bscrap(e|es|ed|ing)\b/i, "\"clone\" or \"scrape\": say \"learn from\" or \"recreate the features\""],
 ];
+const LINK = /\]\(([^)\s]+)\)/g;
 
 // Problems with one skill (empty when it's fine).
 export function checkSkill(name, root = SKILLS) {
@@ -86,6 +89,17 @@ export function checkSkill(name, root = SKILLS) {
   const paths = files.map((f) => f.path);
   for (const p of named) if (!paths.includes(p)) problems.push(`${name}: ${p} is mentioned but missing`);
   for (const p of paths.filter((x) => x !== "SKILL.md")) if (!named.has(p)) problems.push(`${name}: ${p} is never mentioned in the skill`);
+
+  // Every link goes to a file that exists (people click through on GitHub; the AI opens them).
+  for (const f of files.filter((x) => x.path.endsWith(".md"))) {
+    const here = join(root, name, dirname(f.path));
+    for (const m of f.data.toString("utf8").matchAll(LINK)) {
+      const target = m[1];
+      if (/^(https?:|mailto:|#)/.test(target)) continue;
+      const to = join(here, target.split("#")[0]);
+      if (!to.startsWith(root) || !existsSync(to)) problems.push(`${name}/${f.path}: the link ${target} goes nowhere`);
+    }
+  }
 
   for (const f of files) {
     if (/\.(png|jpe?g|gif|webp|ico|pdf|zip)$/i.test(f.path)) continue;
@@ -206,21 +220,14 @@ export function pluginZip() {
   ]);
 }
 
+export const SKILLS_FILE = "scram-skills.zip";
 export function build(out = OUT) {
   mkdirSync(out, { recursive: true });
-  const written = [];
-  for (const name of listSkills()) {
-    const file = join(out, `${name}.zip`);
-    writeFileSync(file, skillZip(name));
-    written.push(file);
-  }
-  const all = join(out, "scram-skills-all.zip");
-  writeFileSync(all, allSkillsZip());
-  written.push(all);
   const plugin = join(out, PLUGIN_FILE);
   writeFileSync(plugin, pluginZip());
-  written.push(plugin);
-  return written;
+  const all = join(out, SKILLS_FILE);
+  writeFileSync(all, allSkillsZip());
+  return [plugin, all];
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

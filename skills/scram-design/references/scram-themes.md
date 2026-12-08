@@ -87,15 +87,15 @@ its own "Done when" line:
 
 | File | Look | Mode |
 |---|---|---|
-| assets/themes/theme-1-scram.ts | Matches scram.com: warm cream page, near-black ink buttons, teal accents, lime and peach highlights (Archivo / Inter) | light |
-| assets/themes/theme-2-ledger.ts | Dense, sober finance and back-office: cool slate, one confident blue, tight corners, compact spacing (IBM Plex Sans) | light |
-| assets/themes/theme-3-midnight.ts | Dark developer tool: near-black, electric violet, cyan and lime accents (Space Grotesk / Inter) | dark |
-| assets/themes/theme-4-atelier.ts | Editorial, magazine look: warm paper, black ink, an oxblood accent, a high-contrast serif, near-square corners (Fraunces / Libre Franklin) | light |
-| assets/themes/theme-5-playground.ts | Bright, friendly consumer look: coral and sunflower on cream, rounded type, the roundest corners and thickest borders (Fredoka / Nunito) | switchable |
-| assets/themes/theme-6-clinic.ts | Accessibility-first public service (healthcare, local government, charities): calm teal, high contrast, 18 px body text (Lexend / Atkinson Hyperlegible) | light |
+| [assets/themes/theme-1-scram.ts](../assets/themes/theme-1-scram.ts) | Matches scram.com: warm cream page, near-black ink buttons, teal accents, lime and peach highlights (Archivo / Inter) | light |
+| [assets/themes/theme-2-ledger.ts](../assets/themes/theme-2-ledger.ts) | Dense, sober finance and back-office: cool slate, one confident blue, tight corners, compact spacing (IBM Plex Sans) | light |
+| [assets/themes/theme-3-midnight.ts](../assets/themes/theme-3-midnight.ts) | Dark developer tool: near-black, electric violet, cyan and lime accents (Space Grotesk / Inter) | dark |
+| [assets/themes/theme-4-atelier.ts](../assets/themes/theme-4-atelier.ts) | Editorial, magazine look: warm paper, black ink, an oxblood accent, a high-contrast serif, near-square corners (Fraunces / Libre Franklin) | light |
+| [assets/themes/theme-5-playground.ts](../assets/themes/theme-5-playground.ts) | Bright, friendly consumer look: coral and sunflower on cream, rounded type, the roundest corners and thickest borders (Fredoka / Nunito) | switchable |
+| [assets/themes/theme-6-clinic.ts](../assets/themes/theme-6-clinic.ts) | Accessibility-first public service (healthcare, local government, charities): calm teal, high contrast, 18 px body text (Lexend / Atkinson Hyperlegible) | light |
 
 Use one as it is when it fits the vibe, or as a starting point. A theme of your own starts from
-assets/theme-template.ts.
+[assets/theme-template.ts](../assets/theme-template.ts).
 
 ## The message to send
 

@@ -20,7 +20,7 @@ blueprint.
   {category} tools and make one for us".
 - The user names several products to learn from, rather than one.
 
-One product to learn from: use the `scram-scout-site` skill instead (or its method alone).
+One product to learn from: use the [`scram-scout-site`](../scram-scout-site/SKILL.md) skill instead (or its method alone).
 
 ## What you need
 
@@ -32,7 +32,7 @@ One product to learn from: use the `scram-scout-site` skill instead (or its meth
 
 ## The rules
 
-All of the scouting rules apply to every product you look at (the `scram-scout-site` skill has
+All of the scouting rules apply to every product you look at (the [`scram-scout-site`](../scram-scout-site/SKILL.md) skill has
 them in full):
 - **Look, don't touch** by default. Clicking things that change data only with the user's explicit
   OK, only in their own account, undoing toggles at once.
@@ -52,7 +52,7 @@ them in full):
    use it; anything to focus on or leave out; roughly how many products to compare (default 4,
    between 2 and 8); how deep per product (default about 15 screen types each, fewer for a quick
    comparison); safe or full interaction (safe is the default). Note it in `run.md`.
-2. **Pick the products** (references/picking-sites.md): web search for the leaders and for
+2. **Pick the products** ([references/picking-sites.md](references/picking-sites.md)): web search for the leaders and for
    products that do the core job differently; a short list, each with its address and one line
    on what it adds to the comparison.
 3. **The user confirms each one.** Show the list; for each product the user says **research it**
@@ -67,31 +67,31 @@ them in full):
    - Open it in your tab. Most products need an account: ask the user to sign in or sign up
      themselves there, open the app's main screen, and tell you when they're in (or to skip this
      product). Then carry on from wherever the tab is.
-   - Scout it with the `scram-scout-site` method, lighter: its core screens and workflows rather
+   - Scout it with the [`scram-scout-site`](../scram-scout-site/SKILL.md) method, lighter: its core screens and workflows rather
      than every screen, with the focus "one of several products researched for a {kind} app:
      concentrate on the core features of this kind of app". Specs go in
      `specs/<product>-<nn>-<screen-type>.md`.
    - Also gather what users love and complain about (reviews, comparisons, forums), with sources,
      and make its **best-of list**: the specific things that make this product great and why its
      users choose it (from what you know, what users say, and what you saw), ranked.
-   - Without the `scram-scout-site` skill: for each screen, note its purpose, layout, every
+   - Without the [`scram-scout-site`](../scram-scout-site/SKILL.md) skill: for each screen, note its purpose, layout, every
      button and what it does (clicked or inferred), the workflows behind the actions (trigger,
      what changes, who may do it, failures), and the data involved. Without a browser, use the
      product's help centre and docs.
    - Tell the user after each product ("Done with Tally: 12 screens. Next: Typeform. Please sign
      in there.").
-5. **Write a digest of each product** (references/digest.md), in `digests/<product>.md`.
-6. **Ask the design questions now, if you can** (the `scram-ask-questions` or `scram-design`
+5. **Write a digest of each product** ([references/digest.md](references/digest.md)), in `digests/<product>.md`.
+6. **Ask the design questions now, if you can** (the [`scram-ask-questions`](../scram-ask-questions/SKILL.md) or [`scram-design`](../scram-design/SKILL.md)
    skill): the vibe, how bold, any must-haves. The tribunal's design direction follows them.
-7. **Hold the tribunal** (references/tribunal.md): the organiser's vision and points of debate, the
+7. **Hold the tribunal** ([references/tribunal.md](references/tribunal.md)): the organiser's vision and points of debate, the
    three advocates, the judge's blueprint, the critic's review, and the final revised blueprint.
    Keep the working notes in `tribunal.md` and the final result in `blueprint.md`.
 8. **Show the user** the vision (core experience, expectations, signature ideas), the app's
    proposed name, and the key decisions, in a short summary; let them correct anything before the
    build is planned. Their corrections override the tribunal.
-9. **Hand on.** Next come the user's build questions (`scram-ask-questions`), the look
-   (`scram-design`) and the build steps (`scram-plan-build`), if the user has those skills;
-   `scram-autopilot` runs the whole job. The blueprint plays the screen spec's part: each build
+9. **Hand on.** Next come the user's build questions ([`scram-ask-questions`](../scram-ask-questions/SKILL.md)), the look
+   ([`scram-design`](../scram-design/SKILL.md)) and the build steps ([`scram-plan-build`](../scram-plan-build/SKILL.md)), if the user has those skills;
+   [`scram-autopilot`](../scram-autopilot/SKILL.md) runs the whole job. The blueprint plays the screen spec's part: each build
    step carries the parts of it that step needs. Without those skills: ask the open questions
    yourself, then write small build steps from the blueprint, Setup first.
 

@@ -8,31 +8,31 @@ description: Get great results from Scram's AI: what Scram can and can't build, 
 Scram (dashboard.buildwithscram.com) builds complete, working web apps: database, pages, logic,
 sign-in and file storage. Inside every project is an AI chat: **Scram's AI**, a builder bot that
 sees the whole project and builds, changes, fixes and tests it. You build by writing to Scram's AI
-in that chat, through your own browser (if you have the `scram-operate` skill, follow it for
+in that chat, through your own browser (if you have the [`scram-operate`](../scram-operate/SKILL.md) skill, follow it for
 using the editor). This skill is about **what** to ask for and **how** to word it, so Scram's AI
 builds the right thing first time.
 
 ## The rules that matter most
 
 1. **Work out the product before you write a word to Scram's AI.** Every page, button, form,
-   kind of user and thing the app keeps track of (see references/scram-guide.md). Inspired by an
+   kind of user and thing the app keeps track of (see [references/scram-guide.md](references/scram-guide.md)). Inspired by an
    existing product? Take its structure and features, never its name, logo, copy or exact look.
 2. **Plan only what Scram can build.** Check every feature against Scram's official limits
-   (references/platform.md): no live push updates, scheduled jobs, charts, maps, fuzzy search,
+   ([references/platform.md](references/platform.md)): no live push updates, scheduled jobs, charts, maps, fuzzy search,
    database triggers or bulk background jobs. Build the nearest simple version (a timer on the
    screen that refreshes it every few seconds instead of live updates; numbers as cards instead of a
    chart) or leave it out and say why.
    Rich interactions (drag and drop, inline editing, shortcuts, live previews) **are** possible:
    plan them when users expect them. How much work something is never matters: Scram's AI builds.
-3. **Size the request, then pick its form** (references/writing-requests.md):
+3. **Size the request, then pick its form** ([references/writing-requests.md](references/writing-requests.md)):
    - a small change (a field, a colour, one bug, one small feature): one plain message;
    - a feature or a whole app: a sequence of small **steps**, one at a time, Setup first (if you
-     have the `scram-plan-build` skill, use it to write them);
+     have the [`scram-plan-build`](../scram-plan-build/SKILL.md) skill, use it to write them);
    - a big request with a strict build order (several tables, pages and integrations), or one the
      user wants as a single spec: a staged **TypeScript brief**, sent one batch at a time
-     (references/typescript-briefs.md, template in assets/brief-template.ts).
+     ([references/typescript-briefs.md](references/typescript-briefs.md), template in [assets/brief-template.ts](assets/brief-template.ts)).
 4. **Word it in Scram's terms:** pages, components, workflows, database tables and fields, Table
-   Security, roles, the File Store, the theme (references/platform.md). Exact labels, exact
+   Security, roles, the File Store, the theme ([references/platform.md](references/platform.md)). Exact labels, exact
    messages, exact rules. Say *why* behind the important choices: Scram's AI makes better calls
    in the gaps when it knows the intent.
 5. **Nothing hardcoded.** Anything that looks like data comes from the database and changes when
@@ -44,8 +44,8 @@ builds the right thing first time.
 7. **Social sign-in needs a DEV ONLY login.** Scram's AI can't sign in with Google (or any social
    provider) while testing, so the step that builds sign-in also builds an email + password
    developer login with one test account per role, marked "DEV ONLY: remove before publishing".
-   Setting up Google itself is the user's job (references/platform.md has the steps).
-8. **Follow the UI quality rules** (references/ui-quality.md): one focal point and one primary
+   Setting up Google itself is the user's job ([references/platform.md](references/platform.md) has the steps).
+8. **Follow the UI quality rules** ([references/ui-quality.md](references/ui-quality.md)): one focal point and one primary
    action per screen, theme tokens only, loading / empty / error states, nothing overflowing,
    same-kind components matching, every screen right at desktop, tablet and mobile.
 
@@ -66,7 +66,7 @@ builds the right thing first time.
 - **When it says it can't do something, believe it.** It often means its own tools can't (switch
   Run mode, resize the preview, close panels, give real input, read computed styles), not that
   Scram can't. Do that part yourself in the editor, ask for a different check that proves the
-  same thing, or move on. Platform facts that save whole rounds: references/gotchas.md.
+  same thing, or move on. Platform facts that save whole rounds: [references/gotchas.md](references/gotchas.md).
 - Every message costs the user's Scram credits. Fewer, well-written requests cost less than many
   vague ones followed by corrections.
 
