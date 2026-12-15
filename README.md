@@ -5,14 +5,30 @@ a set of skills for Claude, ChatGPT and other AI assistants. Tell your assistant
 ("build something like Trello for my team", "a booking app for my salon") and it builds it in Scram
 for you, step by step, while you watch and steer.
 
+## Start: one line
+
+Paste this into a new chat with your AI (Claude, ChatGPT or another assistant that can open web
+pages):
+
+```
+use https://raw.githubusercontent.com/alexgoslin/ScramMCP/main/recreate.md
+```
+
+That's all. Your AI welcomes you and asks a few quick questions: what you'd like to build, whether
+to research similar products first, and whether you want to approve the plan or have it go
+straight into building. Then it gets on with it. The first time, it offers to save Scram Recreate
+to your skills, and each time it checks it has the latest version and offers to update if not.
+
 👉 **[Read the skills](skills)**: they're plain text, so you can click into any of them right here.
 
 ## What it does
 
 - **Learns from sites you like.** It works out how their features work and what makes them good,
   so your app has the same strengths, with its own name and look.
-- **Asks you only what matters,** with a recommended answer for each, and shows you a short briefing
-  before anything is built.
+- **Asks you only what matters,** with a recommended answer for each. You choose whether to see the
+  plan and approve it first, or have it go straight into building.
+- **Tells you upfront** about anything only you can provide (an API key, an account, your logo),
+  and lets you choose to deal with it before, during or after the build.
 - **Designs your app's look** from a few simple choices (the feel, how bold, any must-haves).
 - **Plans the build in small steps** and gives them to Scram's AI one at a time.
 - **Checks every step itself,** then tests the finished app like a demanding user and gets anything
@@ -21,7 +37,10 @@ for you, step by step, while you watch and steer.
 It never publishes your app, deletes anything or touches billing: those stay with you. It uses your
 Scram credits, as if you typed the requests yourself.
 
-## Install it (once)
+## Install it yourself (optional)
+
+Your AI offers to save the skills the first time you use the line above, so you don't need this.
+To install them by hand instead:
 
 **Claude** (the desktop app or claude.ai)
 1. Download **[Scram-Recreate-Full.zip](https://github.com/alexgoslin/ScramMCP/releases/latest)** from
@@ -40,7 +59,7 @@ Scram credits, as if you typed the requests yourself.
 Download **scram-skills.zip** from the same release, and unzip it into the `.agents/skills` folder in
 your home folder (create the folder if it isn't there). Then restart the app.
 
-## Use it
+## Use it once it's installed
 
 Start a new chat and ask, for example:
 - *"Use the Scram autopilot to build something like Trello for my team."*

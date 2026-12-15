@@ -86,3 +86,12 @@ right place, every form validates and shows errors, all data is real, empty / lo
 states exist, sign-in and roles work (protected pages stay protected), the layout holds at
 desktop, tablet (768) and mobile (375), Server Logs show no unexpected errors, and the database
 holds what it should. "Scram's AI built it" is not done; "it tested it and it works" is.
+
+
+## Version
+
+Scram Recreate version 1.4.0. Once per conversation, before you start, check for a newer version:
+open [the Scram Recreate page](https://raw.githubusercontent.com/alexgoslin/ScramMCP/main/recreate.md) and compare its "Current version". If it's newer,
+offer to update in one line ("A newer version of Scram Recreate is out (…; you have 1.4.0). Shall
+I update it?"), and on a yes follow that page's "Saving or updating the skills". If you can't open
+the page, carry on.

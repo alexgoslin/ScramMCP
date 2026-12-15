@@ -10,7 +10,7 @@ name: Skills
 on:
   push:
     branches: [main]
-    paths: ["skills/**", "tools/skill-pack.mjs", "test/skills-pack.test.js", ".claude-plugin/**", "install-skills.*", ".github/workflows/skills.yml"]
+    paths: ["skills/**", "tools/skill-pack.mjs", "test/skills-pack.test.js", ".claude-plugin/**", "install-skills.*", "recreate.md", "recreate-files.md", "README.md", "docs/skills-*.md", "docs/plugin-readme.md", ".github/workflows/skills.yml"]
   workflow_dispatch:
     inputs:
       publish:

@@ -1,24 +1,50 @@
 # Starting and finishing a run
 
-## The confirmation (once, before stage 1)
+## The welcome and the three questions (once, at the start)
 
-Short, plain, and only once:
+One message: a short, friendly welcome in your own words, then only the essential questions, each
+with your recommendation. Leave out any the user has already answered. For example:
 
-> Here's how I'll build this in Scram:
-> 1. A few quick questions about what you want (or say "go" for my defaults).
-> 2. I study {the site / the leading apps / skip this for your own idea}: looking, not changing anything.
-> 3. A few decisions for you, including the look, each with my recommendation.
-> 4. A short briefing of what I found and what we'll build, for your OK.
-> 5. I plan the build in small steps, create a Scram project, and have Scram's AI build it one
->    step at a time while I supervise and check each one.
-> 6. I test the finished app myself and get anything wrong fixed.
+> **Welcome to Scram Recreate!** I'll build your app in Scram for you, step by step: I plan it,
+> have Scram's AI build it a piece at a time, check every piece myself, and test the finished app.
+> You can change direction, pause or stop whenever you like. I never publish, delete anything or
+> touch billing: those stay with you. It uses your Scram credits, as if you typed the requests
+> yourself.
 >
-> It uses your Scram credits and takes a while (often an hour or more for a full app). Please be
-> logged in to Scram{ and to {site}} in the browser I'm using, and keep Scram's tab on screen
-> while it builds (Scram pauses its AI when its tab is hidden). You can message me any time to
-> change something, skip a part, pause or stop. Shall I start?
+> A few quick questions:
+> 1. **What would you like me to build?**
+> 2. **Shall I research {Trello, Asana and Monday} first,** to see what makes them good, so your
+>    app has the same strengths with its own name and look? (I'd recommend it.)
+> 3. **Shall I show you the plan for your approval first, or go straight into building?**
 
-Then begin with the run's instructions (stage 1).
+- Name the products in question 2 yourself, from what they want to build: the two to four
+  best-known products like it. If you don't know yet what they want, ask question 1 on its own
+  first, then 2 and 3 together. For something entirely new, recommend skipping the research.
+- On first use, if the Scram Recreate skills aren't saved, add a fourth question: **Shall I save
+  Scram Recreate to your skills, so it's ready next time?**
+- Mention what you need only if it isn't in place: a browser you can control, and the user
+  signed in to Scram in it (and to any site you'll study that needs an account).
+- Don't ask anything else at the start: the scouting defaults (look only, never change anything
+  on other sites; the core features; about 20 kinds of screen) apply unless the user says
+  otherwise.
+
+## Things only the user can do: before, during or after (once, before building)
+
+When the plan is ready, list everything the build needs that only the user can provide or set up.
+If the list is empty, say nothing and build. Otherwise ask once:
+
+> Building this needs a few things only you can provide:
+> - a Stripe account and its secret key (for payments, step 6);
+> - Google sign-in set up in Scram (step 2);
+> - your logo (step 1).
+>
+> Would you like to sort these out **before** I start building, **during** the build (I'll pause
+> and walk you through each one when I reach it), or **after** it (I'll build with clearly marked
+> stand-ins, then we wire each one up together at the end)? I'd suggest {your recommendation}.
+
+Recommend **before** for anything Step 0 or the first steps depend on; **after** when the build can
+run fully on stand-ins (a test mode, the DEV ONLY login) and the user would rather not stop.
+Record the answer in `run.md`, and follow it in the build.
 
 ## Short updates along the way
 
@@ -42,8 +68,8 @@ When the last review pass is done (or the user stops the run), tell them:
 **What I built:** {one line per step or feature}
 
 **What only you can do:**
-- {Set up Google sign-in: in Scram, More → Users → Add Provider → Google, … (only if used)}
-- {Add your {payment / email} provider's keys where Scram asks (only if used)}
+- {Set up Google sign-in: in Scram, More → Users → Add Provider → Google, … (only if used and not done yet)}
+- {Add your {payment / email} provider's keys where Scram asks (only if used and not done yet)}
 - Remove the DEV ONLY test login before publishing (ask Scram's AI to remove it).
 - Publish to Live when you're happy (Scram's Publish button: I never publish).
 

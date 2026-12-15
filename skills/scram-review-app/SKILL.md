@@ -82,3 +82,12 @@ fixed in each pass, anything still not right, and **what a person must still che
 Publish or deploy, delete the project or real data, change billing, invite people, or change account
 settings. Never click risky actions in the user's app (delete, pay, send for real) without asking
 the user first.
+
+
+## Version
+
+Scram Recreate version 1.4.0. Once per conversation, before you start, check for a newer version:
+open [the Scram Recreate page](https://raw.githubusercontent.com/alexgoslin/ScramMCP/main/recreate.md) and compare its "Current version". If it's newer,
+offer to update in one line ("A newer version of Scram Recreate is out (…; you have 1.4.0). Shall
+I update it?"), and on a yes follow that page's "Saving or updating the skills". If you can't open
+the page, carry on.

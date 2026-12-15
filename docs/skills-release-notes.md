@@ -2,7 +2,7 @@
 
 📖 **Read the skills on GitHub**: [skills](https://github.com/alexgoslin/ScramMCP/tree/main/skills). Every file is plain text.
 
-## Install (once)
+## Install (optional: your AI offers to do this for you)
 
 **Claude** (the desktop app or claude.ai)
 1. Download **Scram-Recreate-Full.zip** below. Don't unzip it.
@@ -15,7 +15,20 @@
 
 ## Use it
 
-Start a new chat and ask, for example: *"Use the Scram autopilot to build something like Trello for my team."* It asks a few questions, shows you a short briefing, then builds. It never publishes, deletes or touches billing: those stay with you. It uses your Scram credits.
+Paste one line into a new chat with your AI:
+
+```
+use https://raw.githubusercontent.com/alexgoslin/ScramMCP/main/recreate.md
+```
+
+It welcomes you, asks what you'd like to build, whether to research similar products first, and whether you'd like to approve the plan or have it go straight into building. Then it builds. It never publishes, deletes or touches billing: those stay with you. It uses your Scram credits.
+
+## What's new in 1.4
+
+- **Start from one line.** Type "use" and the address above: no install needed to begin. Your AI reads the skills from the web.
+- **A welcome and just the essential questions:** what to build, whether to research named products first, and plan approval or straight into building. Going straight in, it makes the design and build decisions itself and tells you what it chose.
+- **No surprises mid-build.** Before building, it lists anything only you can provide (an API key, an account, your logo) and asks whether you'd like to deal with it before, during or after the build. "After" means it builds with clearly marked stand-ins and wires them up with you at the end.
+- **Saves and updates itself.** The first time, it offers to save the skills for you. Every time, it checks for a newer version and offers to update. (The Claude app can't save skills on its own, so there it gives you the download and the two clicks to upload it.)
 
 ## What's new in 1.3
 

@@ -2,6 +2,9 @@
 // Codex read): checks them, and packs the two files people install from.
 //
 //   node tools/skill-pack.mjs check   lists any problems (exit code 1 if there are some)
+//   node tools/skill-pack.mjs stamp   writes the version (from .claude-plugin/plugin.json) into every
+//                                     skill's version note and the start page (recreate.md), and
+//                                     rebuilds the file list (recreate-files.md); then checks
 //   node tools/skill-pack.mjs build   checks, then writes to dist/skills/:
 //     Scram-Recreate-Full.zip   every skill as one plugin, for the Claude app's Add → Upload plugin
 //     scram-skills.zip          every skill folder, for ChatGPT and Codex (~/.agents/skills)
@@ -117,7 +120,80 @@ export function checkSkill(name, root = SKILLS) {
   return problems;
 }
 
-export const checkAll = (root = SKILLS) => listSkills(root).flatMap((n) => checkSkill(n, root));
+// ------------------------------------------------------------------ the web start page and version
+
+// Where people point their AI ("use <RECREATE_URL>"), and where every skill file can be read. Until
+// Scram serves the start page itself, GitHub serves it from this repository.
+export const RAW_BASE = "https://raw.githubusercontent.com/alexgoslin/ScramMCP/main";
+export const RECREATE_URL = `${RAW_BASE}/recreate.md`;
+export const FILES_URL = `${RAW_BASE}/recreate-files.md`;
+export const version = () => JSON.parse(readFileSync(join(ROOT, ".claude-plugin", "plugin.json"), "utf8")).version;
+
+// The version note at the end of every SKILL.md: what lets saved skills notice an update.
+export const versionBlock = (v = version()) => `## Version
+
+Scram Recreate version ${v}. Once per conversation, before you start, check for a newer version:
+open [the Scram Recreate page](${RECREATE_URL}) and compare its "Current version". If it's newer,
+offer to update in one line ("A newer version of Scram Recreate is out (…; you have ${v}). Shall
+I update it?"), and on a yes follow that page's "Saving or updating the skills". If you can't open
+the page, carry on.
+`;
+
+// The list of every file's web address: an assistant reading the skills from the web opens these
+// rather than working out addresses from relative links.
+export function filesIndex(v = version()) {
+  const lines = [
+    "# Scram Recreate: every file",
+    "",
+    `The web address of every file in the Scram Recreate skills (version ${v}). When a skill links to`,
+    "another file, open it from here. Start at the [Scram Recreate page](" + RECREATE_URL + ").",
+  ];
+  for (const name of listSkills()) {
+    lines.push("", `## ${name}`, "");
+    for (const f of skillFiles(name)) lines.push(`- [${f.path}](${RAW_BASE}/skills/${name}/${f.path})`);
+  }
+  return `${lines.join("\n")}\n`;
+}
+
+// Writes the version note into every SKILL.md, the version into the start page, and the file list.
+export function stamp(v = version()) {
+  const changed = [];
+  for (const name of listSkills()) {
+    const file = join(SKILLS, name, "SKILL.md");
+    const text = readFileSync(file, "utf8");
+    const body = text.includes("\n## Version\n") ? text.slice(0, text.indexOf("\n## Version\n")) : text.replace(/\n+$/, "");
+    const next = `${body}\n\n${versionBlock(v)}`;
+    if (next !== text) (writeFileSync(file, next), changed.push(`skills/${name}/SKILL.md`));
+  }
+  const page = join(ROOT, "recreate.md");
+  const pageText = readFileSync(page, "utf8");
+  const pageNext = pageText.replace(/\*\*Current version: [^*]+\*\*/, `**Current version: ${v}**`);
+  if (pageNext !== pageText) (writeFileSync(page, pageNext), changed.push("recreate.md"));
+  const list = join(ROOT, "recreate-files.md");
+  const listNext = filesIndex(v);
+  if (!existsSync(list) || readFileSync(list, "utf8") !== listNext) (writeFileSync(list, listNext), changed.push("recreate-files.md"));
+  return changed;
+}
+
+// What's out of date compared with stamp(): the version notes, the start page, the file list.
+export function stampProblems(v = version()) {
+  const problems = [];
+  for (const name of listSkills()) {
+    const text = readFileSync(join(SKILLS, name, "SKILL.md"), "utf8");
+    if (!text.endsWith(versionBlock(v))) problems.push(`${name}/SKILL.md: its version note isn't current (run: node tools/skill-pack.mjs stamp)`);
+  }
+  const page = readFileSync(join(ROOT, "recreate.md"), "utf8");
+  if (!page.includes(`**Current version: ${v}**`)) problems.push(`recreate.md: "Current version" isn't ${v} (run: node tools/skill-pack.mjs stamp)`);
+  for (const m of page.matchAll(/\]\((https:\/\/raw\.githubusercontent\.com[^)]+)\)/g)) {
+    const rel = m[1].slice(RAW_BASE.length + 1);
+    if (!m[1].startsWith(RAW_BASE) || !existsSync(join(ROOT, rel))) problems.push(`recreate.md: the link ${m[1]} goes nowhere`);
+  }
+  const list = join(ROOT, "recreate-files.md");
+  if (!existsSync(list) || readFileSync(list, "utf8") !== filesIndex(v)) problems.push("recreate-files.md isn't current (run: node tools/skill-pack.mjs stamp)");
+  return problems;
+}
+
+export const checkAll = (root = SKILLS) => [...listSkills(root).flatMap((n) => checkSkill(n, root)), ...(root === SKILLS ? stampProblems() : [])];
 
 // ------------------------------------------------------------------ ZIPs
 
@@ -232,6 +308,7 @@ export function build(out = OUT) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const cmd = process.argv[2] || "check";
+  if (cmd === "stamp") for (const f of stamp()) console.log(`Updated ${f}`);
   const problems = checkAll();
   for (const p of problems) console.error(`- ${p}`);
   if (problems.length) {

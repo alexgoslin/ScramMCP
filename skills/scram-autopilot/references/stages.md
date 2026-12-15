@@ -3,16 +3,22 @@
 Each stage: what it needs, what it produces, and when it's done. The named skills hold the full
 method; the essentials are here so a run works without them.
 
-## 1. The run's instructions
+## 1. The welcome and the three questions
 
-- **Needs:** the user's request.
-- **Do:** ask the start-of-run questions in one message, with defaults (build from what; focus and
-  leave-outs; who for; for scouting: logged in?, look-only or full interaction in their own
-  account, how deep; ask or decide). Skip what doesn't apply.
-- **Produces:** `run.md` → "The user's instructions", including address fragments to avoid.
+- **Needs:** the user's request (often just "use Scram Recreate").
+- **Do:** one message: a short welcome, then only the essential questions, each with your
+  recommendation: what would you like me to build?; shall I research {two to four named products}
+  first?; shall I show you the plan for your approval first, or go straight into building? On
+  first use, also offer to save the skills. Skip what they've already answered. Everything else
+  takes the defaults (look only, the core features, about 20 kinds of screen). Wording: see
+  [start-and-finish.md](start-and-finish.md).
+- **Produces:** `run.md` → "The user's instructions": what to build, research (which products, or
+  none), and **plan approval** or **straight into building**.
 - **Done when:** the user answered or said "go".
 
 ## 2. Research
+
+Only if the user said yes to research (or asked for it). Otherwise go to stage 3.
 
 **One site** ([`scram-scout-site`](../../scram-scout-site/SKILL.md)):
 - First, before opening it: write down what you already know about the product (what it is, core
@@ -56,12 +62,15 @@ what was inferred.
 ## 3. The questions
 
 - **Needs:** the research, `open-questions.md`, the user's instructions.
-- **Do:** one message: the three design questions (vibe, boldness, must-haves; already answered in
-  a category run), then the build decisions (scouting uncertainties first; in a category run, only
-  what the blueprint left open; 3 to 7 usually, at most 10), each with 2 to 4 options and a
-  recommendation. Wait.
+- **Do, if they chose plan approval:** one message: the three design questions (vibe, boldness,
+  must-haves; already answered in a category run), then the build decisions (scouting
+  uncertainties first; in a category run, only what the blueprint left open; 3 to 7 usually, at
+  most 10), each with 2 to 4 options and a recommendation. Wait.
+- **Do, if they chose straight into building:** decide each of these yourself, taking your
+  recommendation, and tell the user in a few lines what you chose ("I've gone with a calm,
+  editorial look and email sign-in; say if you'd like anything different"). Don't wait.
 - **Produces:** `questions.md`; "Decisions" in `run.md`.
-- **Done when:** answered (unanswered ones take the recommendation).
+- **Done when:** answered or decided (unanswered ones take the recommendation).
 
 ## 4. Briefing and design
 
@@ -74,7 +83,8 @@ what was inferred.
   radii, borders, shadows or texture, spacing; one shape language; texture and depth; a signature
   element repeated in at least 4 places; motion with a reduced-motion fallback; how each kind of
   screen uses the concept; voice; what to never do. Saved as `design-concept.md`.
-- **Done when:** the user said go (or corrected the briefing, and you applied it).
+- **Done when:** with plan approval, the user said go (or corrected the briefing, and you applied
+  it); straight into building, once you've shared the briefing in short and carried on.
 
 ## 5. The build plan
 
@@ -93,6 +103,13 @@ what was inferred.
 - **Produces:** `steps/manifest.md` and `steps/step-<nn>-<slug>.md`.
 - **Done when:** every core feature is in a step, every step stands alone, and the last step is
   the final regression.
+
+**Then, things only the user can do.** List what the build needs that only the user can provide
+(a third-party account or API key, a sign-in provider set up in Scram, their logo or real content,
+a domain). If there's anything, ask once whether they'd like to deal with it **before** the build,
+**during** it (you pause at the step that needs it) or **after** it (you build with clearly marked
+stand-ins and wire each one up together at the end), with your recommendation. Wording: see
+[start-and-finish.md](start-and-finish.md). Record the answer in `run.md` and the manifest.
 
 ## 6. Scram setup
 
@@ -117,7 +134,8 @@ what was inferred.
   3. Decide: approve a plan; answer a question form from the plan and decisions; reply; switch
      the preview size; do an editor action it can't; nudge ("Please continue where you left
      off."); ask for another approach; start a new chat with a note of what's done; accept the
-     step; or, only for a person's job, ask the user.
+     step; or, only for a person's job, ask the user (for the things only they can provide, at
+     the time they chose: before, during or after).
   4. Log the round in `build-log.md`; record new known limits in `known-limits.md`.
 - **Done when:** every step is accepted (its objective met, nothing failing, nothing untested
   that matters).
@@ -134,4 +152,6 @@ what was inferred.
 
 ## 9. Finish
 
-See [references/start-and-finish.md](start-and-finish.md).
+If the user chose **after** for the things only they can provide, go through each one with them
+now: they provide it, Scram's AI connects it in place of the stand-in, and you check it works.
+Then the finish message: see [start-and-finish.md](start-and-finish.md).

@@ -22,8 +22,9 @@ a one-line instruction for answering:
 > b. Only people you invite
 > c. Sign in with Google (you set up Google yourself; I'll add a temporary test login)
 
-Then **wait for the reply**. Don't start planning while questions are open, unless the user said
-earlier to decide everything yourself.
+Then **wait for the reply**. Don't start planning while questions are open, unless the user chose
+to go straight into building: then don't send these as questions at all. Decide each one with
+your recommendation and tell them in a few lines what you chose.
 
 ## Reading the answers
 

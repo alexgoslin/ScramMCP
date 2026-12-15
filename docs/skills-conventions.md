@@ -38,6 +38,25 @@ any user reading.
 - Each skill is self-contained: it never reads another skill's files. It may say "if you have the
   `scram-x` skill, follow it for this", and then still give the essentials itself.
 - Line endings `\n`; plain Markdown; British spelling (colour, behaviour), as in the rest of the repo.
+- Every SKILL.md ends with the `## Version` section, and the version in `recreate.md` matches
+  `.claude-plugin/plugin.json`. Don't edit these by hand: after changing the version in
+  `plugin.json` (or adding or removing a file), run `node tools/skill-pack.mjs stamp`, which
+  updates the version sections, `recreate.md`'s "Current version" and `recreate-files.md`.
+
+## The start page
+
+`recreate.md` (repo root) is what a user's AI opens when they type "use <its address>". It
+welcomes the user, asks the essential questions (what to build; research named products first?;
+plan approval or straight into building?), offers to save the skills on first use, and points to
+`scram-autopilot`. Its links are full `raw.githubusercontent.com` addresses, so an AI can open
+them without the files saved. `recreate-files.md` lists every skill file the same way; it's made
+by `stamp`. The address users type is `https://raw.githubusercontent.com/alexgoslin/ScramMCP/main/recreate.md`
+until `scram.com/recreate` serves the same file; if the files move, change `RAW_BASE` in
+`tools/skill-pack.mjs` and run `stamp`.
+
+Users read `recreate.md` from `main` as soon as it's pushed, but its downloads come from the
+latest published release. So publish the release as soon as a version change reaches `main`:
+until then, "save" and "update" fetch the previous version.
 
 ## Writing rules
 
@@ -85,6 +104,9 @@ about the product, not yet seen on the site) or **inferred** (reasoning, "inferr
   `digests/<product>.md`, `tribunal.md` and `blueprint.md` (category runs; their specs are
   `specs/<product>-<nn>-<screen-type>.md`), `steps/manifest.md`, `steps/step-<nn>-<slug>.md`,
   `build-log.md`, `known-limits.md`, `review.md`. Without files, keep the same things in the chat.
+  `run.md`'s instructions record what to build, the research (or none), **plan approval** or
+  **straight into building**, and when the user deals with the things only they can provide
+  (**before**, **during** or **after** the build); the manifest lists those things.
 - **Screen spec**: `# Screen Spec: <screen>` with the 13 numbered sections plus the Button manifest
   (defined in `scram-scout-site`).
 - **Step file**: `# Step <n> of <N>: <Title>`, then `## Before this step` (only if any: answers

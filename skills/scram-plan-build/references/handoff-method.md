@@ -144,7 +144,9 @@ Use the format and templates in [references/step-file.md](step-file.md). For eve
   a workflow a later step owns), said plainly; and what, if anything, exists instead as a visibly
   inactive placeholder.
 - **Needs the user** (only if any): set-up only the user can do (a provider's keys, an account), with
-  exact steps and where.
+  exact steps and where. If the user chose to deal with it **after** the build, the step builds
+  against a clearly marked stand-in instead (a placeholder setting named `REPLACE_ME_…`, a test
+  mode, sample content), says so here, and still passes its quick check.
 - **Testing checklist:** at most 6 `- [ ]` items, each a quick, end-to-end check of a "Done means"
   outcome ("As a user, I can … and then …"), ending with "Nothing in this step is hardcoded". No
   edge-case lists, no security or regression sweeps here.
@@ -173,7 +175,19 @@ Steps 0 to {N}
 
 One step at a time, in order. The next step only after Scram's AI has reported this one's quick
 check: objective achieved, anything failed fixed, nothing hardcoded.
+
+## Things only the user can do
+
+Dealing with them: {before the build / during it, at each step / after it}
+
+| What | Needed in step | Until it's done |
+|---|---|---|
+| {Stripe account and secret key} | {6} | {test mode; checkout shows "Payments not connected yet"} |
+| {Google sign-in set up in Scram} | {2} | {the DEV ONLY email login} |
+| {Your logo} | {1} | {the app name in the display font} |
 ```
+
+Leave the "Things only the user can do" section out when there's nothing in it.
 
 If you split steps after writing the manifest ([references/sizing.md](sizing.md)), renumber and rewrite the
 manifest so it matches the final order.

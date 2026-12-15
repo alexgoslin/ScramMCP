@@ -24,9 +24,11 @@ forms, Run mode, the preview, getting back to the page view, what never to click
 - You have a place for the build log and the known limits: `build-log.md` and `known-limits.md` in
   the run folder (`scram-run/<app>/`), or the chat if you can't write files. Read `known-limits.md`
   before every message you send to Scram's AI.
-- If the app uses Google or other social sign-in, tell the user now that they'll need to set it up
-  themselves ([references/supervisor-rules.md](references/supervisor-rules.md), "Test blockers"), while a temporary dev login is
-  used for testing.
+- Check the manifest's **Things only the user can do** and when the user chose to deal with them
+  (if nobody asked yet, ask now: before, during or after the build). **Before:** walk them through
+  each one now and wait until it's done. **During:** note the steps that need one. **After:** the
+  steps build with clearly marked stand-ins. Google or other social sign-in is always tested with
+  the temporary dev login ([references/supervisor-rules.md](references/supervisor-rules.md), "Test blockers").
 
 ## Each step
 
@@ -111,7 +113,9 @@ What Scram's AI can't do, and what to do instead: [references/known-limits.md](r
 ## When to stop and ask the user
 
 Only for: Scram out of credits or at a usage limit; credentials, API keys or accounts you don't
-have (a payment provider, Google sign-in, an email provider); payments or plan upgrades;
+have (a payment provider, Google sign-in, an email provider), at the time the user chose: before
+the build, when the step that needs it starts (during), or at the end (after: keep building on the
+marked stand-ins and don't stop for them); payments or plan upgrades;
 publishing to Live; deleting the project or data; inviting people; a risky action in the user's
 app (deleting real data, taking a payment, sending something for real); or the same blocker after
 several genuinely different attempts. Say plainly what they need to do and where, then wait.
@@ -122,3 +126,12 @@ When they say it's done, carry on from what appears next in the chat.
 Publish or deploy, delete projects or data, change billing, invite people, change account
 settings, log out, open Cookie Preferences, or approve any of these if Scram's AI proposes them.
 Never re-open old chats from the chat history. Never type into the dashboard's prompt box.
+
+
+## Version
+
+Scram Recreate version 1.4.0. Once per conversation, before you start, check for a newer version:
+open [the Scram Recreate page](https://raw.githubusercontent.com/alexgoslin/ScramMCP/main/recreate.md) and compare its "Current version". If it's newer,
+offer to update in one line ("A newer version of Scram Recreate is out (…; you have 1.4.0). Shall
+I update it?"), and on a yes follow that page's "Saving or updating the skills". If you can't open
+the page, carry on.

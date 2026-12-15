@@ -16,7 +16,8 @@ behaviour** come from the research, but its **look** is designed here, from the 
 1. **Ask the three design questions** ([references/design-questions.md](references/design-questions.md)), unless the user has already
    said what they want: the vibe (8 options suited to this app, one recommended), how bold (Subtle,
    Balanced, Bold), and must-haves or no-gos. Ask them with any other open questions, in one message.
-   If the user says "your call", use your recommendations.
+   If the user says "your call", or chose to go straight into building rather than approve the
+   plan first, don't ask: use your recommendations and tell them in one line what you chose.
 2. **Write the design concept** ([references/design-concept.md](references/design-concept.md)), following the design rules
    ([references/design-direction.md](references/design-direction.md)), and keeping the feel of any best-of items from the research
    (`best-of.md`) that are about how the product feels (calm, dense, fast, playful, forgiving): first line `VIBE: <vibe> — <boldness>`, second line
@@ -60,3 +61,12 @@ behaviour** come from the research, but its **look** is designed here, from the 
   the same brand as any public page.
 - Scram's AI can't see the result: it can't read computed colours, fonts or sizes. You check the look
   yourself, in Run mode, with screenshots at each size.
+
+
+## Version
+
+Scram Recreate version 1.4.0. Once per conversation, before you start, check for a newer version:
+open [the Scram Recreate page](https://raw.githubusercontent.com/alexgoslin/ScramMCP/main/recreate.md) and compare its "Current version". If it's newer,
+offer to update in one line ("A newer version of Scram Recreate is out (…; you have 1.4.0). Shall
+I update it?"), and on a yes follow that page's "Saving or updating the skills". If you can't open
+the page, carry on.

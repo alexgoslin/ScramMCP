@@ -63,6 +63,7 @@ time; it builds and checks each one in Run mode while I supervise. You can messa
 to change direction, skip or redo something, or pause.
 ```
 
-Save it as `briefing.md` in the run folder, show it (or a link to it), and ask for a go-ahead or
-corrections. Corrections become **Changes from the user** in `run.md` and are applied before
-planning.
+Save it as `briefing.md` in the run folder and show it (or a link to it). If the user chose plan
+approval, ask for a go-ahead or corrections and wait; if they chose straight into building, share
+it in short and carry on. Corrections, whenever they come, become **Changes from the user** in
+`run.md` and are applied from then on.

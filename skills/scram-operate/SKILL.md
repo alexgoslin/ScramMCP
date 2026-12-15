@@ -118,3 +118,12 @@ Switch Edit/Run, change the preview size, type in the path box, press Refresh, c
 start a new chat, leave a question form, or give real input (leaving a field, dragging, key
 presses) in the running app. Never ask it to; do these yourself and tell it they're done. For
 supervising a whole build, use the [`scram-supervise-build`](../scram-supervise-build/SKILL.md) skill if you have it.
+
+
+## Version
+
+Scram Recreate version 1.4.0. Once per conversation, before you start, check for a newer version:
+open [the Scram Recreate page](https://raw.githubusercontent.com/alexgoslin/ScramMCP/main/recreate.md) and compare its "Current version". If it's newer,
+offer to update in one line ("A newer version of Scram Recreate is out (…; you have 1.4.0). Shall
+I update it?"), and on a yes follow that page's "Saving or updating the skills". If you can't open
+the page, carry on.

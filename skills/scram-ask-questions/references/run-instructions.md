@@ -1,26 +1,36 @@
 # The run's instructions (asked at the start)
 
-The first message of a run sets what everything later follows. Ask it before scouting or
-planning anything bigger than a small change. One message, short, with defaults the user can
-accept by saying "go".
+The first message of a run sets what everything later follows. Keep it short: a welcome, then only
+the essential questions, each with your recommendation, so the user can answer in a few words or
+just say "go".
 
 ## The message
 
-> Before I start, a few quick questions (or just say "go" for the defaults in brackets):
-> 1. **What should I build from?** A site you like (its address), a kind of app ("the best booking
->    apps"), or your own idea? *(your idea as described)*
-> 2. **Anything to focus on, or leave out?** Areas, features or pages. *(the core features only:
->    no marketing pages, pricing, help centre, admin consoles)*
-> 3. **Who is it for**, and is there anything it must or mustn't do? *(as you described)*
-> 4. **Scouting the site:** are you logged in to it in the browser I'll use? May I click things
->    that change data in your own account there (likes, follows, switches, to see what they do;
->    I undo them straight away), or only look? *(only look)*
-> 5. **How deep?** A quick look at the core screens, or about 20 screens? *(about 20)*
-> 6. **Questions:** shall I ask you the big decisions before planning, or decide everything
->    myself? *(ask)*
+> **Welcome to Scram Recreate!** I'll build your app in Scram for you, step by step: I plan it,
+> have Scram's AI build it a piece at a time, check every piece myself, and test the finished app.
+> You can change direction, pause or stop whenever you like. I never publish, delete anything or
+> touch billing: those stay with you. It uses your Scram credits, as if you typed the requests
+> yourself.
+>
+> A few quick questions:
+> 1. **What would you like me to build?**
+> 2. **Shall I research {Trello, Asana and Monday} first,** to see what makes them good, so your
+>    app has the same strengths with its own name and look? (I'd recommend it.)
+> 3. **Shall I show you the plan for your approval first, or go straight into building?**
 
-Leave out the questions that don't apply (no scouting questions for the user's own idea). Never
-ask for passwords: if they need to be logged in somewhere, they log in themselves.
+- **Question 2:** name the two to four best-known products like the one they want, yourself. If
+  you don't know yet what they want, ask question 1 on its own first, then 2 and 3 together. If
+  they gave a site's address, offer to research that site. For something entirely new, recommend
+  skipping the research.
+- **First use:** if the Scram Recreate skills aren't saved yet, add a fourth question: **Shall I
+  save Scram Recreate to your skills, so it's ready next time?**
+- Leave out any question the user has already answered ("build me a booking app like Calendly,
+  just go" answers all three).
+- Mention what you need only if it isn't in place: a browser you can control, and the user signed
+  in to Scram in it (and to any site you'll study that needs an account). Never ask for
+  passwords: they sign in themselves.
+- Don't ask anything else now. Focus, leave-outs, who it's for and how deep to scout take the
+  defaults below; if the user mentions any of them, record it.
 
 ## Recording them
 
@@ -28,12 +38,14 @@ In the run folder's `run.md` (or at the top of your notes):
 
 ```markdown
 ## The user's instructions
-- Build from: {site address / category / idea}
-- Focus on: {…}
+- Build: {what they want, in their words}
+- Research: {the products or site to study / none}
+- Plan: {approval first / straight into building}
+- Focus on: {… or the core features}
 - Leave out: {…} → avoid addresses containing: {/premium, /i/grok, …}
 - For: {who}; must: {…}; mustn't: {…}
-- Scouting: {logged in or not}; {look only / may click data-changing things in their own account}; {quick / about N screens}
-- Questions: {ask before planning / decide myself}
+- Scouting: {look only / may click data-changing things in their own account}; {about N kinds of screen}
+- Things only the user can provide: {asked later: before / during / after the build}
 ```
 
 ## Using them
@@ -41,6 +53,11 @@ In the run folder's `run.md` (or at the top of your notes):
 - They override your judgement everywhere: scouting (never visit or click the left-out areas),
   specs (left-out areas get one line at most), the plan (no steps for them), and your answers to
   Scram's AI (don't let it build them).
+- **Approval first:** ask the design and build questions, show the briefing and the plan, and
+  wait for their go-ahead before building.
+- **Straight into building:** make those decisions yourself with your recommendations, tell the
+  user in a few lines what you chose, and carry on without waiting. They can still correct you
+  at any point.
 - Turn each left-out area into address fragments to avoid while scouting, as soon as you see
   the site's links (for example "the AI assistant" becomes `/i/grok`). Never use something as
   broad as `/` or a two-letter fragment that would also block wanted pages.
@@ -50,9 +67,10 @@ In the run folder's `run.md` (or at the top of your notes):
 
 ## Defaults when the user just says "go"
 
-- Look only (no data-changing clicks).
+- Research the products you named.
+- Approval first: show the plan before building.
+- Look only (no data-changing clicks on other sites).
 - The core features: what users actually use the product for, not the company around it
   (no about, careers, press, ads, business tools, help centre, developer docs, legal pages,
   pricing or upgrade pages, app downloads).
 - About 20 distinct kinds of screen.
-- Ask the design and build questions before planning.

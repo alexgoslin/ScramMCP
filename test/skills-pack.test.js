@@ -10,7 +10,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFil
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { inflateRawSync } from "node:zlib";
-import { allSkillsZip, build, checkSkill, crc32, FORBIDDEN, frontmatter, listSkills, PLUGIN_FILE, pluginZip, ROOT, SKILLS_FILE, skillFiles, skillZip } from "../tools/skill-pack.mjs";
+import { allSkillsZip, build, checkSkill, crc32, filesIndex, FORBIDDEN, frontmatter, listSkills, PLUGIN_FILE, pluginZip, RAW_BASE, RECREATE_URL, ROOT, SKILLS_FILE, skillFiles, skillZip, stampProblems, version, versionBlock } from "../tools/skill-pack.mjs";
 
 const EXPECTED = [
   "scram-ask-questions",
@@ -184,7 +184,7 @@ test("lessons from real builds: refresh timers, the right user, no hidden bugs, 
 });
 
 test("what users read is free of earlier projects and internal wording: the GitHub page, the release text, the plugin readme", () => {
-  for (const file of ["README.md", "docs/skills-release-notes.md", "docs/plugin-readme.md", "docs/skills-conventions.md"]) {
+  for (const file of ["README.md", "recreate.md", "recreate-files.md", "docs/skills-release-notes.md", "docs/plugin-readme.md", "docs/skills-conventions.md"]) {
     const text = readFileSync(join(ROOT, file), "utf8");
     for (const [re, why] of FORBIDDEN.filter(([re]) => !/scram_|real builds/.test(re.source))) assert.doesNotMatch(text, re, `${file}: ${why}`);
     // Links on the page go somewhere.
@@ -194,6 +194,53 @@ test("what users read is free of earlier projects and internal wording: the GitH
   for (const name of EXPECTED) assert.match(readme, new RegExp(`\\(skills/${name}/SKILL\\.md\\)`), `the README links ${name}`);
   assert.match(readme, /\*\*Why ten\?\*\*/);
   assert.match(readme, /\*\*Why a ZIP\?\*\*/);
+});
+
+test("starting from one line: recreate.md welcomes, asks the essential questions, and points to the autopilot", () => {
+  const page = readFileSync(join(ROOT, "recreate.md"), "utf8");
+  assert.equal(RECREATE_URL, `${RAW_BASE}/recreate.md`);
+  assert.match(page, new RegExp(`\\*\\*Current version: ${version().replace(/\./g, "\\.")}\\*\\*`), "recreate.md shows the plugin.json version");
+  assert.match(page, /Welcome to Scram Recreate/);
+  assert.match(page, /What would you like me to build\?/);
+  assert.match(page, /research .* first/i);
+  assert.match(page, /approval first, or go straight into building/);
+  assert.match(page, /\*\*before\*\*.*\*\*during\*\*.*\*\*after\*\*/s, "the things only the user can provide: before, during or after");
+  assert.match(page, /Shall I save Scram Recreate/);
+  assert.match(page, /## 5\. Saving or updating the skills/);
+  assert.match(page, /releases\/latest\/download\/scram-skills\.zip/);
+  assert.match(page, /releases\/latest\/download\/Scram-Recreate-Full\.zip/);
+  // Every skill is linked by its full web address, so an AI can open it without the files saved.
+  for (const name of EXPECTED) assert.ok(page.includes(`${RAW_BASE}/skills/${name}/SKILL.md`), `recreate.md links ${name}`);
+  assert.equal(readFileSync(join(ROOT, "recreate-files.md"), "utf8"), filesIndex(), "recreate-files.md is current (run: node tools/skill-pack.mjs stamp)");
+  assert.deepEqual(stampProblems(), []);
+});
+
+test("every skill checks it's the latest version once per conversation", () => {
+  const block = versionBlock();
+  assert.match(block, /Scram Recreate version \d+\.\d+\.\d+/);
+  assert.ok(block.includes(RECREATE_URL));
+  for (const name of EXPECTED) {
+    const text = readFileSync(join(ROOT, "skills", name, "SKILL.md"), "utf8");
+    assert.ok(text.endsWith(block), `${name} ends with the version section (run: node tools/skill-pack.mjs stamp)`);
+  }
+  // A stale version is caught.
+  assert.ok(stampProblems("0.0.1").length > 0);
+});
+
+test("the welcome, the three questions, plan approval or straight in, and before / during / after", () => {
+  const read = (p) => readFileSync(join(ROOT, "skills", p), "utf8");
+  const autopilot = read("scram-autopilot/SKILL.md");
+  const start = read("scram-autopilot/references/start-and-finish.md");
+  for (const text of [autopilot, start, read("scram-ask-questions/SKILL.md"), read("scram-ask-questions/references/run-instructions.md")]) {
+    assert.match(text, /What would you like me to build\?/);
+    assert.match(text, /go straight into building/);
+  }
+  assert.match(start, /Welcome to Scram Recreate/);
+  assert.match(start, /Shall I save\s+Scram Recreate/);
+  for (const p of ["scram-autopilot/references/start-and-finish.md", "scram-autopilot/references/stages.md", "scram-ask-questions/SKILL.md", "scram-plan-build/SKILL.md", "scram-supervise-build/SKILL.md"])
+    assert.match(read(p), /\*\*before:?\*\*[^]*\*\*during:?\*\*[^]*\*\*after:?\*\*/i, `${p}: before, during or after`);
+  assert.match(read("scram-plan-build/references/handoff-method.md"), /## Things only the user can do/);
+  assert.match(read("scram-design/SKILL.md"), /straight into building/);
 });
 
 test("every link inside the skills goes to a file that exists", () => {

@@ -66,7 +66,14 @@ TypeScript brief may suit better: [references/briefs-vs-steps.md](references/bri
 8. **Check the size of every step** ([references/sizing.md](references/sizing.md)): over about 7,500 characters, or more than
    6 checklist items, split it into 2 or 3 consecutive steps covering exactly the same scope.
 9. **Number the steps 0, 1, 2… with no gaps**, add the progress ledger to each step's context, and
-   save them (below). Show the user the manifest (not the step files) and get their go-ahead.
+   save them (below).
+10. **List the things only the user can do** in the manifest: every key, account, provider set-up
+    or piece of their own content the build needs, with the step that needs it and the stand-in
+    used until it's done. If there are any, ask once whether they'd like to deal with them
+    **before** the build, **during** it (you pause at that step) or **after** it (built with
+    clearly marked stand-ins, wired up together at the end), and record the answer.
+11. **Show the user the manifest** (not the step files). If they chose plan approval, wait for
+    their go-ahead; if they chose to go straight into building, share it in short and start.
 
 ## Rules that make steps work
 
@@ -120,3 +127,12 @@ If you can write files: `scram-run/<app-slug>/steps/manifest.md` and
 the run's `specs/`, `design-concept.md` and `run.md`. Otherwise keep them in the conversation, in
 order. When the user changes something mid-build (a spec change, a new step, a step to redo),
 update the affected future step files, and note it in the run's `run.md`.
+
+
+## Version
+
+Scram Recreate version 1.4.0. Once per conversation, before you start, check for a newer version:
+open [the Scram Recreate page](https://raw.githubusercontent.com/alexgoslin/ScramMCP/main/recreate.md) and compare its "Current version". If it's newer,
+offer to update in one line ("A newer version of Scram Recreate is out (…; you have 1.4.0). Shall
+I update it?"), and on a yes follow that page's "Saving or updating the skills". If you can't open
+the page, carry on.
