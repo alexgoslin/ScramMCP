@@ -18,8 +18,10 @@ with your recommendation. Leave out any the user has already answered. For examp
 > 3. **Shall I show you the plan for your approval first, or go straight into building?**
 
 - Name the products in question 2 yourself, from what they want to build: the two to four
-  best-known products like it. If you don't know yet what they want, ask question 1 on its own
-  first, then 2 and 3 together. For something entirely new, recommend skipping the research.
+  best-known products like it. If you don't know yet what they want, ask anyway and say you'll
+  pick them once you know. For something entirely new, recommend skipping the research. A yes is
+  a yes to your picks: when you start, say in one line which products you're studying and carry
+  on, without asking them to confirm the list (they can still change it).
 - On first use, if the Scram Recreate skills aren't saved, add a fourth question: **Shall I save
   Scram Recreate to your skills, so it's ready next time?**
 - Mention what you need only if it isn't in place: a browser you can control, and the user

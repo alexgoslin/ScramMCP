@@ -46,7 +46,9 @@ Only if the user said yes to research (or asked for it). Otherwise go to stage 3
 
 **A category** ([`scram-scout-category`](../../scram-scout-category/SKILL.md)):
 - Find 3 to 6 leading products with web search (leaders users know, plus ones that do the core job
-  differently); **the user confirms, drops or adds each** before you study it.
+  differently). The user's yes to research at the start covers your picks: say in one line which
+  you're studying and carry on (they can still drop or add any). Only if they didn't answer
+  question 2 at the start, show the list and let them confirm, drop or add each.
 - Scout each lightly (core screens and workflows), plus what users love and complain about (real
   reviews, with sources); write a digest per product.
 - Ask the three design questions now (vibe, boldness, must-haves), so the blueprint's look

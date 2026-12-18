@@ -42,7 +42,7 @@ this skill gives the order, the hand-overs and the essentials, so the run works 
      build, every best-of item included, what to skip), the exploration loop by kinds of screen,
      the button audit, safe clicking and typing, a screen spec per kind of screen, and open
      questions noted as you go;
-   - a category: [`scram-scout-category`](../scram-scout-category/SKILL.md): find the leaders (the user confirms each), scout each
+   - a category: [`scram-scout-category`](../scram-scout-category/SKILL.md): find the leaders (the user's yes at the start covers your picks), scout each
      lightly (what you already know about it first) with its best-of list, a digest each, **then the three design questions** (so the blueprint's look
      follows the user's choice), then the design tribunal and the blueprint;
    - no research, or their own idea: go to the decisions with what they described.

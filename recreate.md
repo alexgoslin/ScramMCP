@@ -45,9 +45,11 @@ already answered.
 1. **What would you like me to build?** A sentence is enough, or the address of a site they like.
 2. **Would you like me to research {two to four well-known products like it, by name} first?** You'd
    look at what makes them good, so the app has the same strengths with its own name and look.
-   Recommend it for anything like an existing product; skip it for something entirely new. (If
-   you don't know yet what they want to build, ask question 1 on its own first, then 2 and 3
-   together, naming the products.)
+   Recommend it for anything like an existing product; skip it for something entirely new. If
+   you don't know yet what they want to build, ask anyway and say you'll pick the products once
+   you know. A yes is a yes to your picks: when you start the research, say in one line which
+   products you're studying and carry on, without asking them to confirm the list. They can
+   still change it.
 3. **Shall I show you the plan for your approval first, or go straight into building?**
 4. *First use only, if the skills aren't saved:* **Shall I save Scram Recreate to your skills, so
    it's ready next time?**

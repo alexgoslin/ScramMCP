@@ -48,16 +48,20 @@ them in full):
 
 ## The process
 
-1. **Agree the brief, in one message.** The kind of app; what the user's app is for and who will
+1. **Agree the brief, in one message** (skip it if the run's start already covered it: use those
+   answers and the defaults below, and don't ask again). The kind of app; what the user's app is for and who will
    use it; anything to focus on or leave out; roughly how many products to compare (default 4,
    between 2 and 8); how deep per product (default about 15 screen types each, fewer for a quick
    comparison); safe or full interaction (safe is the default). Note it in `run.md`.
 2. **Pick the products** ([references/picking-sites.md](references/picking-sites.md)): web search for the leaders and for
    products that do the core job differently; a short list, each with its address and one line
    on what it adds to the comparison.
-3. **The user confirms each one.** Show the list; for each product the user says **research it**
-   (optionally correcting its address), or **skip**. Don't research any product they haven't
-   confirmed. If they skip them all, suggest others.
+3. **The user agrees the list.** If they already said yes to researching (at the start of the run,
+   to products you named or to research in general), that's their agreement: say in one line
+   which products you're studying and carry on; they can still drop or add any. Otherwise show
+   the list; for each product the user says **research it** (optionally correcting its address),
+   or **skip**. Don't research any product they haven't agreed to. If they skip them all, suggest
+   others.
 4. **Scout each confirmed product, one at a time.**
    - **First, what you already know about it** (by default): what it is, its core features and how
      they work, its signature interactions, what users love and complain about. Write it at the top

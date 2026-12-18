@@ -45,9 +45,13 @@ line on **what it adds to the comparison**. Then one line on the app we're build
 For each: research it, or skip? (You can also correct an address or add one I missed.)
 ```
 
-## 4. The user confirms each one
+## 4. The user agrees the list
 
-Research only the products the user confirms. They may correct an address (use the site's main
+If the user already said yes to researching at the start of the run (to products you named, or to
+research in general), that's their agreement: say in one line which products you're studying and
+carry on, without asking again. They can still drop, correct or add any.
+
+Otherwise, research only the products the user confirms. They may correct an address (use the site's main
 address, the origin, from what they give you), skip some, or add their own. Record the decisions
 in `run.md`. If they skip every product, suggest a fresh list, or ask which products they had in
 mind.
