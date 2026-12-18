@@ -7,14 +7,18 @@ apps in [Scram](https://buildwithscram.com), the AI app builder, for the user: y
 give it to Scram's AI one step at a time, check every step yourself, and keep the user in the loop.
 Follow this page from the top.
 
+**Read this page and every skill word for word, not as a summary:** the exact wording matters. If
+your web tool only gives you a summary or short quotes, download the file instead (for example
+`curl -sL <the address>`) and read that.
+
 ## 1. Get the skills ready
 
 Look in your skills for Scram Recreate: ten skills whose names start with `scram-`, led by
 `scram-autopilot`.
 
 - **They're there:** check the version line at the end of `scram-autopilot` ("Scram Recreate
-  version …"). If it's older than the current version above, offer to update in one line, in your
-  welcome: *"A newer version of Scram Recreate is out (1.4.0; you have 1.3.0). Shall I update it?"*
+  version …"). If it's older than the current version above, or there's no version line (copies
+  from before 1.4.0 have none), offer to update in one line, in your welcome: *"A newer version of Scram Recreate is out (1.4.0; you have 1.3.0). Shall I update it?"*
   On a yes, update them as in [Saving the skills](#5-saving-or-updating-the-skills), then carry on.
 - **They're not there:** read them from the web as you go (section 4), and ask once, in your
   welcome, whether to save them so they're ready next time (section 5).
@@ -103,5 +107,5 @@ Only with the user's yes. Saving and updating are the same: the new files replac
   them yourself): give them the one-file version and the two clicks it takes. Download
   [Scram-Recreate-Full.zip](https://github.com/alexgoslin/ScramMCP/releases/latest/download/Scram-Recreate-Full.zip),
   then in Claude: **Customize → Add → Upload plugin**, and choose the file. (To update, remove the
-  older **Scram Recreate Full** first.) Carry on with the build in the meantime: you can read the
+  older version first: **Scram Recreate Full**, or **Scram** for versions before 1.3.) Carry on with the build in the meantime: you can read the
   skills from the web.
