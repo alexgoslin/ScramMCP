@@ -23,6 +23,12 @@ use https://raw.githubusercontent.com/alexgoslin/ScramMCP/main/recreate.md
 
 It welcomes you, asks what you'd like to build, whether to research similar products first, and whether you'd like to approve the plan or have it go straight into building. Then it builds. It never publishes, deletes or touches billing: those stay with you. It uses your Scram credits.
 
+## What's new in 1.4.1
+
+- **No extra questions after a yes.** Say yes to research and your AI studies the products it suggested, telling you which, without asking you to confirm the list.
+- **Reads everything properly from the link.** It reads the start page and the skills word for word (downloading them if its web tool only gives a summary), and reads all ten skills' main files before it starts any work.
+- **Spots older versions.** It recognises copies from before 1.4 as out of date, including the earlier plugin called "Scram", and offers to update.
+
 ## What's new in 1.4
 
 - **Start from one line.** Type "use" and the address above: no install needed to begin. Your AI reads the skills from the web.

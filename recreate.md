@@ -1,6 +1,6 @@
 # Scram Recreate
 
-**Current version: 1.4.0**
+**Current version: 1.4.1**
 
 You're reading this because the user asked you to use Scram Recreate. It lets you build complete
 apps in [Scram](https://buildwithscram.com), the AI app builder, for the user: you plan the app,

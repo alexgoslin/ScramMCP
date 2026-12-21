@@ -1,6 +1,6 @@
 # Scram Recreate: every file
 
-The web address of every file in the Scram Recreate skills (version 1.4.0). When a skill links to
+The web address of every file in the Scram Recreate skills (version 1.4.1). When a skill links to
 another file, open it from here. Start at the [Scram Recreate page](https://raw.githubusercontent.com/alexgoslin/ScramMCP/main/recreate.md).
 
 ## scram-ask-questions

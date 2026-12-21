@@ -129,10 +129,11 @@ order. When the user changes something mid-build (a spec change, a new step, a s
 update the affected future step files, and note it in the run's `run.md`.
 
 
+
 ## Version
 
-Scram Recreate version 1.4.0. Once per conversation, before you start, check for a newer version:
+Scram Recreate version 1.4.1. Once per conversation, before you start, check for a newer version:
 open [the Scram Recreate page](https://raw.githubusercontent.com/alexgoslin/ScramMCP/main/recreate.md) and compare its "Current version". If it's newer,
-offer to update in one line ("A newer version of Scram Recreate is out (…; you have 1.4.0). Shall
+offer to update in one line ("A newer version of Scram Recreate is out (…; you have 1.4.1). Shall
 I update it?"), and on a yes follow that page's "Saving or updating the skills". If you can't open
 the page, carry on.
