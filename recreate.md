@@ -20,8 +20,17 @@ Look in your skills for Scram Recreate: ten skills whose names start with `scram
   version …"). If it's older than the current version above, or there's no version line (copies
   from before 1.4.0 have none), offer to update in one line, in your welcome: *"A newer version of Scram Recreate is out (1.4.0; you have 1.3.0). Shall I update it?"*
   On a yes, update them as in [Saving the skills](#5-saving-or-updating-the-skills), then carry on.
-- **They're not there:** read them from the web as you go (section 4), and ask once, in your
-  welcome, whether to save them so they're ready next time (section 5).
+  If they stay out of date (the user said no, or you can't save them here), use the web copies
+  instead, as below.
+- **They're not there:** you'll read them from the web (section 4). Ask once, in your welcome,
+  whether to save them so they're ready next time (section 5).
+
+**Reading from the web: main files first.** Before you do any work (once the user has answered the
+questions in section 3, or straight away if they answered them already), open all ten skills' main
+files, the `SKILL.md` links in section 4, and read each one in full. That way you know the whole
+process before you start. Then, at each stage, read every file that stage's skill points you to,
+in full, before doing that stage. Scripts and example files you open when you use them. (Saved
+skills don't need this: they open as you go.)
 
 ## 2. Welcome the user
 
@@ -76,8 +85,9 @@ skill, with the user's answers:
   **during** the build (you pause when you reach it), or **after** it (you build with stand-ins
   and wire it up at the end with them). The skills explain each.
 
-Open each skill from the web when you reach its stage. Their full addresses, and the address of
-every file they link to, are in [the file list](https://raw.githubusercontent.com/alexgoslin/ScramMCP/main/recreate-files.md):
+Reading from the web, open all ten main files below first (section 1), then each stage's other
+files when you reach it. Their full addresses, and the address of every file they link to, are in
+[the file list](https://raw.githubusercontent.com/alexgoslin/ScramMCP/main/recreate-files.md):
 use the addresses there rather than working them out.
 
 | Stage | Skill |

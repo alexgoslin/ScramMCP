@@ -48,7 +48,8 @@ any user reading.
 `recreate.md` (repo root) is what a user's AI opens when they type "use <its address>". It
 welcomes the user, asks the essential questions (what to build; research named products first?;
 plan approval or straight into building?), offers to save the skills on first use, and points to
-`scram-autopilot`. Its links are full `raw.githubusercontent.com` addresses, so an AI can open
+`scram-autopilot`. Reading from the web, the AI opens all ten main files before any work, then each
+stage's other files when it gets there; saved skills open as they go. Its links are full `raw.githubusercontent.com` addresses, so an AI can open
 them without the files saved. `recreate-files.md` lists every skill file the same way; it's made
 by `stamp`. The address users type is `https://raw.githubusercontent.com/alexgoslin/ScramMCP/main/recreate.md`
 until `scram.com/recreate` serves the same file; if the files move, change `RAW_BASE` in

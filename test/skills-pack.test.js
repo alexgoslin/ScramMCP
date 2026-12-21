@@ -206,6 +206,8 @@ test("starting from one line: recreate.md welcomes, asks the essential questions
   assert.match(page, /approval first, or go straight into building/);
   assert.match(page, /\*\*before\*\*.*\*\*during\*\*.*\*\*after\*\*/s, "the things only the user can provide: before, during or after");
   assert.match(page, /Shall I save Scram Recreate/);
+  assert.match(page, /main files first/i, "reading from the web: all ten main files before any work");
+  assert.match(page, /open all ten skills' main\s+files/);
   assert.match(page, /## 5\. Saving or updating the skills/);
   assert.match(page, /releases\/latest\/download\/scram-skills\.zip/);
   assert.match(page, /releases\/latest\/download\/Scram-Recreate-Full\.zip/);
